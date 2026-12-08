@@ -8,19 +8,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=60">
 <style>
   /* このページだけ、薄い灰色の文字と枠線を少し濃くして、くっきり見せる */
   :root{--gray-500:#605b52;--line:#d3cec2;}
   .price-card{border-color:#d3cec2;box-shadow:0 2px 10px rgba(60,55,40,.06);}
   .tpl-card{box-shadow:0 1px 6px rgba(60,55,40,.05);}
   .section-head p,.pt-lead,.price-addon{color:#4f4b44;}
-  /* ページの種類ラベル（シンプル／オート／コネクト） */
+  /* ページの種類ラベル（シンプル／ベーシック／オールインワン） */
   .tpl-type,.tl-type{display:inline-block;font-size:10px;line-height:1.6;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--gray-700);letter-spacing:0.04em;font-family:inherit;}
   .tpl-type{align-self:flex-start;margin-bottom:6px;}
   .tl-type{margin-right:6px;vertical-align:1px;}
-  .tpl-type[data-type="オート"],.tl-type[data-type="オート"]{background:#faf0e4;border-color:#e8c49f;color:#a3602a;}
-  .tpl-type[data-type="コネクト"],.tl-type[data-type="コネクト"]{background:#f3ede8;border-color:#d4c0b2;color:#6e5241;}
+  .tpl-type[data-type="ベーシック"],.tl-type[data-type="ベーシック"]{background:#faf0e4;border-color:#e8c49f;color:#a3602a;}
+  .tpl-type[data-type="オールインワン"],.tl-type[data-type="オールインワン"]{background:#f3ede8;border-color:#d4c0b2;color:#6e5241;}
   .tpl-type[data-type="シンプル"],.tl-type[data-type="シンプル"]{background:#f2f1e7;border-color:#cfcca9;color:#6a6842;}
   .price-pages{display:inline-block;margin:-12px 0 18px;font-size:12px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px;}
   .price-pages span{margin-left:4px;text-decoration:none;display:inline-block;}
@@ -37,8 +37,8 @@
   .pt-tab:hover{background:#f6f4ef;}
   .pt-tab.is-on{background:#6f695a;border-color:#6f695a;color:#fff;padding-top:14px;}
   .pt-tab.is-on small{opacity:.9;}
-  .pt-panel{background:#efece5;border:1px solid #e2ddd2;border-top:4px solid #6f695a;border-radius:14px;padding:30px 24px 26px;max-width:1000px;margin:0 auto;}
-  @media (max-width:520px){.pt-tabs{gap:6px;padding:0 6px;}.pt-tab{font-size:12px;letter-spacing:0;white-space:nowrap;padding:10px 4px 9px;}.pt-tab small{font-size:10px;}.pt-panel{padding:22px 12px 18px;border-radius:12px;}}
+  .pt-panel{background:transparent;border:none;border-radius:0;padding:10px 0 26px;max-width:1000px;margin:0 auto;}
+  @media (max-width:520px){.pt-tabs{gap:6px;padding:0 6px;}.pt-tab{font-size:12px;letter-spacing:0;white-space:nowrap;padding:10px 4px 9px;}.pt-tab small{font-size:10px;}.pt-panel{padding:10px 0 18px;}}
   .ptable-wrap{max-width:860px;margin:36px auto 8px;background:#fff;border-radius:10px;padding:20px 20px 16px;box-shadow:0 2px 10px rgba(60,56,48,.06);}
   .ptable-ttl{font-size:14.5px;font-weight:700;color:#3c3830;border-left:4px solid #6f695a;padding-left:10px;margin:0 0 14px;line-height:1.4;}
   .ptable-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
@@ -98,6 +98,105 @@
   .pc-khaki{--c:#7f7d52;--t:#f2f1e7;}
   .pc-orange{--c:#c2793a;--t:#faf0e4;}
   .pc-brown{--c:#6e5241;--t:#f3ede8;}
+  /* こんなお悩みありませんか？（イラストのまわりに丸） */
+  .problem .section-head h2.wy-title,#service .section-head h2.wy-title{display:block;font-size:clamp(22px,3vw,30px);letter-spacing:.08em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;margin-top:6px;}
+  /* 悩み → 解決：吹き出しのように下へ三角を出す */
+  /* ご依頼の流れ：丸いイラスト＋STEP */
+  #flow .flow-list{max-width:760px;}
+  #flow .flow-list::before{display:none;}
+  #flow .flow-step{gap:30px;align-items:center;padding:18px 0;}
+  #flow .flow-ic{position:relative;flex:none;width:124px;height:124px;border-radius:50%;background:#fff;border:3px solid #6f695a;box-shadow:0 0 0 6px #ece5d8;display:flex;align-items:center;justify-content:center;}
+  #flow .flow-ic svg{width:66px;height:66px;}
+  #flow .flow-no{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.14em;color:#b8955a;white-space:nowrap;}
+  #flow .flow-step:not(:last-child) .flow-ic::after{content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid #6f695a;}
+  #flow .flow-step + .flow-step{margin-top:22px;}
+  #flow .flow-step h3{font-size:18px;color:#3c3830;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid #d9cfbf;}
+  #flow .flow-step p{font-size:14.5px;line-height:1.85;}
+  @media (max-width:760px){
+    #flow{padding:40px 0 36px;}
+    #flow .section-head{margin-bottom:24px;}
+    #flow .flow-step{gap:14px;align-items:flex-start;padding:0;}
+    #flow .flow-step + .flow-step{margin-top:20px;}
+    #flow .flow-ic{width:58px;height:58px;border-width:2px;box-shadow:0 0 0 3px #ece5d8;margin-top:4px;}
+    #flow .flow-ic svg{width:34px;height:34px;}
+    #flow .flow-no{top:-17px;font-size:9.5px;letter-spacing:.1em;}
+    #flow .flow-step:not(:last-child) .flow-ic::after{bottom:-12px;border-left-width:5px;border-right-width:5px;border-top-width:6px;}
+    #flow .flow-step h3{font-size:15px;padding-bottom:4px;margin-bottom:5px;}
+    #flow .flow-step p{font-size:12.5px;line-height:1.55;}
+  }
+  .ptable-wrap[hidden]{display:none !important;}
+  #problem{position:relative;background:#fff;padding:64px 0 60px;}
+  #problem::after{content:"";position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-top:45px solid #fff;z-index:2;pointer-events:none;}
+  #service{background:#f3efe8;padding:86px 0 64px;}
+  #problem .section-head,#service .section-head{margin-bottom:30px;}
+  @media (max-width:760px){#problem::after{bottom:-29px;border-left-width:56px;border-right-width:56px;border-top-width:30px;}#problem{padding:44px 0 40px;}#service{padding:60px 0 44px;}#problem .section-head,#service .section-head{margin-bottom:22px;}}
+  #problem .big-en,#service .big-en{display:none;}
+  #service .section-head{text-align:center;}
+  #service .section-head h2.wy-title{margin-top:0;text-align:center;}
+  #problem .section-head h2.wy-title{margin-top:0;text-align:center;}
+  #problem .section-head{text-align:center;}
+  .wy-em{color:#3c3830;background:linear-gradient(transparent 85.6%,#e3c98f 85.6%);padding:0 2px;}
+  .wy{position:relative;max-width:900px;height:400px;margin:0 auto;}
+  .wy-bubbles{position:absolute;inset:0;}
+  .wy-c{position:absolute;width:190px;height:190px;border-radius:58% 42% 55% 45% / 47% 58% 42% 53%;background:#efeae1;border:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;}
+  .wy-c p{font-size:14.5px;line-height:1.75;font-weight:600;color:#3c3830;letter-spacing:.04em;}
+  .wy-c1{left:4%;top:150px;}
+  .wy-c2{left:24%;top:0;}
+  .wy-c3{right:24%;top:0;}
+  .wy-c4{right:4%;top:150px;}
+  .wy-c2{border-radius:45% 55% 40% 60% / 55% 45% 58% 42%;}
+  .wy-c3{border-radius:62% 38% 48% 52% / 42% 60% 40% 58%;}
+  .wy-c4{border-radius:40% 60% 57% 43% / 58% 40% 60% 42%;}
+  .wy-ill{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:196px;height:auto;z-index:2;}
+  @media (max-width:860px){
+    .wy{height:auto;display:flex;flex-direction:column;align-items:center;gap:10px;}
+    .wy-bubbles{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;justify-items:center;order:1;}
+    .wy-c{position:static;width:152px;height:152px;padding:10px;}
+    .wy-c p{font-size:12.5px;line-height:1.7;}
+    .wy-ill{position:static;transform:none;width:105px;order:2;margin-top:6px;}
+  }
+  /* issue の写真：高さを7割に、手元を中心に */
+  @media (min-width:801px){.worry-photo{aspect-ratio:15/14;align-self:center;}}
+  .worry-photo img{object-position:50% 50%;}
+  /* 構築代行：白いカードの内側に枠、プラン名は上の枠にかかるラベル。ベーシックをおすすめに */
+  /* SOLUTION：3つ横並び、イラストつき */
+  .sol-panel{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(60,56,48,.07);padding:34px 10px 30px;max-width:1000px;margin:0 auto;}
+  .sol-item{padding:0 24px;text-align:center;border-left:1px solid #e9e3d8;}
+  .sol-item:first-child{border-left:none;}
+  .sol-ill{width:100%;max-width:170px;margin:0 auto 14px;}
+  .sol-ill svg{display:block;width:100%;height:auto;}
+  .sol-point{font-size:12px;font-weight:700;letter-spacing:.16em;color:#b8955a;margin:0 0 8px;}
+  .sol-item h3{font-size:17px;line-height:1.6;color:#3c3830;margin:0 0 12px;}
+  .sol-text{font-size:13.5px;line-height:1.9;color:#5a5549;text-align:left;margin:0;}
+  @media (max-width:800px){.sol-panel{grid-template-columns:1fr;padding:10px 18px;}.sol-item{border-left:none;border-top:1px solid #e9e3d8;padding:26px 4px;}.sol-item:first-child{border-top:none;}.sol-ill{max-width:150px;}.sol-item h3{font-size:16px;}}
+  @media (max-width:760px){.sol-panel{padding:4px 16px;border-radius:14px;}.sol-item{display:grid;grid-template-columns:92px 1fr;column-gap:14px;align-items:center;text-align:left;padding:20px 0;}.sol-ill{grid-row:1 / span 3;max-width:none;width:92px;margin:0;}.sol-point{font-size:10.5px;margin:0 0 3px;}.sol-item h3{font-size:14.5px;line-height:1.5;margin:0 0 6px;}.sol-text{grid-column:2;font-size:12.5px;line-height:1.65;}}
+  .pc-white{--c:#3f362d;--t:#fff;--gold:#b8955a;--fr:#e0d5c3;--lb:#ece5d8;--lt:#3c3830;}
+  .pc-white.is-reco{--fr:#6f695a;--lb:#6f695a;--lt:#fff;}
+  .pt-panel[data-panel="build"] .price-grid{padding-top:30px;}
+  .pricing .price-card.pc-white{background:#fff;border:none;border-radius:8px;box-shadow:0 3px 16px rgba(60,56,48,.07);overflow:visible;position:relative;padding:0 6px 6px;}
+  .pricing .price-card.pc-white::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--fr);border-radius:4px;pointer-events:none;}
+  .pc-white .pc-head{background:none;color:#3c3830;border:none;border-radius:0;padding:0 18px 4px;position:relative;z-index:1;}
+  .pricing .pc-white .pc-head h3{display:inline-block;min-width:72%;margin:-20px 0 0;padding:9px 22px;border-radius:8px;background:var(--lb);color:var(--lt);letter-spacing:.08em;font-size:19px;line-height:1.5;}
+  .pc-white .pc-sub{color:#6f695a;opacity:1;margin-top:12px;}
+  .pc-white .pc-body{position:relative;z-index:1;padding-left:24px;padding-right:24px;padding-bottom:26px;}
+  .pc-white .pc-line{background:#cfc8ba;}
+  .pricing .pc-white .pc-body .price-pages{color:#6f695a;}
+  .pricing .pc-white .pc-body .btn{background:#6f695a;color:#fff;border:1px solid #6f695a;}
+  .pricing .pc-white .pc-body .btn:hover{background:var(--gold);border-color:var(--gold);color:#fff;}
+  .pricing .price-card.pc-white.is-reco{box-shadow:0 14px 36px rgba(70,55,30,.15);z-index:1;}
+  .pricing .price-card.pc-white.is-reco::before{border-width:2px;}
+  .pc-white.is-reco .pc-line{background:var(--gold);width:80px;opacity:1;}
+  .pricing .pc-white.is-reco .pc-body .price-pages{color:#8a6a35;}
+  .pricing .pc-white.is-reco .pc-body .btn{background:#6f695a;color:#fff;border-color:#6f695a;}
+  .pricing .pc-white.is-reco .pc-body .btn:hover{background:var(--gold);border-color:var(--gold);}
+  .pc-reco{position:absolute;top:-35px;left:50%;transform:translateX(-50%);z-index:3;display:block;background:none;color:#b8955a;font-size:14px;font-weight:700;letter-spacing:.12em;line-height:1.5;white-space:nowrap;}
+  @media (max-width:860px){.pt-panel[data-panel="build"] .price-grid{gap:44px;padding-top:30px;}}
+  @media (max-width:760px){.pricing .pc-white .pc-reco{top:-30px;font-size:13px;}}
+  @media (max-width:520px){.pricing .pc-white .pc-head h3{font-size:17px;padding:8px 16px;}.pc-white .pc-body{padding-left:18px;padding-right:18px;}}
+  .ptable-t thead th.h-white{background:#ece5d8;color:#3c3830;}
+  .ptable-t thead th.h-reco{background:#6f695a;color:#fff;}
+  .ptable.ptable-t,.ptable-t thead th,.ptable-t tbody th,.ptable-t td{border-color:#e3dcd0;}
+  .ptable-t thead th.h-reco small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.15em;color:#e3c98f;}
   .pricing .price-card{padding:0;overflow:hidden;text-align:center;background:var(--t);border:none;border-radius:6px;box-shadow:0 2px 10px rgba(60,56,48,.08);}
   .pc-head{background:var(--c);color:#fff;padding:16px 14px 14px;}
   .pricing .pc-head h3{color:#fff;font-size:20px;letter-spacing:.08em;margin:0;line-height:1.4;}
@@ -146,9 +245,18 @@
   .wz-picked li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;background:#fff;border:1px solid #e2ddd2;border-radius:8px;padding:8px 10px;}
   .wz-picked li button{font:inherit;font-size:12px;background:none;border:none;color:#8a3346;cursor:pointer;flex:none;}
   /* 料金シミュレーター */
-  .est{max-width:1000px;margin:36px auto 0;background:#fff;border:1px solid #e2ddd2;border-top:4px solid #6f695a;border-radius:14px;padding:26px 24px;}
+  .est{max-width:1000px;margin:36px auto 0;background:#f6f2eb;border:1px solid #e9e2d5;border-top:4px solid #6f695a;border-radius:14px;padding:26px 24px;}
+  .est:has(.est-body[hidden]){max-width:680px;}
   .est-ttl{text-align:center;font-size:18px;font-weight:700;color:#3c3830;margin:0 0 6px;}
   .est-lead{text-align:center;font-size:13px;color:#4f4b44;line-height:1.8;margin:0 0 20px;}
+  .est-body[hidden]{display:none;}
+  .est-start-wrap{text-align:center;margin:4px 0 6px;}
+  .est-start{font:inherit;font-size:15px;font-weight:700;letter-spacing:.06em;color:#fff;background:#6f695a;border:none;border-radius:999px;padding:14px 34px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(80,70,50,.18);transition:background .2s,transform .2s;}
+  .est-start:hover{background:#5a5446;transform:translateY(-1px);}
+  .est-start span{transition:transform .2s;}
+  .est-start:hover span{transform:translateX(3px);}
+  .est-start-note{font-size:12px;color:#9a958a;margin:8px 0 0;}
+  .est-start-wrap[hidden]{display:none;}
   .est-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;}
   .est-group{border:none;margin:0 0 18px;padding:0;min-width:0;}
   .est-path{background:#f6f4ef;border-radius:10px;padding:14px;margin:0 0 18px;}
@@ -199,6 +307,54 @@
   .pt-tab{word-break:keep-all;overflow-wrap:anywhere;justify-content:center;}
   .pt-tab.is-on{padding-top:11px;}
   .pt-common{max-width:760px;margin:18px auto 0;--c:#6f695a;}
+  /* オプション */
+  .pt-options{max-width:980px;margin:40px auto 0;}
+  .pt-options-ttl{text-align:center;font-size:18px;font-weight:700;color:#3c3830;letter-spacing:.12em;margin:0 0 4px;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .pt-options-ttl span{font-size:11px;letter-spacing:.3em;color:#b8955a;}
+  .pt-options-lead{text-align:center;font-size:13px;color:#4f4b44;margin:0 0 18px;}
+  .pt-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .pt-opt{background:#fff;border:1px solid #e4dfd5;border-radius:14px;padding:22px 24px 20px;}
+  .pt-opt h3{font-size:17px;color:#3c3830;letter-spacing:.06em;margin:0 0 2px;}
+  .pt-opt-sub{font-size:12.5px;color:#7d786e;margin:0 0 12px;}
+  .pt-opt-prices{display:flex;flex-wrap:wrap;gap:8px 22px;padding:10px 0 12px;border-top:1px solid #efebe3;border-bottom:1px solid #efebe3;margin-bottom:12px;}
+  .pt-opt-prices p{margin:0;font-size:24px;font-weight:800;color:#3f362d;line-height:1.3;display:flex;align-items:baseline;gap:6px;}
+  .pt-opt-prices small{font-size:12px;font-weight:700;color:#8a6a35;background:#f6efe1;border-radius:999px;padding:2px 10px;}
+  .pt-opt-prices small.from{background:none;padding:0;font-size:16px;color:#3f362d;}
+  .pt-opt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px;color:#4f4b44;}
+  .pt-opt li{display:flex;gap:8px;align-items:flex-start;}
+  .pt-opt li .icon{width:16px;height:16px;flex:none;margin-top:3px;color:#b8955a;fill:none;stroke:currentColor;stroke-width:2;}
+  /* 料金プラン診断：はじめる前の見た目（12/4） */
+  .est{position:relative;overflow:hidden;}
+  .est:has(.est-body[hidden]){max-width:900px;border:none;border-radius:18px;padding:44px 24px 40px;background:repeating-linear-gradient(-45deg,#f6f2eb 0 6px,#f1ece2 6px 7px);}
+  .est-eyebrow{text-align:center;font-size:15px;font-weight:700;color:#3c3830;letter-spacing:.08em;margin:0 0 8px;}
+  .est .est-ttl{font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:.1em;line-height:1.3;margin:0 0 18px;}
+  .est .est-ttl span{display:inline-block;padding:0 10px;background:linear-gradient(transparent 70%,#e3c98f 70%);}
+  .est .est-lead{font-size:14px;font-weight:600;color:#6f695a;}
+  .est-start-wrap{position:static;margin:0;}
+  .est-chev{display:block;width:44px;height:14px;margin:-4px auto 22px;position:relative;}
+  .est-chev::before,.est-chev::after{content:"";position:absolute;top:6px;width:26px;height:1.5px;background:#b8955a;}
+  .est-chev::before{left:0;transform:rotate(22deg);transform-origin:left center;}
+  .est-chev::after{right:0;transform:rotate(-22deg);transform-origin:right center;}
+  .est .est-start{position:relative;z-index:2;width:220px;height:220px;padding:0;border-radius:50%;background:#fff;color:#3c3830;border:14px solid #e3d3b0;box-shadow:0 8px 24px rgba(80,70,50,.12);flex-direction:column;justify-content:center;gap:4px;}
+  .est .est-start:hover{background:#fff;transform:translateY(-3px);box-shadow:0 12px 28px rgba(80,70,50,.18);}
+  .est-start-sub{font-size:13px;font-weight:600;letter-spacing:.3em;color:#b8955a;}
+  .est-start-main{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:700;letter-spacing:.04em;line-height:1.1;color:#3c3830;}
+  .est-start-main i{display:block;width:13px;height:13px;border-top:3px solid #3c3830;border-right:3px solid #3c3830;transform:rotate(45deg);margin-left:-2px;transition:transform .2s;}
+  .est .est-start:hover .est-start-main i{transform:translateX(3px) rotate(45deg);}
+  .est-start-time{font-size:11.5px;font-weight:600;color:#6f695a;border:1px solid #cfc3a8;border-radius:999px;padding:2px 12px;margin-top:4px;letter-spacing:.06em;}
+  .est-start-time b{font-size:15px;color:#b8955a;margin:0 1px;}
+  @media (max-width:760px){
+    .est:has(.est-body[hidden]){padding:32px 14px 30px;}
+    .est-eyebrow{font-size:13px;}
+    .est .est-lead{font-size:12.5px;}
+    .est .est-start{width:170px;height:170px;border-width:10px;}
+    .est-start-sub{font-size:11px;letter-spacing:.24em;}
+    .est-start-main{font-size:26px;gap:7px;}
+    .est-start-main i{width:10px;height:10px;border-width:2.5px;}
+    .est-start-time{font-size:10.5px;padding:1px 10px;}
+  }
+  .est-sub{font-size:13px;font-weight:700;color:#3c3830;margin:4px 0 6px;}
+  @media (max-width:640px){.pt-options-grid{grid-template-columns:1fr;}.pt-opt{padding:18px 16px 16px;}.pt-opt-prices p{font-size:22px;}}
   .pt-common ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#4f4b44;line-height:1.7;}
   .pt-common li{display:flex;gap:8px;align-items:flex-start;}
   .pt-common li .icon{width:16px;height:16px;flex:none;margin-top:4px;color:var(--c);}
@@ -237,13 +393,14 @@
       <a href="index.html#works">Works</a>
       <a href="index.html#faq">FAQ</a>
       <a href="index.html#about">Profile</a>
-      <a class="menu-houjin" href="houjin.html">法人の方はこちら</a>
+      <a class="menu-houjin" href="houjin.html">For Business</a>
       <a class="btn btn-primary menu-cta" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">Contact</a>
     </nav>
   </div>
 </div>
 
 
+<nav class="crumbs" aria-label="現在の場所"><div class="wrap"><ol><li><a href="index.html">トップページ</a></li><li aria-current="page">Notion構築代行</li></ol></div></nav>
 <section class="service-intro">
   <div class="wrap">
     <div class="section-head">
@@ -258,26 +415,16 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">ISSUE<span class="tag-line"></span><span class="tag-num">01</span></div>
-      <h2>こんなお悩みありませんか?</h2>
+      <h2 class="wy-title">こんな<span class="wy-em">お悩み</span><wbr>ありませんか？</h2>
     </div>
-        <div class="worry-layout">
-      <div class="worry-photo">
-        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1100&auto=format&fit=crop&q=80" alt="書類やタスクに追われるデスクのイメージ">
+    <div class="wy">
+      <div class="wy-bubbles">
+        <div class="wy-c wy-c1"><p>情報があちこちに<br>散らばっている</p></div>
+        <div class="wy-c wy-c2"><p>やることは多いのに<br>時間がない</p></div>
+        <div class="wy-c wy-c3"><p>事務作業に追われ<br>本業に集中できない</p></div>
+        <div class="wy-c wy-c4"><p>Notionが<br>気になるけど<br>始め方が分からない</p></div>
       </div>
-      <div class="worry-list">
-        <div class="worry-item">
-          <span class="wq">✓</span>
-          <div class="wt"><strong>情報があちこちに散らばっている</strong><p>顧客情報や書類が、紙・Excel・LINE・チャットにバラバラ。必要なときにすぐ出てこない。</p></div>
-        </div>
-        <div class="worry-item">
-          <span class="wq">✓</span>
-          <div class="wt"><strong>やることは多いのに、時間がない</strong><p>効率化やAIツールが気になっても、調べて覚える余裕が日々の業務の中にない。</p></div>
-        </div>
-        <div class="worry-item">
-          <span class="wq">✓</span>
-          <div class="wt"><strong>事務作業に追われ、本業に集中できない</strong><p>こまごました作業に時間を取られ、一番やりたい仕事に向き合う余白がなくなっている。</p></div>
-        </div>
-      </div>
+      <img class="wy-ill" src="illust-worried.webp" alt="悩んでいる様子のイラスト" width="644" height="576" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -286,28 +433,41 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">SOLUTION<span class="tag-line"></span><span class="tag-num">02</span></div>
-      <h2>その悩み、解決できます</h2>
+      <h2 class="wy-title">そのお悩み<wbr>解決できます</h2>
     </div>
-    <div class="service-grid">
-      <div class="service-card">
-        <div class="num"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;color:#fff;"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>散らばった情報が、ひとつにまとまる</h3>
-        <p>紙・Excel・LINE・チャットに散らばった情報をひとつの画面に集約。「どこだっけ?」と探す時間がなくなります。</p>
+    <div class="sol-panel">
+      <div class="sol-item">
+        <div class="sol-ill"><svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#4f4a3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="18" width="30" height="38" rx="3" fill="#fff" transform="rotate(-12 29 37)"/><path d="M22 30h14M22 37h14M22 44h9" transform="rotate(-12 29 37)"/>
+  <rect x="116" y="14" width="30" height="38" rx="3" fill="#fff" transform="rotate(10 131 33)"/><path d="M124 26h14M124 33h14M124 40h9" transform="rotate(10 131 33)"/>
+  <rect x="18" y="66" width="26" height="30" rx="4" fill="#fff"/><path d="M24 76h14M24 83h10"/>
+  <path d="M48 44l14 10M112 40l-14 12M46 82l14-6" stroke-dasharray="3 5"/>
+  <rect x="58" y="50" width="48" height="56" rx="6" fill="#ece5d8"/><path d="M66 64h32M66 74h32M66 84h22"/><circle cx="96" cy="96" r="11" fill="#6f695a"/><path d="M91 96l3.5 3.5L101 92" stroke="#fff"/>
+</g></svg></div>
+        <p class="sol-point">POINT 01</p>
+        <h3>散らばった情報が<br>ひとつにまとまる</h3>
+        <p class="sol-text">紙・Excel・LINE・チャットに散らばった情報を、ひとつの画面に。予約や案件の今の状況も、ひと目で分かります。</p>
       </div>
-      <div class="service-card">
-        <div class="num"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;color:#fff;"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>面倒な繰り返し作業が、自動で片づく</h3>
-        <p>毎回の入力・コピペ・月末の集計などを自動化・テンプレート化。手を動かす時間がぐっと減ります。</p>
+      <div class="sol-item">
+        <div class="sol-ill"><svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#4f4a3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="64" cy="62" r="38" fill="#ece5d8"/><circle cx="64" cy="62" r="30" fill="#fff"/><path d="M64 42v20l13 9" fill="none"/><circle cx="64" cy="62" r="2.5" fill="#4f4a3f"/>
+  <g transform="translate(116 70)"><circle r="14" fill="#6f695a"/><circle r="5" fill="#fff" stroke="#fff"/><path d="M0-21v6M0 15v6M-21 0h6M15 0h6M-15-15l4 4M11 11l4 4M15-15l-4 4M-11 11l-4 4"/></g>
+  <path d="M108 26c8 2 14 8 16 16" fill="none"/><path d="M124 42l1-8-7 3" fill="none"/>
+</g></svg></div>
+        <p class="sol-point">POINT 02</p>
+        <h3>面倒な繰り返し作業が<br>自動で片づく</h3>
+        <p class="sol-text">毎回の入力・コピペ・月末の集計などを、自動化やテンプレートに。手を動かす時間がぐっと減ります。</p>
       </div>
-      <div class="service-card">
-        <div class="num"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;color:#fff;"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>今の状況が、ひと目で分かる</h3>
-        <p>予約・案件・タスクの進捗を一覧で見える化。頭の中だけで抱えていた情報を、いつでも見返せます。</p>
-      </div>
-      <div class="service-card">
-        <div class="num"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;color:#fff;"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h3>事務から解放され、本業に集中できる</h3>
-        <p>こまごました作業を仕組みに任せることで、一番やりたい仕事に向き合う時間と気持ちの余白が生まれます。</p>
+      <div class="sol-item">
+        <div class="sol-ill"><svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#4f4a3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="36" y="38" width="74" height="48" rx="4" fill="#fff"/><path d="M28 92h90l-6-6H34z" fill="#ece5d8"/>
+  <path d="M48 52h28M48 61h42M48 70h20"/><circle cx="96" cy="66" r="7" fill="#6f695a"/><path d="M92.5 66l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2"/>
+  <path d="M124 66h18v14a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9z" fill="#ece5d8"/><path d="M142 70c5 0 6 8 0 8"/><path d="M128 58c0-4 3-4 3-8M136 58c0-4 3-4 3-8"/>
+  <path d="M30 30l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#e3c98f"/><path d="M118 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#e3c98f"/>
+</g></svg></div>
+        <p class="sol-point">POINT 03</p>
+        <h3>事務から解放され<br>本業に集中できる</h3>
+        <p class="sol-text">こまごました作業を仕組みに任せることで、一番やりたい仕事に向き合う時間と気持ちの余白が生まれます。</p>
       </div>
     </div>
   </div>
@@ -317,18 +477,13 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">PRICING<span class="tag-line"></span><span class="tag-num">01</span></div>
-      <h2>作る・学ぶ・まとめる。<br class="sp-br">選べる料金</h2>
-      <p>Notionを「作ってもらう」「自分で作れるようになる」「今あるデータをまとめてもらう」から選べます。</p>
-    </div>
-    <div class="pt-tabs" role="tablist">
-      <button type="button" class="pt-tab is-on" role="tab" aria-selected="true" data-panel="build">作ってもらう<small>構築代行</small></button>
-      <button type="button" class="pt-tab" role="tab" aria-selected="false" data-panel="self">自分で<wbr>作れる<wbr>ようになる<small>個別サポート</small></button>
-      <button type="button" class="pt-tab" role="tab" aria-selected="false" data-panel="move">まとめてもらう<small>データ移行</small></button>
+      <h2>作りたいページで<wbr>選べる、<br class="sp-br">3つのプラン</h2>
+      <p>Notionのページづくりを、まるごとおまかせいただけます。<br>使い方のサポートやデータ移行は、オプションで追加できます。</p>
     </div>
     <div class="pt-panel" data-panel="build">
     <p class="pt-lead">作りたいページが、どの種類に入るかで料金が決まります。<br>下の「作成できるページ例」にも、それぞれの種類をのせています。</p>
     <div class="price-grid">
-      <div class="price-card pc-khaki">
+      <div class="price-card pc-white">
         <div class="pc-head">
           <h3>シンプルプラン</h3>
           <p class="pc-sub">記録・一覧のページ</p>
@@ -349,9 +504,10 @@
           <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
         </div>
       </div>
-      <div class="price-card pc-orange">
+      <div class="price-card pc-white is-reco">
+        <span class="pc-reco">＼おすすめ／</span>
         <div class="pc-head">
-          <h3>オートプラン</h3>
+          <h3>ベーシックプラン</h3>
           <p class="pc-sub">集計・計算をまかせたいページ</p>
         </div>
         <div class="pc-body">
@@ -370,9 +526,9 @@
           <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
         </div>
       </div>
-      <div class="price-card pc-brown">
+      <div class="price-card pc-white">
         <div class="pc-head">
-          <h3>コネクトプラン</h3>
+          <h3>オールインワンプラン</h3>
           <p class="pc-sub">いくつかのページをつなげるセット</p>
         </div>
         <div class="pc-body">
@@ -392,11 +548,11 @@
         </div>
       </div>
     </div>
-    <div class="ptable-wrap">
+    <div class="ptable-wrap" hidden><!-- 料金表：一旦非表示（12/2）。戻すときは hidden を消す -->
       <p class="ptable-ttl">構築代行の料金表</p>
       <div class="ptable-scroll">
       <table class="ptable ptable-t">
-        <thead><tr><th class="corner"></th><th class="h-khaki">シンプル</th><th class="h-orange">オート</th><th class="h-brown">コネクト</th></tr></thead>
+        <thead><tr><th class="corner"></th><th class="h-white">シンプル</th><th class="h-reco">ベーシック<small>おすすめ</small></th><th class="h-white">オールインワン</th></tr></thead>
         <tbody>
           <tr><th>料金</th><td class="num">15,000円<small>/ 1ページ</small></td><td class="num">22,000円<small>/ 1ページ</small></td><td class="num">42,000円<small>/ 1セット</small></td></tr>
           <tr><th>どんな<br>ページ？</th><td>表1つに記録して、見やすく整える</td><td>入力するだけで、集計や計算まで自動</td><td>2〜3つのページをつなげて使うセット</td></tr>
@@ -406,168 +562,47 @@
       <p class="ptable-note">スタッフが多い、社内ダッシュボードや権限設計など本格的なチーム導入は、内容をお伺いして別途お見積りします。</p>
       </div>
     </div>
-    <p class="price-addon">構築代行は完成したNotionページを納品します。操作方法を詳しく学びたい方は、個別サポートもご利用いただけます。<br>納品後のご相談や手直しは、スポットサポート（オンライン60分・構築代行をご利用の方は¥8,000）で承ります。</p>
+    <p class="price-addon">構築代行は、完成したNotionページを納品します。</p>
     </div>
-    <div class="pt-panel" data-panel="self" hidden>
-    <p class="pt-lead">すべてZoomによるオンラインサポートです。<br>「作ってもらう」ではなく、「自分で作れるようになる」ためのサポートです。</p>
-    <div class="price-grid">
-      <div class="price-card pc-orange">
-        <div class="pc-head">
-          <h3>3回コース</h3>
-          <p class="pc-sub">お客様管理の仕組みを、自分で作れるようになりたい方へ</p>
+    <div class="pt-options" id="options">
+      <p class="pt-options-ttl"><span>OPTION</span>オプション</p>
+      <p class="pt-options-lead">構築代行をご利用の方は、必要に応じて追加できます。</p>
+      <div class="pt-options-grid">
+        <div class="pt-opt">
+          <h3>個別サポート</h3>
+          <p class="pt-opt-sub">使い方を覚えたい・納品後に相談したい方へ</p>
+          <div class="pt-opt-prices"><p><small>1回</small>¥10,000</p><p><small>3回</small>¥25,000</p></div>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Zoomで画面を見ながら、一緒に操作します</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>使い方の質問、手直しや追加のご相談にも</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>構築代行をご利用の方限定です</span></li>
+          </ul>
         </div>
-        <div class="pc-body">
-          <div class="price">¥38,000<small> / 3回（各90分）</small></div>
-          <span class="pc-line"></span>
-          <div class="price-exlist"><p class="pel-ttl">コースの内容</p>
-            <ul>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>3回・各90分</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>受講期限：2ヶ月以内</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Notionの基本操作・共有設定</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>お客様管理の設計と構築</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>予約フォームの作成と最終確認</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>期間中のLINEチャットサポート付き</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>どなたでも申し込み可能</span></li>
-            </ul></div>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
+        <div class="pt-opt">
+          <h3>データ移行</h3>
+          <p class="pt-opt-sub">今ある情報を、Notionにまとめて移したい方へ</p>
+          <div class="pt-opt-prices"><p>¥30,000<small class="from">〜</small></p></div>
+          <ul>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Excel・Word・紙の手帳やメモの情報を移します</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>量や元の形を見てから、お見積りをお出しします</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作業が終わったら、お預かりしたデータは削除します</span></li>
+          </ul>
         </div>
-      </div>
-      <div class="price-card pc-brown">
-        <div class="pc-head">
-          <h3>5回コース</h3>
-          <p class="pc-sub">お客様管理だけでなく、仕事全体を整えたい方へ</p>
-        </div>
-        <div class="pc-body">
-          <div class="price">¥55,000<small> / 5回（各90分）</small></div>
-          <span class="pc-line"></span>
-          <div class="price-exlist"><p class="pel-ttl">コースの内容</p>
-            <ul>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>5回・各90分</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>受講期限：3ヶ月以内</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>3回コースの内容を含む</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>売上管理・案件管理・SNS投稿管理など、必要なページづくりも一緒に進める</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>複数ページの整理と運用方法の確認</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>期間中のLINEチャットサポート付き</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>どなたでも申し込み可能</span></li>
-            </ul></div>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
-        </div>
-      </div>
-      <div class="price-card pc-khaki">
-        <div class="pc-head">
-          <h3>スポットサポート</h3>
-          <p class="pc-sub">気になるところだけ、60分で解決したい方へ</p>
-        </div>
-        <div class="pc-body">
-          <div class="price">¥10,000<small> / 60分</small></div>
-          <p class="price-monitor">ご利用者限定 ¥8,000 / 60分</p>
-          <p class="price-ex">ご利用者限定価格の対象：3回・5回コース、構築代行をご利用いただいた方</p>
-          <span class="pc-line"></span>
-          <div class="price-exlist"><p class="pel-ttl">対応内容</p>
-            <ul>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Notionの使い方に関する質問</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>既存ページの見直しや改善</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>構築代行の納品後のご相談</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>操作や設定で困っている部分の解決</span></li>
-            </ul></div>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
-        </div>
-      </div>
-    </div>
-    <div class="ptable-wrap">
-      <p class="ptable-ttl">個別サポートの料金表</p>
-      <div class="ptable-scroll">
-      <table class="ptable ptable-t">
-        <thead><tr><th class="corner"></th><th class="h-orange">3回コース</th><th class="h-brown">5回コース</th><th class="h-khaki">スポット</th></tr></thead>
-        <tbody>
-          <tr><th>料金</th><td class="num">38,000円</td><td class="num">55,000円</td><td class="num">10,000円<em>ご利用者限定 8,000円</em></td></tr>
-          <tr><th>回数・<br>時間</th><td>3回・各90分</td><td>5回・各90分</td><td>1回・60分</td></tr>
-          <tr><th>受講期限</th><td>2ヶ月以内</td><td>3ヶ月以内</td><td>—</td></tr>
-          <tr><th>内容</th><td>Notionの基本操作・共有設定<br>お客様管理の設計と構築<br>予約フォームの作成と最終確認</td><td>3回コースの内容を含む<br>売上管理・案件管理・SNS投稿管理など、必要なページづくり<br>複数ページの整理と運用方法の確認</td><td>使い方の質問、既存ページの見直しや改善、構築代行の納品後のご相談、操作や設定の困りごとの解決</td></tr>
-          <tr><th>LINE<br>サポート</th><td>期間中つき</td><td>期間中つき</td><td>—</td></tr>
-          <tr><th>お申し込み<br>できる方</th><td>どなたでも</td><td>どなたでも</td><td>どなたでも（3回・5回コース、構築代行をご利用の方は8,000円）</td></tr>
-        </tbody>
-      </table>
-      </div>
-    </div>
-    <p class="price-addon">すべてZoomによるオンラインサポートです。<br>※継続的な構築支援や大規模なページ制作は、コースサポートをご案内します。</p>
-    </div>
-    <div class="pt-panel" data-panel="move" hidden>
-    <p class="pt-lead">ExcelやWord、紙の手帳やメモに散らばっている情報を、Notionにまとめて移します。<br>元のデータの形で料金が決まります。中身を見てから、お見積りをお出しします。</p>
-    <div class="price-grid">
-      <div class="price-card pc-khaki">
-        <div class="pc-head">
-          <h3>リスト</h3>
-          <p class="pc-sub">Excel・スプレッドシートの表</p>
-        </div>
-        <div class="pc-body">
-          <div class="price">¥12,000<small> / 1つ（300件まで）</small></div>
-          <span class="pc-line"></span>
-          <p class="price-desc">表の項目をそのまま、Notionのリストに移します</p>
-          <p class="price-ex">顧客リスト・商品リスト・売上の記録など</p>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
-        </div>
-      </div>
-      <div class="price-card pc-orange">
-        <div class="pc-head">
-          <h3>文書・マニュアル</h3>
-          <p class="pc-sub">Word・Googleドキュメントなど</p>
-        </div>
-        <div class="pc-body">
-          <div class="price">¥15,000<small> / 10ページまで</small></div>
-          <span class="pc-line"></span>
-          <p class="price-desc">見出しや表を整えて、Notionのページに移します（元の文書のA4ページ数の合計で数えます）</p>
-          <p class="price-ex">業務マニュアル・手順書・お客様向けの案内など</p>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
-        </div>
-      </div>
-      <div class="price-card pc-brown">
-        <div class="pc-head">
-          <h3>紙・手帳・メモ</h3>
-          <p class="pc-sub">手で書いたもの・LINEのメモなど</p>
-        </div>
-        <div class="pc-body">
-          <div class="price">お見積り<small></small></div>
-          <span class="pc-line"></span>
-          <p class="price-desc">手で入力するので、量を見てから料金をお伝えします</p>
-          <p class="price-ex">予約の手帳・紙のカルテ・LINEやスマホのメモなど</p>
-          <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
-        </div>
-      </div>
-    </div>
-    <div class="price-exlist pt-common"><p class="pel-ttl">どのコースにも含まれるもの</p>
-      <ul>
-      <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>無料ヒアリング（60分）：今ある情報と、どこにまとめたいかを整理</span></li>
-      <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>移したあとの確認：抜けや崩れがないかを一緒に確認</span></li>
-      <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>預かったデータの削除：作業が終わったら、こちらに残さず削除します</span></li>
-      </ul></div>
-    <p class="price-addon">まとめる先のNotionがまだない方は、構築代行と一緒にお申し込みいただけます（ページづくりは構築代行の料金です）。<br>移したあとの手直しやご相談は、スポットサポート（オンライン60分・¥10,000）で承ります。</p>
-    </div>
-    <div class="pt-diff">
-      <p class="pt-diff-ttl">構築代行と個別サポートの違い</p>
-      <div class="pt-diff-grid">
-        <div class="pt-diff-item"><h3>構築代行</h3><p>忙しくて自分で作る時間がない方へ。既存テンプレートをカスタマイズして、すぐに使える状態で納品します。</p></div>
-        <div class="pt-diff-item"><h3>個別サポート</h3><p>自分でNotionを使いこなしたい方へ。一緒に操作しながら、自分に合った管理の仕組みを作ります。</p></div>
       </div>
     </div>
     <div class="est" id="estimate">
-      <p class="est-ttl">料金シミュレーター</p>
-      <p class="est-lead">作りたいものを選ぶと、料金の目安が出ます。<br>実際の料金は、無料ヒアリングで内容を伺ってから決まります。</p>
-      <div class="est-body">
+      <p class="est-eyebrow">あなたに合うプランが見つかる！</p>
+      <p class="est-ttl"><span>料金プラン診断</span></p>
+      <p class="est-lead">いくつかの質問に答えると、料金の目安が出ます。<br>実際の料金は、無料ヒアリングで内容を伺ってから決まります。</p>
+      <div class="est-start-wrap"><span class="est-chev" aria-hidden="true"></span><button type="button" class="est-start" id="e-start"><span class="est-start-sub">さっそく診断</span><span class="est-start-main">START<i aria-hidden="true"></i></span><span class="est-start-time">所要時間 約<b>1</b>分</span></button></div>
+      <div class="est-body" hidden>
         <div class="est-form">
-          <div class="est-path">
-            <p class="wz-q">まず、どちらにしますか？</p>
-            <div class="wz-opts est-path-opts">
-              <button type="button" data-path="build">作ってもらいたい<small>構築代行・データ移行</small></button>
-              <button type="button" data-path="self">自分で作れるようになりたい<small>個別サポート</small></button>
-            </div>
-          </div>
-          <fieldset class="est-group" data-path="build" hidden>
+          <fieldset class="est-group">
             <legend>作ってもらう（構築代行）</legend>
             <p class="wz-lead">質問に答えると、合うプランがわかります。作りたいページが2つ以上あるときは、1つずつ追加してください。</p>
             <div class="wz" id="wz">
               <div class="wz-step" data-q="cat">
-                <p class="wz-q"><span>Q1</span>何を管理したいですか？</p>
+                <p class="wz-q"><span>Q1</span>どんな情報をまとめたいですか？</p>
                 <div class="wz-opts">
                   <button type="button" data-v="customer">お客様・予約</button>
                   <button type="button" data-v="money">お金（売上・経費・入金）</button>
@@ -599,25 +634,14 @@
             </div>
             <ul class="wz-picked" id="wz-picked"></ul>
           </fieldset>
-          <fieldset class="est-group" data-path="self" hidden>
-            <legend>自分で作れるようになる（個別サポート）</legend>
-            <div class="est-radios">
-              <label><input type="radio" name="e-course" value="0" checked>なし</label>
-              <label><input type="radio" name="e-course" value="38000">3回コース（38,000円）</label>
-              <label><input type="radio" name="e-course" value="55000">5回コース（55,000円）</label>
-            </div>
-            <div class="est-row"><label for="e-spot">スポットサポート<small>60分（10,000円。コース・構築代行と一緒なら8,000円）</small></label><div class="est-num"><button type="button" data-step="-1" aria-label="減らす">−</button><input id="e-spot" type="number" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="1" aria-label="増やす">＋</button></div></div>
-          </fieldset>
-          <fieldset class="est-group" data-path="build" hidden>
-            <legend>今あるデータもまとめてもらう（データ移行）<small>必要な方だけ</small></legend>
-            <div class="est-row"><label for="e-list">リスト<small>Excel・スプレッドシート（12,000円 / 1つ・300件まで）</small></label><div class="est-num"><button type="button" data-step="-1" aria-label="減らす">−</button><input id="e-list" type="number" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="1" aria-label="増やす">＋</button></div></div>
-            <div class="est-row"><label for="e-doc">文書・マニュアルのページ数<small>A4のページ数の合計（15,000円 / 10ページまで）</small></label><div class="est-num"><button type="button" data-step="-1" aria-label="減らす">−</button><input id="e-doc" type="number" min="0" max="200" value="0" inputmode="numeric"><button type="button" data-step="1" aria-label="増やす">＋</button></div></div>
-            <label class="est-check"><input type="checkbox" id="e-paper">紙・手帳・メモからも移したい（お見積り）</label>
+          <fieldset class="est-group">
+            <legend>オプション<small>構築代行と一緒にお申し込みいただけます</small></legend>
+            <label class="est-check"><input type="checkbox" id="e-move">データ移行も頼みたい（30,000円〜）</label>
           </fieldset>
         </div>
         <div class="est-result" aria-live="polite">
           <p class="est-res-ttl">料金の目安</p>
-          <ul class="est-lines" id="e-lines"><li class="est-empty">まず「作ってもらいたい」か「自分で作れるようになりたい」かを選んでください</li></ul>
+          <ul class="est-lines" id="e-lines"><li class="est-empty">左の質問に答えて、ページを追加してください</li></ul>
           <div class="est-total"><span>合計（税込）</span><b id="e-total">0円</b></div>
           <p class="est-note" id="e-note" hidden></p>
           <button type="button" class="btn btn-primary est-send" id="e-send" disabled>この内容をコピーしてLINEで相談</button>
@@ -637,16 +661,16 @@
     </div>
     <div class="tpl-filter">
       <div class="tf-tabs" role="tablist"><button type="button" class="tf-tab is-on" data-tab="ind">業種から探す</button><button type="button" class="tf-tab" data-tab="fn">機能から探す</button><button type="button" class="tf-tab" data-tab="plan">プランから探す</button><button type="button" class="tf-tab" data-tab="list">一覧から探す</button></div>
-      <div class="tf-chips" data-key="ind"><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="salon">サロン・美容</button><button type="button" class="tf-chip" data-v="school">教室・講師</button><button type="button" class="tf-chip" data-v="photo">フォトグラファー・クリエイター</button><button type="button" class="tf-chip" data-v="handmade">ハンドメイド・物販</button><button type="button" class="tf-chip" data-v="freelance">フリーランス・個人事業</button><button type="button" class="tf-chip" data-v="private">プライベート</button></div>
+      <div class="tf-chips" data-key="ind"><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="freelance">フリーランス・個人事業</button><button type="button" class="tf-chip" data-v="photo">フォトグラファー・クリエイター</button><button type="button" class="tf-chip" data-v="handmade">ハンドメイド・物販</button><button type="button" class="tf-chip" data-v="school">教室・講師</button><button type="button" class="tf-chip" data-v="salon">サロン・美容</button><button type="button" class="tf-chip" data-v="private">プライベート</button></div>
       <div class="tf-chips" data-key="fn" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="customer">顧客・予約</button><button type="button" class="tf-chip" data-v="money">お金の管理</button><button type="button" class="tf-chip" data-v="progress">進行・スケジュール</button><button type="button" class="tf-chip" data-v="goods">商品・在庫</button><button type="button" class="tf-chip" data-v="share">お客様への共有</button><button type="button" class="tf-chip" data-v="stock">記録・ストック</button><button type="button" class="tf-chip" data-v="sns">SNS・発信</button><button type="button" class="tf-chip" data-v="life">暮らし</button></div>
-      <div class="tf-chips" data-key="plan" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="simple">シンプル（15,000円）</button><button type="button" class="tf-chip" data-v="auto">オート（22,000円）</button><button type="button" class="tf-chip" data-v="connect">コネクト（42,000円）</button></div>
+      <div class="tf-chips" data-key="plan" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="simple">シンプル（15,000円）</button><button type="button" class="tf-chip" data-v="auto">ベーシック（22,000円）</button><button type="button" class="tf-chip" data-v="connect">オールインワン（42,000円）</button></div>
     </div>
     <div class="tpl-view">
     <div class="tpl-grid">
       <article class="tpl-card" data-plan="connect" data-sample="" data-ind="salon school handmade" data-fn="customer">
         <div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>
         <div class="tpl-body">
-          <span class="tpl-type" data-type="コネクト">コネクト</span><h3>顧客管理＋予約フォーム</h3>
+          <span class="tpl-type" data-type="オールインワン">オールインワン</span><h3>顧客管理＋予約フォーム</h3>
           <p class="tpl-set">顧客リスト ＋ 来店履歴 ＋ 予約フォーム</p>
           <p>予約フォームつき。お客様の情報・来店履歴・メモをひとつに。</p>
           <ul class="tpl-opts"><li>規約付き<span>+4,000円</span></li></ul>
@@ -656,7 +680,7 @@
       <article class="tpl-card" data-plan="connect" data-sample="" data-ind="school photo" data-fn="customer progress">
         <div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>
         <div class="tpl-body">
-          <span class="tpl-type" data-type="コネクト">コネクト</span><h3>イベント管理</h3>
+          <span class="tpl-type" data-type="オールインワン">オールインワン</span><h3>イベント管理</h3>
           <p class="tpl-set">イベント一覧 ＋ 参加者 ＋ 入金</p>
           <p>日程・参加者・入金状況をまとめて管理。</p>
           <div class="tpl-price">42,000<span>円 / 1セット（税込）</span></div>
@@ -665,7 +689,7 @@
       <article class="tpl-card" data-plan="auto" data-sample="" data-ind="salon photo freelance handmade" data-fn="money">
         <div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>
         <div class="tpl-body">
-          <span class="tpl-type" data-type="オート">オート</span><h3>支出管理</h3>
+          <span class="tpl-type" data-type="ベーシック">ベーシック</span><h3>支出管理</h3>
           <p>経費を入力するだけで、月ごとの集計まで自動で。</p>
           <div class="tpl-price">22,000<span>円（税込）</span></div>
         </div>
@@ -681,7 +705,7 @@
       <article class="tpl-card" data-plan="auto" data-sample="" data-ind="salon freelance" data-fn="money">
         <div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>
         <div class="tpl-body">
-          <span class="tpl-type" data-type="オート">オート</span><h3>サブスク管理</h3>
+          <span class="tpl-type" data-type="ベーシック">ベーシック</span><h3>サブスク管理</h3>
           <p>契約中のサービスと毎月の支払いを見える化。</p>
           <div class="tpl-price">22,000<span>円（税込）</span></div>
         </div>
@@ -689,7 +713,7 @@
       <article class="tpl-card" data-plan="auto" data-sample="" data-ind="salon school photo freelance handmade" data-fn="money">
         <div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>
         <div class="tpl-body">
-          <span class="tpl-type" data-type="オート">オート</span><h3>収支管理</h3>
+          <span class="tpl-type" data-type="ベーシック">ベーシック</span><h3>収支管理</h3>
           <p>売上と経費を入力するだけで、利益まで自動で計算。</p>
           <div class="tpl-price">22,000<span>円（税込）</span></div>
         </div>
@@ -724,15 +748,15 @@
     <div class="tpl-list" id="tplList" hidden>
       <h4>顧客・予約</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>顧客管理＋予約フォーム</dt><dd class="tl-desc"><p class="tl-set">顧客リスト ＋ 来店履歴 ＋ 予約フォーム</p>予約フォームつき。お客様の情報・来店履歴・メモをひとつに。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>イベント管理</dt><dd class="tl-desc"><p class="tl-set">イベント一覧 ＋ 参加者 ＋ 入金</p>日程・参加者・入金状況をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>顧客管理＋予約フォーム</dt><dd class="tl-desc"><p class="tl-set">顧客リスト ＋ 来店履歴 ＋ 予約フォーム</p>予約フォームつき。お客様の情報・来店履歴・メモをひとつに。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>イベント管理</dt><dd class="tl-desc"><p class="tl-set">イベント一覧 ＋ 参加者 ＋ 入金</p>日程・参加者・入金状況をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>講座受講歴</dt><dd class="tl-desc">受講者ごとの受講履歴・進み具合を一覧で。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>お金の管理</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>支出管理</dt><dd class="tl-desc">経費を入力するだけで、月ごとの集計まで自動で。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>収支管理</dt><dd class="tl-desc">売上と経費を入力するだけで、利益まで自動で計算。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>サブスク管理</dt><dd class="tl-desc">契約中のサービスと毎月の支払いを見える化。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>支出管理</dt><dd class="tl-desc">経費を入力するだけで、月ごとの集計まで自動で。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>収支管理</dt><dd class="tl-desc">売上と経費を入力するだけで、利益まで自動で計算。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>サブスク管理</dt><dd class="tl-desc">契約中のサービスと毎月の支払いを見える化。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>進行・スケジュール</h4>
       <dl>
@@ -744,7 +768,7 @@
       </dl>
       <h4>撮影・フォトグラファー</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>撮影会の売上管理</dt><dd class="tl-desc">撮影会ごとの売上・参加費を自動で集計。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>撮影会の売上管理</dt><dd class="tl-desc">撮影会ごとの売上・参加費を自動で集計。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>撮影前の準備チェックリスト</dt><dd class="tl-desc">機材や持ち物の確認漏れを防止。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>ロケハン記録</dt><dd class="tl-desc">撮影場所の情報や写真をストック。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>衣装リスト</dt><dd class="tl-desc">衣装・小物の管理と貸し出し状況を一覧に。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
@@ -756,30 +780,30 @@
       <h4>ハンドメイド・物販</h4>
       <dl>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>取り扱い商品管理</dt><dd class="tl-desc">商品の在庫・価格・販売状況をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>在庫管理</dt><dd class="tl-desc">材料・完成品の数を管理し、少なくなったらすぐ分かる。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>注文・発送管理</dt><dd class="tl-desc"><p class="tl-set">注文 ＋ 商品 ＋ お客様</p>受注から制作・発送・評価までの進み具合を管理。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>材料・仕入れ管理</dt><dd class="tl-desc">仕入れ先・単価・購入履歴をまとめて記録。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>原価計算</dt><dd class="tl-desc">材料費から原価と利益率を自動で計算。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>イベント・マルシェ出店管理</dt><dd class="tl-desc">出店予定・売上・持ち物リストをひとつに。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>在庫管理</dt><dd class="tl-desc">材料・完成品の数を管理し、少なくなったらすぐ分かる。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>注文・発送管理</dt><dd class="tl-desc"><p class="tl-set">注文 ＋ 商品 ＋ お客様</p>受注から制作・発送・評価までの進み具合を管理。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>材料・仕入れ管理</dt><dd class="tl-desc">仕入れ先・単価・購入履歴をまとめて記録。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>原価計算</dt><dd class="tl-desc">材料費から原価と利益率を自動で計算。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>イベント・マルシェ出店管理</dt><dd class="tl-desc">出店予定・売上・持ち物リストをひとつに。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>作品アーカイブ</dt><dd class="tl-desc">作品の写真・販売先・価格を記録。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>サロン・美容</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>予約・施術カルテ</dt><dd class="tl-desc"><p class="tl-set">顧客リスト ＋ 施術カルテ</p>施術内容・薬剤・写真をお客様ごとに記録。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>回数券・会員管理</dt><dd class="tl-desc"><p class="tl-set">会員リスト ＋ 回数券 ＋ 利用履歴</p>残り回数や有効期限をひと目で確認。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>物販・店販管理</dt><dd class="tl-desc">店販商品の在庫と売上を管理。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>予約・施術カルテ</dt><dd class="tl-desc"><p class="tl-set">顧客リスト ＋ 施術カルテ</p>施術内容・薬剤・写真をお客様ごとに記録。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>回数券・会員管理</dt><dd class="tl-desc"><p class="tl-set">会員リスト ＋ 回数券 ＋ 利用履歴</p>残り回数や有効期限をひと目で確認。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>物販・店販管理</dt><dd class="tl-desc">店販商品の在庫と売上を管理。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>教室・講師</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="connect"><dt>受講生・入金管理</dt><dd class="tl-desc"><p class="tl-set">受講生リスト ＋ 月謝の入金</p>月謝の入金状況をひと目で確認。</dd><dd class="tl-price"><span class="tl-type" data-type="コネクト">コネクト</span>42,000円 / 1セット<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="connect"><dt>受講生・入金管理</dt><dd class="tl-desc"><p class="tl-set">受講生リスト ＋ 月謝の入金</p>月謝の入金状況をひと目で確認。</dd><dd class="tl-price"><span class="tl-type" data-type="オールインワン">オールインワン</span>42,000円 / 1セット<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>カリキュラム・教材管理</dt><dd class="tl-desc">講座ごとの内容と資料をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>振替・欠席管理</dt><dd class="tl-desc">欠席と振替の予定を管理。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>フリーランス・個人事業</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>請求書・入金管理</dt><dd class="tl-desc">請求日・入金予定・未入金をチェック。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>請求書・入金管理</dt><dd class="tl-desc">請求日・入金予定・未入金をチェック。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>取引先管理</dt><dd class="tl-desc">連絡先と案件の履歴をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>確定申告準備</dt><dd class="tl-desc">経費の仕分けと年間の集計。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>確定申告準備</dt><dd class="tl-desc">経費の仕分けと年間の集計。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
       </dl>
       <h4>業務管理</h4>
       <dl>
@@ -799,7 +823,7 @@
       </dl>
       <h4>暮らし・プライベート</h4>
       <dl>
-        <div class="tl-row" tabindex="0" data-plan="auto"><dt>家計簿</dt><dd class="tl-desc">毎月の家計をかんたんに記録・集計。</dd><dd class="tl-price"><span class="tl-type" data-type="オート">オート</span>22,000円<span>（税込）</span></dd></div>
+        <div class="tl-row" tabindex="0" data-plan="auto"><dt>家計簿</dt><dd class="tl-desc">毎月の家計をかんたんに記録・集計。</dd><dd class="tl-price"><span class="tl-type" data-type="ベーシック">ベーシック</span>22,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>日記・ジャーナリング</dt><dd class="tl-desc">毎日の記録や気持ちの整理に。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>子どもの成長記録・育児記録</dt><dd class="tl-desc">成長や予定を家族で共有。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
         <div class="tl-row" tabindex="0" data-plan="simple"><dt>健康記録・通院記録</dt><dd class="tl-desc">体調や通院の履歴をまとめて管理。</dd><dd class="tl-price"><span class="tl-type" data-type="シンプル">シンプル</span>15,000円<span>（税込）</span></dd></div>
@@ -826,24 +850,24 @@
     </div>
     <div class="flow-list">
       <div class="flow-step">
-        <div class="step-num">1</div>
+        <div class="flow-ic"><span class="flow-no">STEP01</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#4f4a3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H22l-7 6v-6h-5a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z" fill="#ece5d8"/><path d="M14 24h18M14 29h12"/><path d="M44 28h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-3v5l-6-5h-5a4 4 0 0 1-4-4v-4" fill="#fff"/><circle cx="44" cy="37" r="1.2" fill="#4f4a3f"/><circle cx="49" cy="37" r="1.2" fill="#4f4a3f"/><circle cx="54" cy="37" r="1.2" fill="#4f4a3f"/></g></svg></div>
         <div><h3>ヒアリング</h3><p>無料相談（60分）で、今の困りごとや業務の流れをお伺いします。「Notionが何か分からない」もやもやした段階でも大丈夫です。</p></div>
       </div>
       <div class="flow-step">
-        <div class="step-num">2</div>
+        <div class="flow-ic"><span class="flow-no">STEP02</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#4f4a3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="34" height="44" rx="3" fill="#fff"/><path d="M16 18h22M16 24h14"/><rect x="16" y="30" width="10" height="8" rx="1.5" fill="#ece5d8"/><rect x="28" y="30" width="10" height="8" rx="1.5" fill="#ece5d8"/><path d="M16 44h22"/><path d="M50 18l6 6-18 18-8 2 2-8z" fill="#e3c98f"/><path d="M46 22l6 6"/></g></svg></div>
         <div><h3>設計</h3><p>伺った内容をもとに、どう整理すれば迷わず使えるかを設計。あなた専用のサンプルページをお作りします(お支払いはご納得後)。</p></div>
       </div>
       <div class="flow-step">
-        <div class="step-num">3</div>
+        <div class="flow-ic"><span class="flow-no">STEP03</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#4f4a3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="36" rx="4" fill="#fff"/><path d="M8 20h48"/><circle cx="13" cy="16" r="1" fill="#4f4a3f"/><circle cx="17" cy="16" r="1" fill="#4f4a3f"/><rect x="13" y="25" width="14" height="18" rx="2" fill="#ece5d8"/><path d="M32 27h18M32 33h18M32 39h11"/><path d="M24 54h16M32 48v6"/></g></svg></div>
         <div><h3>構築</h3><p>顧客情報・予約・タスクなど、必要な情報をまとめたページを本制作。業務に合わせて一つずつ組み立てます。</p></div>
       </div>
       <div class="flow-step">
-        <div class="step-num">4</div>
+        <div class="flow-ic"><span class="flow-no">STEP04</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#4f4a3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="9" fill="#6f695a"/><circle cx="32" cy="32" r="3.5" fill="#fff"/><path d="M32 19v-4M32 49v-4M19 32h-4M49 32h-4M22.8 22.8l-2.8-2.8M44 44l-2.8-2.8M22.8 41.2L20 44M44 20l-2.8 2.8"/><path d="M12 22a22 22 0 0 1 30-12"/><path d="M42 6l1 5-5 1"/><path d="M52 42a22 22 0 0 1-30 12"/><path d="M22 58l-1-5 5-1"/></g></svg></div>
         <div><h3>自動化</h3><p>繰り返しの入力や集計など、面倒な作業をできる範囲で自動化・テンプレート化。日々の手間を減らします。</p></div>
       </div>
       <div class="flow-step">
-        <div class="step-num">5</div>
-        <div><h3>サポート</h3><p>使い方をマニュアル付きでレクチャー。納品後2週間以内なら修正は2回まで。それ以降の手直しやご相談はスポットで承ります。</p></div>
+        <div class="flow-ic"><span class="flow-no">STEP05</span><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#4f4a3f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36v-6a18 18 0 0 1 36 0v6"/><rect x="9" y="34" width="10" height="15" rx="4" fill="#ece5d8"/><rect x="45" y="34" width="10" height="15" rx="4" fill="#ece5d8"/><path d="M50 49v2a6 6 0 0 1-6 6h-7"/><rect x="29" y="54" width="9" height="6" rx="3" fill="#e3c98f"/><path d="M26 28c2 3 10 3 12 0"/></g></svg></div>
+        <div><h3>サポート</h3><p>使い方をマニュアル付きでレクチャー。納品後2週間以内なら修正は2回まで。それ以降の手直しやご相談は、オプションの個別サポートで承ります。</p></div>
       </div>
     </div>
   </div>
@@ -895,13 +919,9 @@
     <h2 class="contact-title">Contact</h2>
     <p>ご相談・ご依頼は、こちらから<br>お気軽にお問い合わせください。</p>
     <div class="contact-btns">
-      <a class="contact-btn" href="mailto:arisa.roff@gmail.com">
-        <svg class="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
-        メールでお問い合わせ
-      </a>
       <a class="contact-btn" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">
         <svg class="ic-line" viewBox="0 0 24 24"><path d="M12 3.5C6.76 3.5 2.5 6.94 2.5 11.18c0 3.8 3.38 6.98 7.94 7.58.31.07.73.2.84.47.09.24.06.62.03.86l-.13.82c-.04.24-.19.95.83.52 1.02-.43 5.5-3.24 7.5-5.55 1.38-1.51 2.04-3.05 2.04-4.72 0-4.24-4.26-7.68-9.5-7.68z"/></svg>
-        LINEでお問い合わせ
+        お問い合わせ
       </a>
     </div>
   </div>
@@ -941,7 +961,7 @@
     const grid=document.querySelector('.tpl-grid'), list=document.getElementById('tplList');
     const z=document.getElementById('tplZoom'), box=z.querySelector('.tpl-zoom-inner');
     const sel={ind:'all',fn:'all',plan:'all'};
-    const PLAN={'シンプル':'simple','オート':'auto','コネクト':'connect'};
+    const PLAN={'シンプル':'simple','ベーシック':'auto','オールインワン':'connect'};
     const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
     const yen=n=>Number(n).toLocaleString('ja-JP');
@@ -951,7 +971,7 @@
       :'<div class="tpl-thumb" aria-hidden="true"><span class="tt-title"></span><span class="tt-row h"></span><span class="tt-row"></span><span class="tt-row"></span><span class="tt-row"></span></div>';
     const priceHtml=it=>it.price==null?'<div class="tpl-price">お見積り</div>':'<div class="tpl-price">'+yen(it.price)+'<span>円'+(it.from?'〜':'')+unit(it)+'（税込）</span></div>';
     const setLine=(it,c)=>it.set?'<p class="'+c+'">'+esc(it.set.split(/[＋+]/).map(x=>x.trim()).filter(Boolean).join(' ＋ '))+'</p>':'';
-    const unit=it=>it.type==='コネクト'?' / 1セット':'';
+    const unit=it=>it.type==='オールインワン'?' / 1セット':'';
     const typeTag=(it,c)=>it.type?'<span class="'+c+'" data-type="'+esc(it.type)+'">'+esc(it.type)+'</span>':'';
 
     const render=items=>{
@@ -1048,9 +1068,10 @@
         if(!Array.isArray(items)||!items.length) return;
         items.sort((a,b)=>(a.order??999)-(b.order??999));
         // 種類がまだ届かないとき（GAS更新前）は、金額からプランを決める
-        const BY_PRICE={12000:'シンプル',18000:'オート',30000:'コネクト'};
-        const PRICE={'シンプル':15000,'オート':22000,'コネクト':42000}; // 料金は種類で決める
-        items.forEach(it=>{if(!it.type) it.type=BY_PRICE[it.price]||''; if(it.price!=null&&PRICE[it.type]) it.price=PRICE[it.type];});
+        const BY_PRICE={12000:'シンプル',18000:'ベーシック',30000:'オールインワン'};
+        const RENAME={'オート':'ベーシック','コネクト':'オールインワン'}; // Notionの種類（旧名）を新しい名前に
+        const PRICE={'シンプル':15000,'ベーシック':22000,'オールインワン':42000}; // 料金は種類で決める
+        items.forEach(it=>{it.type=RENAME[it.type]||it.type; if(!it.type) it.type=BY_PRICE[it.price]||''; if(it.price!=null&&PRICE[it.type]) it.price=PRICE[it.type];});
         render(items); initCards(); apply();
       }).catch(()=>{});
     }
@@ -1096,25 +1117,27 @@
   }));
 </script>
 <script>
-  // 料金：「作ってもらう／自分で作れるようになる」の切り替え（#support で開くと個別サポート）
+  // 前のリンク（#support・#moving）はオプションへ
   (function(){
-    const tabs=document.querySelectorAll('.pt-tab'), panels=document.querySelectorAll('.pt-panel');
-    const show=k=>{tabs.forEach(t=>{const on=t.dataset.panel===k;t.classList.toggle('is-on',on);t.setAttribute('aria-selected',on?'true':'false');});panels.forEach(p=>{p.hidden=p.dataset.panel!==k;});};
-    tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.panel)));
-    const fromHash=()=>{const k={'#support':'self','#moving':'move'}[location.hash];if(k){show(k);document.getElementById('pricing').scrollIntoView();}};
-    fromHash(); window.addEventListener('hashchange',fromHash);
+    const go=()=>{if(location.hash==='#support'||location.hash==='#moving'){const o=document.getElementById('options');if(o)o.scrollIntoView();}};
+    go(); window.addEventListener('hashchange',go);
   })();
 </script>
 <script>
   // 料金シミュレーター：選んだ内容から料金の目安を出し、内容をコピーしてLINEへ
   (function(){
     const box=document.getElementById('estimate'); if(!box) return;
+    // 「はじめる」を押してから、質問を出す
+    const startWrap=box.querySelector('.est-start-wrap'), estBody=box.querySelector('.est-body');
+    const openEst=()=>{startWrap.hidden=true;estBody.hidden=false;};
+    document.getElementById('e-start').addEventListener('click',()=>{openEst();const q=box.querySelector('.est-form');if(q)q.scrollIntoView({behavior:'smooth',block:'start'});});
+    if(location.hash==='#estimate') openEst();
     const LINE='https://lin.ee/vj0TIVS';
     const yen=n=>n.toLocaleString('ja-JP')+'円';
     const num=id=>{const el=document.getElementById(id);let v=parseInt(el.value,10);if(isNaN(v)||v<0)v=0;const max=+el.max||99;if(v>max)v=max;return v;};
     let text='';
     // 構築代行：質問に答えてプランを決める
-    const PLAN={simple:{name:'シンプル',price:15000},auto:{name:'オート',price:22000},connect:{name:'コネクト',price:42000}};
+    const PLAN={simple:{name:'シンプル',price:15000},auto:{name:'ベーシック',price:22000},connect:{name:'オールインワン',price:42000}};
     const CAT={
       customer:{label:'お客様・予約',
         link:'予約の受付も、Notionでしたいですか？',linkHint:'予約フォームから申し込むと、お客様リストに自動で入るようにできます',linkYes:'はい、予約フォームもほしい',linkNo:'いいえ、お客様の情報だけでいい',
@@ -1172,38 +1195,12 @@
     };
     wz.querySelector('.wz-add').addEventListener('click',()=>{picked.push({name:CAT[ans.cat].label,plan:planOf(),terms:ans.terms==='yes'});drawPicked();resetWz();calc();});
     wz.querySelector('.wz-reset').addEventListener('click',resetWz);
-    let path='';
-    box.querySelectorAll('.est-path-opts button').forEach(b=>b.addEventListener('click',()=>{
-      if(path===b.dataset.path) return;
-      path=b.dataset.path;
-      box.querySelectorAll('.est-path-opts button').forEach(x=>x.classList.toggle('is-on',x===b));
-      box.querySelectorAll('.est-group[data-path]').forEach(g=>g.hidden=g.dataset.path!==path);
-      // 選び直したら、もう一方の内容は消す
-      picked.length=0; drawPicked(); resetWz();
-      box.querySelector('input[name="e-course"][value="0"]').checked=true;
-      ['e-spot','e-list','e-doc'].forEach(id=>document.getElementById(id).value=0);
-      document.getElementById('e-paper').checked=false;
-      calc();
-    }));
     const calc=()=>{
       const lines=[], notes=[]; let total=0;
-      const add=(name,qty,unit)=>{if(qty>0){lines.push([name+(qty>1?' × '+qty:''),unit*qty]);total+=unit*qty;}};
       picked.forEach(pk=>{lines.push([pk.name+'（'+PLAN[pk.plan].name+'）',PLAN[pk.plan].price]);total+=PLAN[pk.plan].price;if(pk.terms){lines.push(['予約フォームの規約',4000]);total+=4000;}});
-      const course=+box.querySelector('input[name="e-course"]:checked').value;
-      if(course) {lines.push([course===38000?'3回コース':'5回コース',course]);total+=course;}
-      const user=course>0||picked.length>0;
-      add('スポットサポート（60分）',num('e-spot'),user?8000:10000);
-      if(num('e-spot')&&user) notes.push('スポットは、コース・構築代行と一緒のご利用で8,000円にしています。');
-      add('データ移行：リスト',num('e-list'),12000);
-      const doc=num('e-doc');
-      if(doc>0){
-        if(doc<=10){lines.push(['データ移行：文書・マニュアル（'+doc+'ページ）',15000]);total+=15000;}
-        else {lines.push(['データ移行：文書・マニュアル（'+doc+'ページ）','お見積り']);notes.push('文書が10ページをこえる分は、内容を見てからお見積りします。');}
-      }
-      if(num('e-list')) notes.push('リストは1つ300件までの料金です。');
-      if(document.getElementById('e-paper').checked){lines.push(['データ移行：紙・手帳・メモ','お見積り']);notes.push('紙・手帳・メモからの移行は、量を見てからお見積りします。');}
+      if(document.getElementById('e-move').checked){lines.push(['データ移行','30,000円〜']);total+=30000;notes.push('データ移行は、量や元の形を見てからお見積りします。');}
       const ul=document.getElementById('e-lines');
-      ul.innerHTML=lines.length?lines.map(l=>'<li><span>'+l[0]+'</span><span>'+(typeof l[1]==='number'?yen(l[1]):l[1])+'</span></li>').join(''):'<li class="est-empty">'+(path?'項目を選んでください':'まず「作ってもらいたい」か「自分で作れるようになりたい」かを選んでください')+'</li>';
+      ul.innerHTML=lines.length?lines.map(l=>'<li><span>'+l[0]+'</span><span>'+(typeof l[1]==='number'?yen(l[1]):l[1])+'</span></li>').join(''):'<li class="est-empty">左の質問に答えて、ページを追加してください</li>';
       const hasEst=lines.some(l=>typeof l[1]!=='number');
       document.getElementById('e-total').textContent=yen(total)+(hasEst?'〜':'');
       const note=document.getElementById('e-note'); note.hidden=!notes.length; note.textContent=notes.join(' ');

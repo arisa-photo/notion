@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>法人・チーム向け Notion構築代行｜準備中</title>
+<title>会社・チーム向け Notion構築代行｜準備中</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
@@ -31,13 +31,22 @@
         text-decoration:none;transition:background .2s,color .2s;}
   .back:hover{background:var(--ink);color:#fff;}
   .rule{width:40px;height:1px;background:var(--line);margin:30px auto;}
+  .crumbs{position:absolute;top:0;left:0;right:0;background:#f5f4f0;border-bottom:1px solid #e9e7e1;text-align:left;}
+  .crumbs ol{list-style:none;max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;font-size:12.5px;letter-spacing:.04em;line-height:1.6;color:var(--gray-700);}
+  .crumbs li{display:flex;align-items:center;}
+  .crumbs li+li::before{content:"＞";margin:0 8px;color:#c9c7c0;font-size:11px;}
+  .crumbs a{color:var(--gray-700);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c9c7c0;}
+  .crumbs [aria-current]{color:var(--navy-deep);font-weight:600;}
+  body{position:relative;}
+  @media (max-width:760px){.crumbs ol{font-size:12px;padding:8px 16px;}}
 </style>
 </head>
 <body>
+  <nav class="crumbs" aria-label="現在の場所"><ol><li><a href="index.html">トップページ</a></li><li aria-current="page">会社・チーム向け</li></ol></nav>
   <div class="eyebrow">FOR BUSINESS</div>
-  <h1>法人・チーム向けページは<br>ただいま準備中です</h1>
-  <p>社内ダッシュボード・権限設計・複数名での運用など、法人・チーム向けの導入ページを準備しています。</p>
-  <p>お急ぎの場合は、フリーランス向けページのLINEから「法人での相談」とお伝えください。内容を伺った上で、別途お見積りいたします。</p>
+  <h1>会社・チーム向けページは<br>ただいま準備中です</h1>
+  <p>社内ダッシュボード・権限設計・複数名での運用など、会社・チーム向けの導入ページを準備しています。</p>
+  <p>お急ぎの場合は、フリーランス向けページのLINEから「会社での相談」とお伝えください。内容を伺った上で、別途お見積りいたします。</p>
   <div class="rule"></div>
   <a class="back" href="index.html">← フリーランス向けページへ戻る</a>
 </body>
