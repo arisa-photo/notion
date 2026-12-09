@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Notion構築代行｜arisa notion</title>
+<meta name="description" content="紙・Excel・LINEに散らばった業務情報を、あなた専用のNotionでひとつに整理。個人事業・フリーランス・サロン・ハンドメイド・フォトグラファーの業務に合わせて、迷わず使える形に構築します。1ページ15,000円（税込）から。無料ヒアリング（60分）からご相談いただけます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="arisa notion">
+<meta property="og:title" content="Notion構築代行｜arisa notion">
+<meta property="og:description" content="散らばった業務情報を、ひとつに整理。あなたの業務に合わせて、迷わず使える形にNotionを構築します。">
+<meta property="og:url" content="https://arisa-notion.vercel.app/notion.html">
+<meta property="og:image" content="https://arisa-notion.vercel.app/ogp-notion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -124,6 +134,25 @@
     #flow .flow-step h3{font-size:15px;padding-bottom:4px;margin-bottom:5px;}
     #flow .flow-step p{font-size:12.5px;line-height:1.55;}
   }
+  /* ご依頼の流れ：スクロールで各STEPのイラストと文字が浮かび上がり、イラストの周りの輪が金色に点灯する */
+  @property --flow-a{syntax:'<angle>';inherits:false;initial-value:0deg;}
+  #flow .flow-ic{--ring:6px;--bw:3px;}
+  @media (max-width:760px){#flow .flow-ic{--ring:3px;--bw:2px;}}
+  @media (prefers-reduced-motion: no-preference){
+    #flow.js-flow .flow-ic{opacity:0;transform:translateY(24px) scale(.85);transition:opacity .7s ease, transform .8s cubic-bezier(.34,1.4,.64,1);}
+    #flow.js-flow .flow-step > div:last-child{opacity:0;transform:translateY(20px);transition:opacity .8s ease .25s, transform .8s cubic-bezier(.2,.7,.3,1) .25s;}
+    #flow.js-flow .flow-step.is-on .flow-ic,
+    #flow.js-flow .flow-step.is-on > div:last-child{opacity:1;transform:none;}
+    /* 輪：浮かび上がったあと、上から時計回りに金色で一周点灯し、ほんのり光る */
+    #flow.js-flow .flow-ic::before{content:"";position:absolute;inset:calc((var(--ring) + var(--bw)) * -1);border-radius:50%;pointer-events:none;
+      background:conic-gradient(#d4ae63 var(--flow-a), transparent 0);
+      -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring)));
+              mask:radial-gradient(farthest-side, transparent calc(100% - var(--ring)), #000 calc(100% - var(--ring)));}
+    #flow.js-flow .flow-step.is-on .flow-ic::before{animation:flowRing 1.1s ease-in-out .7s forwards;}
+    #flow.js-flow .flow-step.is-on .flow-ic{animation:flowGlow 1.2s ease 1.7s forwards;}
+    @keyframes flowRing{to{--flow-a:360deg;}}
+    @keyframes flowGlow{0%{filter:drop-shadow(0 0 0 rgba(212,174,99,0));}50%{filter:drop-shadow(0 0 14px rgba(212,174,99,.75));}100%{filter:drop-shadow(0 0 7px rgba(212,174,99,.45));}}
+  }
   .ptable-wrap[hidden]{display:none !important;}
   #problem{position:relative;background:#fff;padding:64px 0 60px;}
   #problem::after{content:"";position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);width:0;height:0;border-left:90px solid transparent;border-right:90px solid transparent;border-top:45px solid #fff;z-index:2;pointer-events:none;}
@@ -154,6 +183,17 @@
     .wy-c{position:static;width:152px;height:152px;padding:10px;}
     .wy-c p{font-size:12.5px;line-height:1.7;}
     .wy-ill{position:static;transform:none;width:105px;order:2;margin-top:6px;}
+  }
+  /* お悩みの吹き出し：画面に入ったら1つずつ「ぽわん」と浮かび出て、そのあとゆっくり上下にただよう */
+  @media (prefers-reduced-motion: no-preference){
+    .wy.js-pop .wy-c{opacity:0;transform:translateY(26px) scale(.55);}
+    .wy.js-pop.wy-on .wy-c{animation:wyPop .8s cubic-bezier(.34,1.56,.64,1) forwards, wyFloat 4.2s ease-in-out infinite;}
+    .wy.js-pop.wy-on .wy-c1{animation-delay:.1s, .9s;}
+    .wy.js-pop.wy-on .wy-c2{animation-delay:.55s, 1.35s;animation-duration:.8s, 4.8s;}
+    .wy.js-pop.wy-on .wy-c3{animation-delay:1s, 1.8s;animation-duration:.8s, 4.4s;}
+    .wy.js-pop.wy-on .wy-c4{animation-delay:1.45s, 2.25s;animation-duration:.8s, 5s;}
+    @keyframes wyPop{0%{opacity:0;transform:translateY(26px) scale(.55);}60%{opacity:1;}100%{opacity:1;transform:translateY(0) scale(1);}}
+    @keyframes wyFloat{0%,100%{opacity:1;transform:translateY(0);}50%{opacity:1;transform:translateY(-7px);}}
   }
   /* issue の写真：高さを7割に、手元を中心に */
   @media (min-width:801px){.worry-photo{aspect-ratio:15/14;align-self:center;}}
@@ -346,7 +386,7 @@
   @media (max-width:760px){
     .est:has(.est-body[hidden]){padding:32px 14px 30px;}
     .est-eyebrow{font-size:13px;}
-    .est .est-lead{font-size:12.5px;}
+    .est .est-lead{font-size:15px;}
     .est .est-start{width:170px;height:170px;border-width:10px;}
     .est-start-sub{font-size:11px;letter-spacing:.24em;}
     .est-start-main{font-size:26px;gap:7px;}
@@ -364,6 +404,95 @@
   .price-monitor{align-self:flex-start;display:inline-block;font-size:11.5px;font-weight:600;color:#8a3346;background:#fbf0f2;border-radius:999px;padding:2px 10px;margin:-6px 0 14px;}
   @media (min-width:769px){.pt-panel[data-panel="self"] .price-grid{grid-template-columns:repeat(3,minmax(0,310px));justify-content:center;}}
   .pt-lead{text-align:center;font-size:13px;line-height:1.9;color:var(--gray-500);margin:0 auto 24px;}
+  /* ===== 12/9 公開チェックの直し：最初の画面の見出し（h1）と相談ボタン ===== */
+  .service-intro .section-head .big-en{font-size:clamp(20px,2.6vw,28px);margin-bottom:18px;}
+  .service-intro .section-head h1.fv-title{display:block;font-family:var(--font-serif);font-weight:600;color:var(--navy-deep);font-size:clamp(28px,4.4vw,44px);line-height:1.5;letter-spacing:.06em;margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+  .service-intro .section-head p.fv-lead{font-size:clamp(15px,1.4vw,17px);line-height:1.9;color:#4f4b44;margin-top:14px;word-break:keep-all;overflow-wrap:anywhere;}
+  .fv-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;}
+  .fv-cta .fv-btn{min-width:220px;padding:13px 28px;font-size:15px;}
+  .service-intro .section-head .fv-cta p.fv-note{margin:0;font-size:14px;color:#605b52;word-break:keep-all;overflow-wrap:anywhere;}
+  @media (max-width:760px){.fv-cta{flex-direction:column;align-items:stretch;gap:10px;}.fv-cta .fv-btn{width:100%;text-align:center;}.service-intro .section-head .fv-cta p.fv-note{text-align:center;}}
+
+  /* ===== 12/9 公開チェックの直し：文字を読みやすい大きさに（本文 SP15px・PC16px前後、13px未満をなくす） ===== */
+  .section-head p{font-size:15px;}
+  .sol-item .sol-point{font-size:13px;}
+  .sol-item h3{font-size:17px;}
+  .sol-item .sol-text{font-size:15px;line-height:1.85;}
+  .pricing .pt-lead,.pt-panel .pt-lead{font-size:15px;line-height:1.85;}
+  .pricing .price-card .pc-sub{font-size:13.5px;}
+  .pricing .price-card .price-desc{font-size:14.5px;}
+  .pricing .price-card ul{font-size:14.5px;}
+  .pricing .price-card .pel-ttl{font-size:13px;}
+  .pricing .price-card .price small{font-size:14px;}
+  .pricing .price-pages{font-size:14px;}
+  .pricing .price-card .btn{font-size:15px;padding:11px 18px;}
+  .pc-reco{font-size:14px;}
+  .price-addon{font-size:15px;}
+  .pt-options-ttl span{font-size:13px;}
+  .pt-options-lead{font-size:15px;}
+  .pt-opt-sub{font-size:14px;}
+  .pt-opt small{font-size:13px;}
+  .est-eyebrow{font-size:14.5px;}
+  .est-lead{font-size:15px;line-height:1.85;}
+  .est-start-sub{font-size:13px;}
+  .est-start-time{font-size:13px;}
+  .tf-tab{font-size:14px;letter-spacing:.04em;}
+  .tf-chip{font-size:13px;}
+  .tpl-card .tpl-type,.tpl-type{font-size:12.5px;line-height:1.7;}
+  .tpl-body h3{font-size:16px;}
+  .tpl-body p{font-size:14px;line-height:1.7;}
+  .tpl-body .tpl-set{font-size:13px;}
+  .tpl-body .tpl-price{font-size:17px;}
+  .tpl-body .tpl-price span{font-size:13px;}
+  .tpl-opts li{font-size:13px;}
+  .tpl-sub{font-size:14.5px;}
+  .tpl-cat h4{font-size:14px;}
+  .tpl-cat li{font-size:14.5px;}
+  #flow .flow-step p{font-size:15.5px;}
+  .voice-quote{font-size:15.5px;}
+  .voice-who-text{font-size:13.5px;}
+  .voice-who-text strong{font-size:14.5px;}
+  .voice-note{font-size:13.5px;}
+  .contact p{font-size:15.5px;}
+  .contact-btn{font-size:15px;}
+  .crumbs a,.crumbs li{font-size:13px;}
+  .est .est-lead{font-size:15px;}
+  .pricing .pc-body .price-exlist ul{font-size:14.5px;}
+  .price-exlist li small{font-size:13px;}
+  .tpl-card .tpl-type,.tpl-type{font-size:13px;}
+  @media (max-width:760px){#flow .flow-no{font-size:13px;letter-spacing:.06em;top:-21px;}}
+  .section-head p.kw,.contact p.kw,.contact-btn,.pricing .price-card .price-desc,.pricing .price-card li span,.pt-opt li span{word-break:keep-all;overflow-wrap:anywhere;}
+  .section-head p,.sol-text,.pt-lead,.est-lead,.tpl-body p,#flow .flow-step p,.voice-quote,.pt-opt li,.price-card li{text-wrap:pretty;}
+  @media (min-width:761px){
+    .section-head p{font-size:16px;}
+    .sol-item .sol-text,.pricing .pt-lead,.est-lead,.price-addon,.pt-options-lead,.contact p{font-size:16px;}
+    #flow .flow-step p{font-size:16px;}
+    .voice-quote{font-size:16px;}
+    .tpl-body p{font-size:15.5px;}
+    .tpl-body h3{font-size:17px;}
+    .pricing .price-card ul,.pricing .pc-body .price-exlist ul,.pricing .price-card .price-desc{font-size:15.5px;}
+    .pt-opt li,.pt-opt-sub{font-size:15.5px;}
+    .tpl-cat li,.tpl-sub{font-size:15.5px;}
+    .tf-tab{font-size:15px;}
+    .tf-chip{font-size:14px;}
+    .voice-who-text{font-size:14.5px;}
+    .voice-note{font-size:14.5px;}
+  }
+  @media (max-width:760px){
+    .wy-c{width:164px;height:164px;}
+    .wy-c p{font-size:13.5px;line-height:1.65;}
+    #flow .flow-step h3{font-size:17px;}
+    #flow .flow-step p{font-size:15px;line-height:1.8;}
+    /* タブは2列×2段にして、「業種から探す」が途中で折り返さないようにする */
+    .tf-tabs{display:grid;grid-template-columns:1fr 1fr;}
+    .tf-tab{font-size:14px;padding:11px 6px;white-space:nowrap;letter-spacing:.02em;}
+    .tpl-body h3{font-size:15.5px;}
+    .tpl-body p{font-size:15px;line-height:1.65;}
+    .pricing .price-card ul,.pricing .pc-body .price-exlist ul{font-size:15px;}
+    .pricing .price-card .price-desc{font-size:15px;}
+    .pt-opt li,.pt-opt-sub{font-size:15px;}
+  }
+  @media (max-width:360px){.wy-c{width:140px;height:140px;padding:8px;}.wy-c p{font-size:13px;}}
 </style>
 </head>
 <body>
@@ -405,8 +534,12 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">NOTION<span class="tag-line"></span><span class="tag-num">01</span></div>
-      <h2>Notion構築代行</h2>
-      <p>散らばった業務情報を、ひとつに整理。<br>あなたの業務に合わせて、迷わず使える形に構築します。</p>
+      <h1 class="fv-title">散らばった業務情報を、<wbr>ひとつに整理。</h1>
+      <p class="fv-lead">あなたの業務に合わせて、<wbr>迷わず使える形に<wbr>Notionを構築します。</p>
+      <div class="fv-cta">
+        <a class="btn btn-primary fv-btn" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">LINEで相談する</a>
+        <p class="fv-note">無料ヒアリング（60分）から<wbr>はじめられます</p>
+      </div>
     </div>
   </div>
 </section>
@@ -415,7 +548,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">ISSUE<span class="tag-line"></span><span class="tag-num">01</span></div>
-      <h2 class="wy-title">こんな<span class="wy-em">お悩み</span><wbr>ありませんか？</h2>
+      <h2 class="wy-title">予約はLINE、<wbr>売上はExcel、<wbr>メモは紙…に<wbr>なっていませんか？</h2>
     </div>
     <div class="wy">
       <div class="wy-bubbles">
@@ -433,7 +566,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="chapter-tag">SOLUTION<span class="tag-line"></span><span class="tag-num">02</span></div>
-      <h2 class="wy-title">そのお悩み<wbr>解決できます</h2>
+      <h2 class="wy-title">「あれ、どこだっけ」を、<wbr>ひとつの画面で<wbr>終わらせます</h2>
     </div>
     <div class="sol-panel">
       <div class="sol-item">
@@ -491,14 +624,14 @@
         <div class="pc-body">
           <div class="price">¥15,000<small> / 1ページ</small></div>
           <span class="pc-line"></span>
-          <p class="price-desc">表1つに記録して、見やすく整えるページ</p>
+          <p class="price-desc">表1つに記録して、<wbr>見やすく整えるページ</p>
           <div class="price-exlist"><p class="pel-ttl">プランに含まれるもの</p>
             <ul>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>無料ヒアリング（60分）</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成（ご納得後にお支払い）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成<wbr>（ご納得後に<wbr>お支払い）</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作成</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>納品時レクチャー30分</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで（納品後2週間以内）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで<wbr>（納品後<wbr>2週間以内）</span></li>
             </ul></div>
           <a class="price-pages" href="#templates" data-plan="simple">具体的に作成できるページを見る<span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
@@ -513,14 +646,14 @@
         <div class="pc-body">
           <div class="price">¥22,000<small> / 1ページ</small></div>
           <span class="pc-line"></span>
-          <p class="price-desc">入力するだけで、集計や計算まで自動でできるページ</p>
+          <p class="price-desc">入力するだけで、<wbr>集計や計算まで<wbr>自動でできるページ</p>
           <div class="price-exlist"><p class="pel-ttl">プランに含まれるもの</p>
             <ul>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>無料ヒアリング（60分）</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成（ご納得後にお支払い）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成<wbr>（ご納得後に<wbr>お支払い）</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作成</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>納品時レクチャー30分</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで（納品後2週間以内）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで<wbr>（納品後<wbr>2週間以内）</span></li>
             </ul></div>
           <a class="price-pages" href="#templates" data-plan="auto">具体的に作成できるページを見る<span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
@@ -534,14 +667,14 @@
         <div class="pc-body">
           <div class="price">¥42,000<small> / 1セット</small></div>
           <span class="pc-line"></span>
-          <p class="price-desc">お客様・予約・入金など、2〜3つのページをつなげてまとめて使えるセット</p>
+          <p class="price-desc">お客様・予約・入金など、<wbr>2〜3つのページを<wbr>つなげて<wbr>まとめて使えるセット</p>
           <div class="price-exlist"><p class="pel-ttl">プランに含まれるもの</p>
             <ul>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>無料ヒアリング（60分）</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成（ご納得後にお支払い）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>サンプル作成<wbr>（ご納得後に<wbr>お支払い）</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作成</span></li>
             <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>納品時レクチャー30分</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで（納品後2週間以内）</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>修正2回まで<wbr>（納品後<wbr>2週間以内）</span></li>
             </ul></div>
           <a class="price-pages" href="#templates" data-plan="connect">具体的に作成できるページを見る<span aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">相談する</a>
@@ -583,9 +716,9 @@
           <p class="pt-opt-sub">今ある情報を、Notionにまとめて移したい方へ</p>
           <div class="pt-opt-prices"><p>¥30,000<small class="from">〜</small></p></div>
           <ul>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Excel・Word・紙の手帳やメモの情報を移します</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>量や元の形を見てから、お見積りをお出しします</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作業が終わったら、お預かりしたデータは削除します</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>Excel・Word・紙の手帳や<wbr>メモの情報を<wbr>移します</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>量や元の形を見てから、<wbr>お見積りを<wbr>お出しします</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span>作業が終わったら、<wbr>お預かりしたデータは<wbr>削除します</span></li>
           </ul>
         </div>
       </div>
@@ -657,7 +790,7 @@
     <div class="section-head">
       <div class="chapter-tag">PAGES<span class="tag-line"></span><span class="tag-num">03</span></div>
       <h2>作成できるページ例</h2>
-      <p>あなたの業種・業態に合わせてカスタマイズします。</p>
+      <p class="kw">あなたの業種・業態に<wbr>合わせて<wbr>カスタマイズします。</p>
     </div>
     <div class="tpl-filter">
       <div class="tf-tabs" role="tablist"><button type="button" class="tf-tab is-on" data-tab="ind">業種から探す</button><button type="button" class="tf-tab" data-tab="fn">機能から探す</button><button type="button" class="tf-tab" data-tab="plan">プランから探す</button><button type="button" class="tf-tab" data-tab="list">一覧から探す</button></div>
@@ -917,17 +1050,18 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <h2 class="contact-title">Contact</h2>
-    <p>ご相談・ご依頼は、こちらから<br>お気軽にお問い合わせください。</p>
+    <p class="kw">散らばった情報、<wbr>まずは60分の<wbr>無料ヒアリングで<wbr>一緒に整理しませんか。</p>
     <div class="contact-btns">
       <a class="contact-btn" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">
         <svg class="ic-line" viewBox="0 0 24 24"><path d="M12 3.5C6.76 3.5 2.5 6.94 2.5 11.18c0 3.8 3.38 6.98 7.94 7.58.31.07.73.2.84.47.09.24.06.62.03.86l-.13.82c-.04.24-.19.95.83.52 1.02-.43 5.5-3.24 7.5-5.55 1.38-1.51 2.04-3.05 2.04-4.72 0-4.24-4.26-7.68-9.5-7.68z"/></svg>
-        お問い合わせ
+        LINEで無料ヒアリングを相談する
       </a>
     </div>
   </div>
 </section>
 
 <footer>
+  <div class="footer-links" style="text-align:center;padding:20px 16px 0;"><a href="tokushoho.html">特定商取引法にもとづく表記</a></div>
   <div class="foot-bottom">© 2026 arisa notion. All rights reserved.</div>
 </footer>
 
@@ -1099,6 +1233,25 @@
           '<span class="voice-who-text"><strong>' + esc(it.name) + '</strong>' + esc(it.role) + '</span></div></div>';
       }).join('');
     }).catch(() => {});
+  })();
+</script>
+<script>
+  // ご依頼の流れ：各STEPが画面に入ったら、浮かび上がって輪が点灯する
+  (function(){
+    const sec=document.getElementById('flow'); if(!sec||!('IntersectionObserver' in window)) return;
+    sec.classList.add('js-flow');
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-on');io.unobserve(e.target);}});},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+    sec.querySelectorAll('.flow-step').forEach(s=>io.observe(s));
+  })();
+</script>
+<script>
+  // お悩みの吹き出し：画面に入ったら1つずつ浮かび出す
+  (function(){
+    const wy=document.querySelector('#problem .wy'); if(!wy) return;
+    if(!('IntersectionObserver' in window)) return;
+    wy.classList.add('js-pop');
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){wy.classList.add('wy-on');io.disconnect();}});},{threshold:.25});
+    io.observe(wy);
   })();
 </script>
 <script>
