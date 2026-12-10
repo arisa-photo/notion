@@ -942,3 +942,15 @@ nav.crumbs,nav.crumbs[aria-label]{display:block;gap:0;font-size:inherit;}
 
 /* サービスカードの説明文：言葉の途中で折り返さない */
 .svc-card p{word-break:keep-all;overflow-wrap:anywhere;}
+
+/* スマホの story：写真を「お客様に、もっと愛される〜」の下に */
+@media (max-width:760px){
+  .home-story .hs-grid{display:flex;flex-direction:column;gap:0;}
+  .home-story .hs-grid .section-head{display:contents;}
+  .home-story .hs-grid .section-head > *{order:2;}
+  .home-story .hs-grid .section-head > .big-en,
+  .home-story .hs-grid .section-head > .chapter-tag,
+  .home-story .hs-grid .section-head > h2,
+  .home-story .hs-grid .section-head > .st-catch{order:0;}
+  .home-story .hs-photo{order:1;margin:8px auto 28px;width:50%;}
+}
