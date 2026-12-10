@@ -484,8 +484,15 @@
     #flow .flow-step h3{font-size:17px;}
     #flow .flow-step p{font-size:15px;line-height:1.8;}
     /* タブは2列×2段にして、「業種から探す」が途中で折り返さないようにする */
-    .tf-tabs{display:grid;grid-template-columns:1fr 1fr;}
-    .tf-tab{font-size:14px;padding:11px 6px;white-space:nowrap;letter-spacing:.02em;}
+    /* スマホは、下線のタブではなく、ひとつの枠の中で選んだものが白く浮くボタンにする（2列×2段で見やすく） */
+    .tf-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#ece7dc;border:0;border-radius:12px;margin-bottom:14px;}
+    .tf-tab{font-size:14px;padding:10px 6px;white-space:nowrap;letter-spacing:.02em;border:0;border-radius:9px;margin:0;color:#7d786e;}
+    .tf-tab.is-on{background:#fff;color:#42403a;font-weight:700;box-shadow:0 1px 3px rgba(66,64,58,.15);}
+    /* 一覧の行：ページ名を1行目に全幅で出し、料金はその下に（名前が細かく折れないように） */
+    .tl-row{grid-template-columns:1fr;gap:4px;}
+    .tl-row dt{grid-row:1;font-size:15px;}
+    .tl-row .tl-price{grid-row:2;white-space:normal;}
+    .tl-row .tl-desc{grid-row:3;font-size:14px;line-height:1.7;}
     .tpl-body h3{font-size:15.5px;}
     .tpl-body p{font-size:15px;line-height:1.65;}
     .pricing .price-card ul,.pricing .pc-body .price-exlist ul{font-size:15px;}
@@ -493,6 +500,31 @@
     .pt-opt li,.pt-opt-sub{font-size:15px;}
   }
   @media (max-width:360px){.wy-c{width:140px;height:140px;padding:8px;}.wy-c p{font-size:13px;}}
+  .wz-picked-ttl{font-size:13px;font-weight:700;color:#6f695a;margin:16px 0 6px;letter-spacing:.04em;}
+  .wz-picked-ttl[hidden]{display:none;}
+  .wz-picked-ttl + .wz-picked{margin-top:0;}
+  .tf-search{margin:4px 0 14px;}
+  .tf-search[hidden],.tpl-list [hidden]{display:none!important;}
+  .tf-search input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#42403a;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%237d786e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px 50%;border:1px solid #d9d3c6;border-radius:999px;padding:11px 16px 11px 42px;-webkit-appearance:none;appearance:none;}
+  .tf-search input:focus{outline:none;border-color:#6f695a;box-shadow:0 0 0 3px rgba(111,105,90,.15);}
+  .tf-search input::placeholder{color:#9b968b;}
+  .tf-search-none{font-size:14px;color:#7d786e;margin:12px 4px 0;}
+  .tl-group{border-bottom:1px solid #e2ddd2;padding:0;}
+  .tl-group:first-child{border-top:1px solid #e2ddd2;}
+  .tl-group summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 4px;cursor:pointer;font-size:15px;font-weight:700;color:#42403a;}
+  .tl-group summary::-webkit-details-marker{display:none;}
+  .tl-group summary::after{content:"" !important;font-size:0;margin-left:auto;width:8px;height:8px;border-right:1.5px solid #6f695a;border-bottom:1.5px solid #6f695a;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none;}
+  .tl-group[open] summary::after{content:"";transform:rotate(-135deg) translateY(-1px);}
+  .tl-group summary:hover{background:#f6f3ec;}
+  .tl-count{font-size:12px;font-weight:400;color:#7d786e;background:#f1ede4;border-radius:999px;padding:2px 9px;}
+  .tl-group dl{border-top:1px solid #e2ddd2;margin:0 0 10px;}
+  .tl-group dl .tl-row:last-child{border-bottom:0;}
+  /* 締めの相談ボタン：フッターと同じ色で塗る。ホバーで少し濃くして浮かせる */
+  #contact .contact-btn{background:#6f695a;border-color:#6f695a;color:#fff;font-size:16px;font-weight:600;padding:15px 40px;min-width:240px;box-shadow:0 4px 14px rgba(111,105,90,.25);transition:background .25s ease,box-shadow .25s ease,transform .25s ease;}
+  #contact .contact-btn .ic-line{fill:#fff;width:18px;height:18px;}
+  #contact .contact-btn:hover{background:#57524a;border-color:#57524a;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(87,82,74,.3);}
+  #contact .contact-btn:active{transform:translateY(0);box-shadow:0 2px 8px rgba(87,82,74,.25);}
+  @media (prefers-reduced-motion:reduce){#contact .contact-btn,#contact .contact-btn:hover{transform:none;transition:background .25s ease;}}
 </style>
 </head>
 <body>
@@ -731,7 +763,6 @@
       <div class="est-body" hidden>
         <div class="est-form">
           <fieldset class="est-group">
-            <legend>作ってもらう（構築代行）</legend>
             <p class="wz-lead">質問に答えると、合うプランがわかります。作りたいページが2つ以上あるときは、1つずつ追加してください。</p>
             <div class="wz" id="wz">
               <div class="wz-step" data-q="cat">
@@ -765,6 +796,7 @@
                 <div class="wz-actions"><button type="button" class="wz-add">このページを追加</button><button type="button" class="wz-reset">最初から選び直す</button></div>
               </div>
             </div>
+            <p class="wz-picked-ttl" id="wz-picked-ttl" hidden>追加したページ</p>
             <ul class="wz-picked" id="wz-picked"></ul>
           </fieldset>
           <fieldset class="est-group">
@@ -774,7 +806,7 @@
         </div>
         <div class="est-result" aria-live="polite">
           <p class="est-res-ttl">料金の目安</p>
-          <ul class="est-lines" id="e-lines"><li class="est-empty">左の質問に答えて、ページを追加してください</li></ul>
+          <ul class="est-lines" id="e-lines"><li class="est-empty">質問に答えると、ここに料金の目安が出ます</li></ul>
           <div class="est-total"><span>合計（税込）</span><b id="e-total">0円</b></div>
           <p class="est-note" id="e-note" hidden></p>
           <button type="button" class="btn btn-primary est-send" id="e-send" disabled>この内容をコピーしてLINEで相談</button>
@@ -793,10 +825,11 @@
       <p class="kw">あなたの業種・業態に<wbr>合わせて<wbr>カスタマイズします。</p>
     </div>
     <div class="tpl-filter">
-      <div class="tf-tabs" role="tablist"><button type="button" class="tf-tab is-on" data-tab="ind">業種から探す</button><button type="button" class="tf-tab" data-tab="fn">機能から探す</button><button type="button" class="tf-tab" data-tab="plan">プランから探す</button><button type="button" class="tf-tab" data-tab="list">一覧から探す</button></div>
-      <div class="tf-chips" data-key="ind"><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="freelance">フリーランス・個人事業</button><button type="button" class="tf-chip" data-v="photo">フォトグラファー・クリエイター</button><button type="button" class="tf-chip" data-v="handmade">ハンドメイド・物販</button><button type="button" class="tf-chip" data-v="school">教室・講師</button><button type="button" class="tf-chip" data-v="salon">サロン・美容</button><button type="button" class="tf-chip" data-v="private">プライベート</button></div>
+      <div class="tf-tabs" role="tablist"><button type="button" class="tf-tab is-on" data-tab="plan">プランから探す</button><button type="button" class="tf-tab" data-tab="fn">機能から探す</button><button type="button" class="tf-tab" data-tab="ind">業種から探す</button><button type="button" class="tf-tab" data-tab="list">一覧から探す</button></div>
+      <div class="tf-search" id="tlSearchWrap" hidden><input type="search" id="tlSearch" placeholder="キーワードで探す（例：予約）" aria-label="ページを検索" enterkeyhint="search"><p class="tf-search-none" id="tlNone" hidden>見つかりませんでした。別の言葉でお試しください。</p></div>
+      <div class="tf-chips" data-key="ind" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="freelance">フリーランス・個人事業</button><button type="button" class="tf-chip" data-v="photo">フォトグラファー・クリエイター</button><button type="button" class="tf-chip" data-v="handmade">ハンドメイド・物販</button><button type="button" class="tf-chip" data-v="school">教室・講師</button><button type="button" class="tf-chip" data-v="salon">サロン・美容</button><button type="button" class="tf-chip" data-v="private">プライベート</button></div>
       <div class="tf-chips" data-key="fn" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="customer">顧客・予約</button><button type="button" class="tf-chip" data-v="money">お金の管理</button><button type="button" class="tf-chip" data-v="progress">進行・スケジュール</button><button type="button" class="tf-chip" data-v="goods">商品・在庫</button><button type="button" class="tf-chip" data-v="share">お客様への共有</button><button type="button" class="tf-chip" data-v="stock">記録・ストック</button><button type="button" class="tf-chip" data-v="sns">SNS・発信</button><button type="button" class="tf-chip" data-v="life">暮らし</button></div>
-      <div class="tf-chips" data-key="plan" hidden><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="simple">シンプル（15,000円）</button><button type="button" class="tf-chip" data-v="auto">ベーシック（22,000円）</button><button type="button" class="tf-chip" data-v="connect">オールインワン（42,000円）</button></div>
+      <div class="tf-chips" data-key="plan"><button type="button" class="tf-chip is-on" data-v="all">すべて</button><button type="button" class="tf-chip" data-v="simple">シンプル（15,000円）</button><button type="button" class="tf-chip" data-v="auto">ベーシック（22,000円）</button><button type="button" class="tf-chip" data-v="connect">オールインワン（42,000円）</button></div>
     </div>
     <div class="tpl-view">
     <div class="tpl-grid">
@@ -1054,7 +1087,7 @@
     <div class="contact-btns">
       <a class="contact-btn" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">
         <svg class="ic-line" viewBox="0 0 24 24"><path d="M12 3.5C6.76 3.5 2.5 6.94 2.5 11.18c0 3.8 3.38 6.98 7.94 7.58.31.07.73.2.84.47.09.24.06.62.03.86l-.13.82c-.04.24-.19.95.83.52 1.02-.43 5.5-3.24 7.5-5.55 1.38-1.51 2.04-3.05 2.04-4.72 0-4.24-4.26-7.68-9.5-7.68z"/></svg>
-        LINEで無料ヒアリングを相談する
+        無料で相談する
       </a>
     </div>
   </div>
@@ -1186,6 +1219,32 @@
         pick(group,btn); apply();
       });
     });
+    // 一覧の検索：ページ名・説明・プラン名に入力した言葉を含む行だけ出す
+    const sWrap=document.getElementById('tlSearchWrap'), sInput=document.getElementById('tlSearch'), sNone=document.getElementById('tlNone');
+    const norm=t=>(t||'').toLowerCase().replace(/[\s\u3000]/g,'');
+    const search=()=>{
+      const q=norm(sInput.value); let n=0;
+      list.querySelectorAll('.tl-group').forEach(g=>{
+        let k=0;
+        g.querySelectorAll('.tl-row').forEach(r=>{const ok=!q||norm(r.textContent).includes(q); r.hidden=!ok; if(ok)k++;});
+        g.hidden=!k; g.open=!!q&&k>0; n+=k;
+        const c=g.querySelector('.tl-count'); if(c) c.textContent=k+'件';
+      });
+      sNone.hidden=!q||n>0;
+    };
+    sInput.addEventListener('input',search);
+    // ジャンルの見出し（h4）と行（dl）を、開け閉めできるまとまりにする。最初は閉じておく
+    const groupList=()=>{
+      list.querySelectorAll(':scope > h4').forEach(h=>{
+        const dl=h.nextElementSibling; if(!dl||dl.tagName!=='DL') return;
+        const d=document.createElement('details'); d.className='tl-group';
+        const n=dl.querySelectorAll('.tl-row').length;
+        d.innerHTML='<summary><span class="tl-gname"></span><span class="tl-count">'+n+'件</span></summary>';
+        d.querySelector('.tl-gname').textContent=h.textContent;
+        h.replaceWith(d); d.appendChild(dl);
+      });
+    };
+    groupList();
     document.querySelectorAll('.tf-tab').forEach(tab=>{
       tab.addEventListener('click',()=>{
         const t=tab.dataset.tab;
@@ -1193,6 +1252,7 @@
         groups.forEach(g=>{g.hidden=g.dataset.key!==t; pick(g,g.querySelector('[data-v=all]'));});
         apply();
         view.hidden=t==='list'; list.hidden=t!=='list';
+        sWrap.hidden=t!=='list';
       });
     });
 
@@ -1206,7 +1266,7 @@
         const RENAME={'オート':'ベーシック','コネクト':'オールインワン'}; // Notionの種類（旧名）を新しい名前に
         const PRICE={'シンプル':15000,'ベーシック':22000,'オールインワン':42000}; // 料金は種類で決める
         items.forEach(it=>{it.type=RENAME[it.type]||it.type; if(!it.type) it.type=BY_PRICE[it.price]||''; if(it.price!=null&&PRICE[it.type]) it.price=PRICE[it.type];});
-        render(items); initCards(); apply();
+        render(items); groupList(); initCards(); apply(); search();
       }).catch(()=>{});
     }
   })();
@@ -1296,7 +1356,7 @@
         link:'予約の受付も、Notionでしたいですか？',linkHint:'予約フォームから申し込むと、お客様リストに自動で入るようにできます',linkYes:'はい、予約フォームもほしい',linkNo:'いいえ、お客様の情報だけでいい',
         auto:'来店回数や、最後に来た日を自動で出したいですか？',autoHint:'次にご案内する日の目安も出せます',autoYes:'はい、自動で出したい',autoNo:'いいえ、連絡先や情報が一覧で見られれば十分',
         ex:{simple:'顧客リスト（お客様の連絡先や情報を一覧で）',auto:'顧客管理（来店回数・最後に来た日などを自動で計算）',connect:'顧客管理＋予約フォーム（顧客リスト＋来店履歴＋予約フォーム）'}},
-      money:{label:'お金',
+      money:{label:'お金（売上・経費・入金）',
         link:'お客様や受講生ごとに、入金されたかを確認したいですか？',linkHint:'例：受講生リストと月謝の入金をつなげて、未入金の人がすぐわかる',linkYes:'はい、人ごとに入金を見たい',linkNo:'いいえ、お金の出入りがわかればいい',
         auto:'月ごとの売上・経費・利益を、自動で計算したいですか？',autoHint:'入力するだけで、月ごとの合計が出ます',autoYes:'はい、自動で計算したい',autoNo:'いいえ、記録できれば十分',
         ex:{simple:'お金の記録（計算はせず、一覧で見る）',auto:'収支管理・支出管理・請求書と入金の管理',connect:'受講生・入金管理（受講生リスト＋月謝の入金）'}},
@@ -1327,14 +1387,15 @@
       wz.querySelector('.wz-plan').innerHTML='おすすめ：'+PLAN[pl].name+'<small>'+PLAN[pl].price.toLocaleString('ja-JP')+'円'+(pl==='connect'?' / 1セット':' / 1ページ')+(ans.terms==='yes'?'＋規約 4,000円':'')+'</small>';
       wz.querySelector('.wz-ex').textContent='たとえば：'+c.ex[pl];
       result.hidden=false;
+      calc();
     };
-    const resetWz=()=>{ans={};wz.querySelectorAll('.wz-step').forEach(st=>{st.hidden=st.dataset.q!=='cat';st.querySelectorAll('button').forEach(b=>b.classList.remove('is-on'));});result.hidden=true;};
+    const resetWz=()=>{ans={};wz.querySelectorAll('.wz-step').forEach(st=>{st.hidden=st.dataset.q!=='cat';st.querySelectorAll('button').forEach(b=>b.classList.remove('is-on'));});result.hidden=true;calc();};
     wz.querySelectorAll('.wz-step').forEach(st=>st.querySelectorAll('.wz-opts button').forEach(b=>b.addEventListener('click',()=>{
       const q=st.dataset.q; ans[q]=b.dataset.v;
       st.querySelectorAll('button').forEach(x=>x.classList.toggle('is-on',x===b));
       // 後ろの質問を消してから、次を出す
       const order=['cat','link','auto','terms']; order.slice(order.indexOf(q)+1).forEach(k=>{delete ans[k];const s2=step(k);s2.hidden=true;s2.querySelectorAll('button').forEach(x=>x.classList.remove('is-on'));});
-      result.hidden=true;
+      result.hidden=true;calc();
       const c=CAT[ans.cat];
       if(q==='cat'){const t=(sel,v)=>wz.querySelector(sel).textContent=v;t('.wz-link-q',c.link);t('.wz-link-hint',c.linkHint);t('.wz-link-yes',c.linkYes);t('.wz-link-no',c.linkNo);t('.wz-auto-q',c.auto);t('.wz-auto-hint',c.autoHint);t('.wz-auto-yes',c.autoYes);t('.wz-auto-no',c.autoNo);step('link').hidden=false;}
       else if(q==='link'){ if(ans.link==='yes'){ if(ans.cat==='customer'){step('terms').hidden=false;} else showResult(); } else step('auto').hidden=false; }
@@ -1343,6 +1404,7 @@
     })));
     const drawPicked=()=>{
       const ul=document.getElementById('wz-picked');
+      document.getElementById('wz-picked-ttl').hidden=!picked.length;
       ul.innerHTML=picked.map((pk,n)=>'<li><span>'+pk.name+'：'+PLAN[pk.plan].name+(pk.terms?'＋規約':'')+'</span><button type="button" data-n="'+n+'">削除</button></li>').join('');
       ul.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{picked.splice(+b.dataset.n,1);drawPicked();calc();}));
     };
@@ -1350,10 +1412,12 @@
     wz.querySelector('.wz-reset').addEventListener('click',resetWz);
     const calc=()=>{
       const lines=[], notes=[]; let total=0;
-      picked.forEach(pk=>{lines.push([pk.name+'（'+PLAN[pk.plan].name+'）',PLAN[pk.plan].price]);total+=PLAN[pk.plan].price;if(pk.terms){lines.push(['予約フォームの規約',4000]);total+=4000;}});
+      picked.forEach(pk=>{lines.push([pk.name+'：'+PLAN[pk.plan].name,PLAN[pk.plan].price]);total+=PLAN[pk.plan].price;if(pk.terms){lines.push(['予約フォームの規約',4000]);total+=4000;}});
+      // 答え終わって、まだ「このページを追加」を押していないページも目安に入れる
+      if(!result.hidden&&ans.cat){const pl=planOf();lines.push([CAT[ans.cat].label+'：'+PLAN[pl].name,PLAN[pl].price]);total+=PLAN[pl].price;if(ans.terms==='yes'){lines.push(['予約フォームの規約',4000]);total+=4000;}}
       if(document.getElementById('e-move').checked){lines.push(['データ移行','30,000円〜']);total+=30000;notes.push('データ移行は、量や元の形を見てからお見積りします。');}
       const ul=document.getElementById('e-lines');
-      ul.innerHTML=lines.length?lines.map(l=>'<li><span>'+l[0]+'</span><span>'+(typeof l[1]==='number'?yen(l[1]):l[1])+'</span></li>').join(''):'<li class="est-empty">左の質問に答えて、ページを追加してください</li>';
+      ul.innerHTML=lines.length?lines.map(l=>'<li><span>'+l[0]+'</span><span>'+(typeof l[1]==='number'?yen(l[1]):l[1])+'</span></li>').join(''):'<li class="est-empty">質問に答えると、ここに料金の目安が出ます</li>';
       const hasEst=lines.some(l=>typeof l[1]!=='number');
       document.getElementById('e-total').textContent=yen(total)+(hasEst?'〜':'');
       const note=document.getElementById('e-note'); note.hidden=!notes.length; note.textContent=notes.join(' ');

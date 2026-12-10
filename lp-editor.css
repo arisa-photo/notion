@@ -1,0 +1,5 @@
+/* KsLP Editor with do が生成したファイルです。手で編集する場合は lp-editor.json も合わせて直してください。 */
+/* スマホ用・PC用の文（data-lpe-only）：もう一方の画面幅では隠す */
+@media (max-width: 760px) { [data-lpe-only="pc"] { display: none !important; } }
+@media (min-width: 761px) { [data-lpe-only="sp"] { display: none !important; } }
+[data-lpe="evbhja7"]{display:flex !important;flex-direction:column !important}
