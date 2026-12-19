@@ -1608,3 +1608,35 @@ header .btn-primary:hover,header .btn-primary:focus,.menu-overlay .btn-primary:h
 /* （12/19）時間の締めの一文を太字に */
 .t-close,.t-close span,.t-close em{font-weight:700;}
 .home-time .t-close em,section .t-close em{font-weight:700!important;}
+/* （12/19）ヒーローの説明文を2つに。2つ目は少し小さく */
+.hero p.lead{margin-bottom:12px;}
+.hero p.lead.lead-sub{font-size:13px;font-weight:400;color:#6b5e55;margin-bottom:28px;}
+@media (max-width:760px){ .hero p.lead.lead-sub{font-size:12px;margin-bottom:18px;} }
+/* （12/19）時間の締めの一文を1.3倍に */
+.home-time .t-close{font-size:clamp(23px,6.2vw,29px);word-break:keep-all;overflow-wrap:anywhere;}
+.hero p.lead.lead-sub{word-break:keep-all;overflow-wrap:anywhere;}
+/* （12/19）トップのお悩み欄の下：導入サポートのページと同じ、まっすぐな区切り＋小さくなめらかな先 */
+.home-pain::after{left:50%;right:auto;width:84px;height:22px;bottom:-21px;transform:translateX(-50%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;}
+@media (min-width:768px){ .home-pain::after{width:110px;height:29px;bottom:-28px;} }
+/* （12/19）教科書のお悩み欄の下：同じ、まっすぐな区切り＋小さくなめらかな先 */
+.tb-pain{position:relative;}
+.tb-pain::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:84px;height:22px;bottom:-21px;z-index:2;pointer-events:none;background:inherit;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;}
+@media (min-width:768px){ .tb-pain::after{width:110px;height:29px;bottom:-28px;} }
+/* （12/19）教科書：前のとがった三角は使わず、上の新しい区切りだけに */
+.tb-arrow{display:none;}
+/* （12/20）教科書 POINT 02：ラベルの下から枠で囲む */
+.tb-frame{background:#fff;border:1px solid #E4DBD1;border-radius:18px;padding:34px 22px 26px;box-shadow:0 8px 24px rgba(46,42,39,.06);}
+@media (min-width:768px){.tb-frame{padding:46px 48px 36px;}}
+@media (max-width:767px){
+  .tb-frame{padding:28px 14px 22px;margin-left:-6px;margin-right:-6px;}
+  .tb-frame .tl-ch li{padding-left:2.2em;text-indent:-2.2em;}
+  .tb-frame .tl-part{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;}
+}
+@media (max-width:767px){
+  .tb-frame .tl-ch li{padding-left:0;text-indent:0;display:flex;}
+  .tb-frame .tl-ch li span{flex:none;min-width:2em;}
+}

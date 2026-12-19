@@ -998,3 +998,215 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 @media (min-width: 768px) { #cases .case-img.has-img::after { width: 34px; height: 34px; background-size: 18px; } }
 /* （12/19）拡大マークを「」の四すみの形に */
 #cases .case-img.has-img::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345392f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E"); }
+/* （12/19）FVの一文のあとの説明 */
+.fv-sub { margin: 10px 0 0; font-size: 14px; line-height: 1.8; color: #6b5e55; letter-spacing: .04em; }
+.fv-sub span { display: inline-block; }
+@media (max-width: 767px) { .fv-sub { font-size: 13px; } .fv-sub span { display: block; } }
+/* （12/19）Before・Afterのイラストを70%に */
+.gather-img { width: 70%; height: auto; margin-left: auto; margin-right: auto; }
+.gather-fig .gather-img { width: 70%; }
+/* （12/19）Before・Afterの枠を外す */
+.gather-fig, .gather-fig.is-before, .gather-fig.is-after { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+/* （12/19）オプションの単位 */
+.opt dd .opt-unit { font-family: inherit; font-size: 12px; color: var(--gray); margin-left: 2px; }
+@media (max-width: 767px) { .opt dt { flex-shrink: 0; } .opt dd .opt-unit { display: block; } .opt dd { white-space: normal; } }
+@media (max-width: 767px) { .opt dd { white-space: nowrap; } .opt dt { flex-shrink: 1; min-width: 7em; } }
+/* （12/19）おすすめプランの中は白に */
+.plan.is-reco { background: #fff !important; }
+/* （12/19）ライトの選べる業務の注意書き */
+.plan .p-chip-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: #8A7A6C; }
+/* （12/19）ライトプランの説明・選べる業務・例・別料金、プランの違い */
+.plan .p-desc { margin: 14px 0 0; font-size: 14.5px; line-height: 1.85; color: #45392F; }
+.plan .p-areas { display: grid; gap: 12px; }
+.plan .p-area-ttl { font-size: 14px; font-weight: 700; color: #45392F; margin: 0 0 6px; }
+.plan .p-example { margin: 16px 0 0; padding: 14px 16px; border: 1px solid #E4DBD1; border-radius: 10px; background: #fff; }
+.plan .p-example-ttl { font-size: 13.5px; font-weight: 700; color: #76624F; margin: 0 0 6px; }
+.plan .p-example p:not(.p-example-ttl) { font-size: 14px; line-height: 1.85; margin: 0; }
+.plan .p-extra { display: grid; gap: 4px; }
+.plan .p-extra li { position: relative; padding-left: 16px; font-size: 14.5px; }
+.plan .p-extra li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #A88B74; }
+.plan .p-chip-note, .plan .p-desc, .plan .p-example p { word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .plan.is-reco .p-areas { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
+.p-diff { max-width: 760px; margin: 28px auto 0; padding: 18px 22px; border: 1px solid #E4DBD1; border-radius: 14px; background: #fff; text-align: left; }
+.p-diff-ttl { font-family: var(--serif); font-size: 16px; text-align: center; margin: 0 0 10px; color: #45392F; }
+.p-diff dl > div { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid #E4DBD1; }
+.p-diff dt { flex: 0 0 8.5em; font-weight: 700; font-size: 14.5px; }
+.p-diff dd { margin: 0; font-size: 14.5px; line-height: 1.8; }
+@media (max-width: 767px) { .p-diff dl > div { flex-direction: column; gap: 2px; } .p-diff dt { flex-basis: auto; } }
+.sup-list .sup-tag + .sup-tag { margin-left: 6px; }
+.plan .nw { white-space: nowrap; }
+/* （12/19）プレミアムプランの「〜」 */
+.plan .p-yen .p-kara { font-size: .55em; margin: 0 2px 0 1px; color: inherit; }
+
+/* （12/19）お悩み欄の下：まっすぐな区切りの真ん中に、小さくなめらかな吹き出しの先 */
+#problem::after {
+  width: 84px; height: 22px; bottom: -21px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+@media (min-width: 768px) {
+  #problem::after { width: 110px; height: 29px; bottom: -28px; }
+}
+/* （12/19）Before/After の説明は、いつも2行に */
+.gather-fig figcaption span { display: block; }
+
+/* （12/19）「情報がひとつにつながると」：3枚の別々のカードに。数字はカードの上に半分かかる形、見出し→イラスト→説明の順 */
+#before-after .sol-panel { display: grid; gap: 56px; background: transparent; border: 0; box-shadow: none; padding: 30px 0 0; border-radius: 0; }
+#before-after .sol-item { display: flex; flex-direction: column; align-items: center; position: relative; background: #fff; border: 1px solid #e4dbd1; border-radius: 18px; box-shadow: 0 8px 22px rgba(46,42,39,.07); padding: 50px 24px 28px; }
+#before-after .sol-item + .sol-item { border-top: 1px solid #e4dbd1; border-left: 1px solid #e4dbd1; }
+#before-after .sol-point { order: 0; position: absolute; top: 0; left: 50%; transform: translate(-50%, -62%); margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1; letter-spacing: 0; background: none; }
+#before-after .sol-point span { font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: .12em; color: #45392F; margin-bottom: 4px; }
+#before-after .sol-point b { font-family: var(--serif); font-weight: 400; font-size: 54px; line-height: 1; color: #45392F; background: linear-gradient(to bottom, transparent 55%, #fff 55%); padding: 0 6px; }
+#before-after .sol-item h3 { order: 1; margin-top: 0; font-size: 19px; line-height: 1.7; }
+#before-after .sol-ill { order: 2; width: 150px; margin: 18px auto 16px; }
+#before-after .sol-text { order: 3; margin-top: 0; }
+@media (min-width: 768px) {
+  #before-after .sol-panel { grid-template-columns: repeat(3, 1fr); gap: 22px; padding-top: 36px; }
+  #before-after .sol-item { padding: 54px 26px 30px; }
+  #before-after .sol-point b { font-size: 60px; }
+}
+#before-after .sol-panel { padding-top: 58px; }
+@media (min-width: 768px) { #before-after .sol-panel { padding-top: 64px; } }
+/* （12/19）POINTと数字は、カードの中のいちばん上に */
+#before-after .sol-panel { padding-top: 28px; }
+#before-after .sol-item { padding-top: 30px; }
+#before-after .sol-point { position: static; transform: none; margin: 0 0 16px; }
+#before-after .sol-point b { background: none; padding: 0; }
+@media (min-width: 768px) {
+  #before-after .sol-panel { padding-top: 36px; }
+  #before-after .sol-item { padding-top: 34px; }
+}
+#before-after .sol-panel { gap: 24px; }
+@media (min-width: 768px) { #before-after .sol-panel { gap: 22px; } }
+/* （12/19）POINTのカードに色を：数字はピンク、上はベージュの帯、イラストはベージュの丸の上に */
+#before-after .sol-item { overflow: hidden; background: linear-gradient(to bottom, #F7F2EC 0, #F7F2EC 132px, #fff 132px); border-color: #E4DBD1; }
+#before-after .sol-point span { color: #76624F; }
+#before-after .sol-point b { color: #EE8796; }
+#before-after .sol-item h3 { color: #45392F; }
+#before-after .sol-item h3::after { content: ""; display: block; width: 28px; height: 2px; margin: 12px auto 0; background: #EE8796; border-radius: 2px; }
+#before-after .sol-ill { width: 168px; height: 168px; border-radius: 50%; background: #F7F2EC; display: flex; align-items: center; justify-content: center; margin: 20px auto 18px; }
+#before-after .sol-ill svg { width: 128px; }
+@media (min-width: 768px) {
+  #before-after .sol-item { background: linear-gradient(to bottom, #F7F2EC 0, #F7F2EC 140px, #fff 140px); }
+}
+/* ベージュの帯は、POINTと数字の所だけに（見出しにかからないように） */
+#before-after .sol-item, #before-after .sol-item:nth-child(n) { background: #fff; }
+#before-after .sol-point { align-self: stretch; background: #F7F2EC; margin: -30px -24px 20px; padding: 22px 0 16px; }
+@media (min-width: 768px) {
+  #before-after .sol-point { margin: -34px -26px 20px; padding: 24px 0 18px; }
+}
+/* （12/19）おすすめをプレミアムに移したので、ライトの選べる業務の2列は .is-reco に関係なく */
+@media (min-width: 768px) { .plan .p-areas { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
+
+/* （12/19）プランごとの内容：比べる表（左に項目、右にライト・プレミアム） */
+.cmp { max-width: 820px; margin: 36px auto 0; }
+.cmp-ttl { font-family: var(--serif); font-size: 18px; text-align: center; color: #45392F; margin: 0 0 14px; }
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(46,42,39,.07); border: 1px solid #E4DBD1; }
+.cmp-table thead th { padding: 14px 6px 12px; color: #fff; font-weight: 700; text-align: center; vertical-align: bottom; line-height: 1.3; }
+.cmp-table thead td { background: #fff; width: 36%; }
+.cmp-table thead th span { display: block; font-size: 15px; letter-spacing: .04em; }
+.cmp-table thead th b { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; margin-top: 4px; }
+.cmp-table thead th i { display: inline-block; font-style: normal; font-size: 11px; font-weight: 700; background: #fff; color: #EE8796; border-radius: 99px; padding: 2px 10px; margin-bottom: 6px; }
+.cmp-light { background: #76624F; }
+.cmp-prem { background: #EE8796; }
+.cmp-table tbody th, .cmp-table tbody td { padding: 12px 8px; border-top: 1px solid #EFE8E0; font-size: 14px; line-height: 1.6; vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere; }
+.cmp-table tbody tr:nth-child(even) th, .cmp-table tbody tr:nth-child(even) td { background: #FBF8F4; }
+.cmp-table tbody th { text-align: left; font-weight: 500; color: #45392F; padding-left: 14px; }
+.cmp-table tbody td { text-align: center; color: #45392F; font-weight: 500; }
+.cmp-table tbody td:last-child { background-image: linear-gradient(rgba(238,135,150,.05), rgba(238,135,150,.05)); }
+.cmp-table small { display: block; font-size: 11.5px; font-weight: 400; color: #8A7A6C; }
+.cmp-y { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #EE8796; color: #fff; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; line-height: 1; }
+.cmp-light-col .cmp-y, .cmp-table tbody td:nth-child(2) .cmp-y { background: #76624F; }
+.cmp-n { color: #C9BDB1; }
+.cmp-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.8; color: #8A7A6C; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .cmp-table thead td { width: 34%; }
+  .cmp-table tbody th, .cmp-table tbody td { font-size: 13px; padding: 10px 5px; }
+  .cmp-table tbody th { padding-left: 10px; }
+  .cmp-table thead th span { font-size: 14px; }
+  .cmp-table thead th b { font-size: 16px; }
+}
+@media (min-width: 768px) {
+  .cmp-ttl { font-size: 20px; }
+  .cmp-table tbody th, .cmp-table tbody td { font-size: 15px; padding: 14px 12px; }
+  .cmp-table tbody th { padding-left: 22px; }
+}
+@media (max-width: 767px) { .cmp-table thead td { width: 37%; } .cmp-table tbody th { font-size: 12.5px; } }
+/* （12/19）プレミアムの基本の構築内容は縦に1つずつ */
+.plan .p-chips.is-col { flex-direction: column; align-items: flex-start; }
+/* （12/19）POINTカードのイラストの丸い背景を外す */
+#before-after .sol-ill { background: none; }
+/* （12/19）メリット03の写真を口元から下の寄りの写真に */
+.merit-list img.m-img-face { object-position: 50% 30%; }
+@media (max-width: 899px) { .merit-list img.m-img-face { object-position: 50% 30%; } }
+@media (max-width: 899px) { .merit-list img.m-img-face { object-position: 50% 0%; } }
+
+/* （12/20）ライトの「選べるセット」を開け閉めできる一覧に */
+.plan .p-areas.p-acc { display: block; margin-top: 6px; border-top: 1px solid #E4DBD1; }
+.p-acc-item { border-bottom: 1px solid #E4DBD1; }
+.p-acc-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px; }
+.p-acc-item summary::-webkit-details-marker { display: none; }
+.p-acc-ttl { font-family: var(--serif); font-weight: 600; font-size: 17px; color: #45392F; letter-spacing: .03em; }
+.p-acc-ic { position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #76624F; }
+.p-acc-ic::before, .p-acc-ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; margin: -1px 0 0 -5.5px; background: #fff; border-radius: 1px; transition: transform .25s ease; }
+.p-acc-ic::after { transform: rotate(90deg); }
+.p-acc-item[open] .p-acc-ic::after { transform: rotate(0deg); }
+.p-acc-list { list-style: none; margin: 0; padding: 0 2px 16px; }
+.p-acc-list li { position: relative; padding: 5px 0 5px 22px; font-size: 15px; line-height: 1.7; color: #45392F; }
+.p-acc-list li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 10px; height: 1px; background: #C9BDB1; }
+.p-acc-item summary:hover .p-acc-ic { background: #EE8796; }
+@media (min-width: 768px) { .plan .p-areas.p-acc { display: block; } }
+/* （12/20）選べるセット：区切り線を外し、文字はプレミアムの中身とそろえる */
+.plan .p-areas.p-acc { border-top: 0; }
+.p-acc-item { border-bottom: 0; }
+.p-acc-item summary { padding: 10px 2px; }
+.p-acc-ttl { font-family: inherit; font-weight: 500; font-size: 14px; letter-spacing: 0; }
+.p-acc-list { padding-bottom: 8px; }
+.p-acc-list li { font-size: 13px; padding: 3px 0 3px 22px; }
+.p-acc-ic { width: 20px; height: 20px; }
+.p-acc-ic::before, .p-acc-ic::after { width: 9px; margin-left: -4.5px; }
+/* （12/20）プレミアムの基本の構築内容：小さい丸の箇条書きに */
+.plan .p-chips.is-col { gap: 0; }
+.plan .p-chips.is-col li { position: relative; background: none; border-radius: 0; padding: 4px 0 4px 18px; font-size: 13px; line-height: 1.7; }
+.plan .p-chips.is-col li::before { content: ""; position: absolute; left: 4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #EE8796; }
+
+/* （12/20）料金の欄：画面の見本（押すと拡大） */
+.p-shot { position: relative; margin: 4px 0 6px 22px; border: 1px solid #E4DBD1; border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; aspect-ratio: 16 / 10; }
+.p-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.p-shot::after { content: ""; position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2345392f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: 0 2px 6px rgba(46,42,39,.15); pointer-events: none; }
+.p-acc-list + .p-shot { margin-bottom: 14px; }
+.p-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.p-shots .p-shot { margin: 0; }
+.p-shots .p-shot::after { width: 22px; height: 22px; top: 4px; right: 4px; background-size: 12px; }
+.p-shot-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.7; color: #8A7A6C; }
+
+/* （12/20）料金の見出し：上は小さく吹き出し風（＼ ／）、下は大きく。右に強調の線 */
+#pricing .h2.plan-h { display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.3; }
+#pricing .plan-h span { display: inline-block; }
+.plan-h-sm { position: relative; font-size: 17px; letter-spacing: .08em; color: #76624F; padding: 0 26px; }
+.plan-h-sm::before, .plan-h-sm::after { content: ""; position: absolute; bottom: 4px; width: 1.5px; height: 18px; background: #76624F; border-radius: 1px; }
+.plan-h-sm::before { left: 6px; transform: rotate(-30deg); }
+.plan-h-sm::after { right: 6px; transform: rotate(30deg); }
+.plan-h-lg { position: relative; font-size: 36px; letter-spacing: .06em; }
+.plan-h-spark { position: absolute; right: -40px; top: -18px; width: 36px; height: 24px; }
+@media (min-width: 768px) { .plan-h-sm { font-size: 19px; } .plan-h-lg { font-size: 44px; } .plan-h-spark { right: -50px; top: -20px; width: 44px; height: 30px; } }
+.plan-h-spark { right: -42px; top: -6px; }
+@media (min-width: 768px) { .plan-h-spark { right: -54px; top: -6px; } }
+/* （12/20）強調の線を左右反転 */
+.plan-h-spark { transform: scaleX(-1); }
+/* （12/20）強調の線を右に20度回す */
+.plan-h-spark { transform: rotate(20deg) scaleX(-1); }
+/* （12/20）強調の線をさらに右へ30度（計50度）、プランに近づける */
+.plan-h-spark { transform: rotate(50deg) scaleX(-1); right: -34px; top: -10px; }
+@media (min-width: 768px) { .plan-h-spark { right: -42px; top: -10px; } }
+@media (max-width: 767px) { .plan-h-spark { top: 0; right: -36px; } }
+/* （12/20）「2つのプラン」を太字に、「2」だけ大きくピンク */
+.plan-h-lg { font-weight: 700; }
+.plan-h-num { font-weight: 700; color: #EE8796; font-size: 1.35em; line-height: 1; margin-right: .04em; }
+
+/* （12/20）料金カードの上の部分（対象・名前・料金・説明）を中央そろえ。対象の下に「線＋点線＋丸」の飾り */
+.plan .p-for, .plan .p-name, .plan .p-yen, .plan .p-desc { text-align: center; }
+.plan .p-for { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; word-break: keep-all; overflow-wrap: anywhere; }
+.plan .p-for::after { content: ""; display: block; width: 150px; height: 22px; margin: 8px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cg fill='none' stroke='%2376624F' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 3H67M83 3H149'/%3E%3Ccircle cx='75' cy='17.5' r='2.8'/%3E%3C/g%3E%3Cg fill='%2376624F'%3E%3Ccircle cx='75' cy='3' r='1.1'/%3E%3Ccircle cx='75' cy='7.5' r='1.1'/%3E%3Ccircle cx='75' cy='12' r='1.1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.plan.is-reco .p-for::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cg fill='none' stroke='%23EE8796' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 3H67M83 3H149'/%3E%3Ccircle cx='75' cy='17.5' r='2.8'/%3E%3C/g%3E%3Cg fill='%23EE8796'%3E%3Ccircle cx='75' cy='3' r='1.1'/%3E%3Ccircle cx='75' cy='7.5' r='1.1'/%3E%3Ccircle cx='75' cy='12' r='1.1'/%3E%3C/g%3E%3C/svg%3E"); }
+@media (min-width: 900px) { .plan .p-for { min-height: calc(3.4em + 30px); } }
