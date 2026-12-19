@@ -1424,3 +1424,48 @@ header .btn-primary:hover,header .btn-primary:focus,.menu-overlay .btn-primary:h
 }
 @media (max-width:767px){ .home-gather .gather-tag{font-size:13px;padding:4px 12px;} .home-gather .gather-fig figcaption{font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere;} }
 .home-pain .wy-ill{height:auto;max-width:none;}
+/* （12/19）サービスのカード：英語・日本語の題・説明の3段に */
+.svc-tile-jp{font-size:clamp(15px,1.6vw,17px);font-weight:600;letter-spacing:.1em;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.25);}
+.svc-tile-desc{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;opacity:.92;text-shadow:0 2px 8px rgba(0,0,0,.25);}
+.svc-tile-desc{font-size:13px;opacity:1;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);}
+/* （12/19）トップ：お悩みのあとの一文（背景は白） */
+.home-time{background:#fff;padding:112px 0 72px;text-align:center;}
+.ht-text{margin:0;font-family:"Shippori Mincho",serif;font-weight:500;font-size:clamp(19px,5vw,26px);line-height:2.1;letter-spacing:.08em;color:#45392f;}
+.ht-text span{display:block;}
+@media (min-width:768px){ .home-time{padding:144px 0 96px;} }
+/* （12/19）トップの時間の欄：Notion導入サポートのページの「時間」と同じ形に */
+.home-time{background:#fff;padding:96px 0 88px;text-align:center;}
+.home-time .ht-h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;font-size:clamp(24px,6.8vw,32px);line-height:1.55;letter-spacing:.06em;color:#2E2A27;margin:0 0 28px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+.home-time .ht-h2 span{display:inline-block;}
+.home-time .time-box{max-width:820px;margin:0 auto;background:#fff;border:1px solid #EDE4DA;border-radius:12px;box-shadow:0 6px 16px rgba(46,42,39,.05);padding:20px 14px 16px;text-align:center;}
+.home-time .t-lead{margin:0 0 12px;font-size:15px;line-height:1.7;color:#2E2A27;}
+.home-time .t-lead span,.home-time .t-note span,.home-time .t-nums li span i{display:inline-block;font-style:normal;}
+.home-time .t-lead span:first-child{margin-right:.5em;}
+.home-time .t-nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:end;}
+.home-time .t-nums li{padding:4px 2px;display:grid;gap:2px;}
+.home-time .t-nums li+li{border-left:1px dashed #DCCFC2;}
+.home-time .t-nums b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(28px,8.4vw,36px);line-height:1.1;letter-spacing:.02em;color:#3B3431;font-variant-numeric:lining-nums;}
+.home-time .t-nums b small{font-size:.5em;color:inherit;margin-left:2px;}
+.home-time .t-nums .is-year b{color:#ee8796;}
+.home-time .cnt{display:inline-block;text-align:center;font-variant-numeric:lining-nums tabular-nums;}
+.home-time .t-nums li>span{font-size:13px;line-height:1.4;color:#8a7a6c;}
+.home-time .t-note{margin:12px 0 0;font-size:13px;line-height:1.6;color:#8a7a6c;}
+.home-time .t-close{margin:32px 0 0;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;font-size:clamp(18px,5vw,22px);line-height:1.9;letter-spacing:0;color:#2E2A27;}
+.home-time .t-close span{display:block;}
+.home-time .t-close em{font-style:normal;color:#ee8796;font-weight:500;}
+@media (min-width:768px){
+  .home-time{padding:136px 0 112px;}
+  .home-time .ht-h2{font-size:clamp(28px,2.6vw,36px);}
+  .home-time .time-box{padding:32px 40px 26px;}
+  .home-time .t-lead{font-size:18px;margin-bottom:18px;}
+  .home-time .t-nums b,.home-time .t-nums .is-year b{font-size:52px;}
+  .home-time .t-nums li>span{font-size:15px;}
+  .home-time .t-note{font-size:14px;margin-top:18px;}
+}
+/* （12/19）サービス：背景を白に／カードの上に「どんな方向けか」 */
+.services{background:#fff;}
+.svc-tile-for{display:inline-block;margin-bottom:14px;padding:5px 14px;border:1px solid rgba(255,255,255,.75);border-radius:999px;font-size:12px;letter-spacing:.06em;line-height:1.5;color:#fff;background:rgba(0,0,0,.18);text-shadow:0 1px 3px rgba(0,0,0,.4);}
+@media (min-width:761px){ .svc-tile-for{font-size:13px;} }
+/* （12/19）サービスのカード：写真の黒のフェードを少し濃く */
+.svc-tile::after{background:linear-gradient(rgba(25,21,18,.42),rgba(25,21,18,.62));}
+.svc-tile:hover::after{background:linear-gradient(rgba(25,21,18,.50),rgba(25,21,18,.70));}
