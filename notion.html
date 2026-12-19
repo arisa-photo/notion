@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="notion-draft.css?v=83">
+<link rel="stylesheet" href="notion-draft.css?v=85">
 <link rel="stylesheet" href="notion-est.css?v=2">
 </head>
 <body>
@@ -273,7 +273,7 @@
         <ul class="p-list"><li>無料ヒアリング（60分）</li><li>サンプル作成（ご納得後にお支払い）</li><li>納品時レクチャー30分</li><li>修正2回まで（納品後2週間以内）</li><li>操作説明動画</li><li>仕事の管理術 完全ガイド</li><li>1ヶ月間のチャットサポート</li></ul>
       </article>
     </div>
-    <p class="note">既存データの移行や、複雑な外部連携は別料金です</p>
+    <p class="note">複雑な外部連携は、別途お見積りです</p>
     <p class="to-book"><span>自分で学びながら作りたい方へ</span><a href="textbook.html">仕事の管理術 完全ガイド（¥19,800）はこちら <span aria-hidden="true">→</span></a></p>
     <div class="opt" id="options">
       <p class="opt-ttl">オプション</p>
@@ -559,7 +559,8 @@ sec.querySelectorAll('.flow-step').forEach(function(s){io.observe(s);});})();
   document.body.appendChild(lb);
   var big=lb.querySelector('.lb-img');
   function close(){ lb.hidden=true; document.documentElement.classList.remove('lb-open'); big.removeAttribute('src'); }
-  sec.addEventListener('click',function(ev){ var im=ev.target.closest('.screen-img img'); if(!im) return; big.src=im.currentSrc||im.src; big.alt=im.alt; lb.hidden=false; document.documentElement.classList.add('lb-open'); lb.querySelector('.lb-x').focus(); });
+  // （12/19）作成事例の画像も、押すと拡大
+  document.addEventListener('click',function(ev){ var im=ev.target.closest('#screens .screen-img img, #cases .case-img img'); if(!im) return; big.src=im.currentSrc||im.src; big.alt=im.alt; lb.hidden=false; document.documentElement.classList.add('lb-open'); lb.querySelector('.lb-x').focus(); });
   lb.addEventListener('click',function(ev){ if(ev.target!==big) close(); });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!lb.hidden) close(); });
 })();

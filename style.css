@@ -1512,3 +1512,99 @@ header .btn-primary:hover,header .btn-primary:focus,.menu-overlay .btn-primary:h
 .tb-title .tb-title-sub span{display:inline-block;}
 /* （12/19）サブタイトル：題名と同じ色・下に余白 */
 .tb-title .tb-title-sub{color:inherit;margin-bottom:22px;}
+/* （12/19）教科書のテンプレート：丸の中に画面（見本） */
+.tb-tpl-grid.is-circle{grid-template-columns:1fr 1fr;gap:34px 14px;}
+.tb-tpl-grid.is-circle li{background:none;padding:0;position:relative;gap:6px;}
+.tb-tpl-grid.is-circle .tpl-no{position:absolute;left:2px;top:-14px;font-family:"Shippori Mincho",serif;font-size:44px;font-weight:600;line-height:1;color:#e4dbd1;z-index:0;}
+.tb-tpl-grid.is-circle .tpl-circle{position:relative;z-index:1;width:100%;max-width:200px;aspect-ratio:1/1;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;overflow:visible;}
+.tb-tpl-grid.is-circle .tpl-screen{display:block;width:84%;aspect-ratio:4/3;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px rgba(69,57,47,.16);border:1px solid #ece5dd;}
+.tb-tpl-grid.is-circle .tpl-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;}
+.tb-tpl-grid.is-circle .tpl-screen.is-empty{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:400;color:#8a7a6c;background:#f7f2ec;}
+.tb-tpl-grid.is-circle .tpl-name{font-weight:600;font-size:15px;line-height:1.5;color:#45392f;}
+.tb-tpl-grid.is-circle .tpl-tx{font-weight:400;font-size:13px;line-height:1.7;color:#6f6157;max-width:16em;}
+@media (min-width:768px){
+  .tb-tpl-grid.is-circle{grid-template-columns:repeat(4,1fr);gap:24px;}
+  .tb-tpl-grid.is-circle .tpl-no{font-size:56px;top:-18px;}
+  .tb-tpl-grid.is-circle .tpl-name{font-size:16px;}
+}
+/* （12/19）教科書：5ステップのタイムライン（スクロールで現れる） */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.tb-timeline{list-style:none;margin:8px auto 0;padding:0;max-width:880px;text-align:left;border-top:1px dashed #d6cbbf;}
+.tl-row{position:relative;display:grid;grid-template-columns:76px 1fr;gap:0 18px;padding:28px 0 30px;border-bottom:1px dashed #d6cbbf;}
+.tl-row::before{content:"";position:absolute;left:37px;top:0;bottom:0;width:3px;background:#ee8796;opacity:.45;z-index:0;}
+.tl-row:first-child::before{top:28px;}
+.tl-row:last-child::before{bottom:auto;height:28px;}
+.tl-no{position:relative;z-index:1;width:76px;height:76px;border-radius:50%;background:#ee8796;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;}
+.tl-no span{font-size:11px;letter-spacing:.14em;font-weight:600;margin-bottom:4px;}
+.tl-no b{font-family:"Shippori Mincho",serif;font-size:28px;font-weight:600;letter-spacing:.02em;}
+.tl-ttl{margin:10px 0 6px;font-size:20px;font-weight:700;color:#45392f;letter-spacing:.06em;}
+.tl-tx{margin:0 0 14px;font-size:15px;line-height:1.8;color:#5f5047;}
+.tl-part{margin:12px 0 6px;font-size:13.5px;font-weight:600;color:#45392f;}
+.tl-part span{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:999px;background:#fff;border:1px solid #ee8796;color:#ee8796;font-size:11.5px;letter-spacing:.06em;}
+.tl-ch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:2px 20px;}
+.tl-ch li{font-size:13.5px;line-height:1.75;color:#6f6157;}
+.tl-ch li span{display:inline-block;min-width:2.2em;color:#a08977;}
+@media (min-width:768px){
+  .tl-row{grid-template-columns:110px 1fr;gap:0 34px;padding:36px 8px 40px;}
+  .tl-row::before{left:61px;}
+  .tl-row:first-child::before{top:36px;}
+  .tl-row:last-child::before{height:36px;}
+  .tl-no{width:110px;height:110px;}
+  .tl-no span{font-size:13px;}
+  .tl-no b{font-size:40px;}
+  .tl-ttl{font-size:24px;margin-top:22px;}
+  .tl-ch{grid-template-columns:1fr 1fr;}
+}
+/* 現れる動き */
+.tb-timeline.is-anim .tl-no{opacity:0;transform:scale(.6);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1.3);}
+.tb-timeline.is-anim .tl-body>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.tb-timeline.is-anim .tl-row.is-in .tl-no{opacity:1;transform:none;}
+.tb-timeline.is-anim .tl-row.is-in .tl-body>*{opacity:1;transform:none;}
+.tb-timeline.is-anim .tl-row.is-in .tl-body>*:nth-child(2){transition-delay:.15s;}
+.tb-timeline.is-anim .tl-row.is-in .tl-body>*:nth-child(3){transition-delay:.25s;}
+.tb-timeline.is-anim .tl-row.is-in .tl-body>*:nth-child(n+4){transition-delay:.35s;}
+@media (prefers-reduced-motion:reduce){ .tb-timeline .tl-no,.tb-timeline .tl-body>*{transition:none!important;opacity:1!important;transform:none!important;} }
+.tb-toc-lead span{display:inline-block;}
+/* （12/19）教科書：コンセプトの一文を太字に */
+.tb-concept-lead{font-weight:800;}
+.tb-fv .tb-buy[hidden],.tb-fv .tb-yen[hidden]{display:none!important;}
+.tb-concept-lead .tb-mk{font-weight:inherit;}
+/* （12/19）オプションの枠を実線に */
+.tb-opt{border-style:solid;}
+/* （12/19）下線のない所は元の太さ、下線の所だけ太字 */
+.tb-concept-lead{font-weight:600;}
+.tb-concept-lead .tb-mk{font-weight:800;}
+/* （12/19）料金の枠：サブタイトル・並びの調整 */
+.tb-box-sub{margin:0 0 4px;text-align:center;font-family:"Shippori Mincho",serif;font-size:14px;font-weight:500;letter-spacing:.08em;color:#45392f;}
+.tb-price .tb-other{margin:24px 0 0;}
+.tb-price .tb-buy{margin-top:32px;}
+.tb-price .tb-cta[hidden],.tb-price .tb-ask[hidden]{display:none!important;}
+/* （12/19）トップの想いの一文：ピンクの下線が左から右へ伸びる */
+.home-story .st-catch .st-line{background-image:linear-gradient(rgba(238,135,150,.35),rgba(238,135,150,.35));background-repeat:no-repeat;background-position:0 88%;background-size:100% .38em;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+.home-story .st-catch.is-anim .st-line{background-size:0% .38em;transition:background-size 1.1s cubic-bezier(.4,0,.2,1);}
+.home-story .st-catch.is-anim .st-line + br + .st-line{transition-delay:.6s;}
+.home-story .st-catch.is-in .st-line{background-size:100% .38em;}
+/* （12/19）教科書のコンセプト：1・2・3をひとつずつフェードイン */
+.tb-flow.is-anim li{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.tb-flow.is-anim li::after{opacity:0;transition:opacity .5s ease;}
+.tb-flow.is-in li{opacity:1;transform:none;}
+.tb-flow.is-in li::after{opacity:1;}
+.tb-flow.is-in li:nth-child(2){transition-delay:.35s;}
+.tb-flow.is-in li:nth-child(2)::after{transition-delay:.7s;}
+.tb-flow.is-in li:nth-child(3){transition-delay:.7s;}
+.tb-flow.is-in li:nth-child(1)::after{transition-delay:.35s;}
+@media (prefers-reduced-motion:reduce){ .home-story .st-catch .st-line{transition:none!important;background-size:100% .38em!important;} .tb-flow li,.tb-flow li::after{transition:none!important;opacity:1!important;transform:none!important;} }
+/* （12/19）下線：1行目が伸びきってから2行目 */
+.home-story .st-catch.is-anim .st-line{transition:background-size 1s cubic-bezier(.4,0,.2,1);transition-delay:.2s;}
+.home-story .st-catch.is-anim .st-line:nth-of-type(2){transition-delay:1.2s;}
+.home-story .st-catch.is-anim .st-line + br + .st-line{transition-delay:1.2s;}
+/* （12/19）下線：消すときは一瞬で、出すときだけ左から順に伸ばす */
+.home-story .st-catch.is-anim:not(.is-in) .st-line,.home-story .st-catch.is-anim:not(.is-in) .st-line + br + .st-line{transition:none;}
+/* （12/19）お悩み：白→ベージュのグラデーションが終わってから見出し */
+.home-pain{background:linear-gradient(#fff 0,#F7F2EC 120px,#F7F2EC 100%);padding-top:150px;}
+@media (min-width:761px){ .home-pain{background:linear-gradient(#fff 0,#F7F2EC 140px,#F7F2EC 100%);padding-top:180px;} }
+/* （12/19）お悩みの吹き出しの文字を太く */
+.home-pain .wy-c,.home-pain .wy-c span{font-weight:700;color:#45392f;}
+/* （12/19）時間の締めの一文を太字に */
+.t-close,.t-close span,.t-close em{font-weight:700;}
+.home-time .t-close em,section .t-close em{font-weight:700!important;}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=151">
+<link rel="stylesheet" href="style.css?v=168">
   <link rel="stylesheet" href="css/lp-editor.css">
   <link rel="stylesheet" href="css/lp-motion.css">
 </head>
@@ -68,7 +68,7 @@
     <div class="section-head">
       <div class="chapter-tag">STORY<span class="tag-line"></span><span class="tag-num">00</span></div>
       <h2>想い</h2>
-      <p class="st-catch">お客様に、もっと愛される<br>仕事のために。</p>
+      <p class="st-catch"><span class="st-line">お客様に、もっと愛される</span><br><span class="st-line">仕事のために。</span></p>
       <p>情報がまとまると、<wbr>探す時間も<wbr>迷う時間も減ります。<br>その分、<wbr>目の前のお客様と、<wbr>届けたいことに<wbr>時間を使えます。<br>整える・伝える・回していく。<br>その仕組みづくりを、<wbr>一緒にお手伝いします。</p>
       <a class="hero-viewmore home-story-more" href="story.html">view more <span class="vm-arrow" aria-hidden="true">→</span></a>
     </div>
@@ -79,10 +79,10 @@
   <div class="wrap">
     <h2 class="hp-h2"><span>予約はLINE、</span><span>売上はExcel、</span><span>メモは紙…に</span><span>なっていませんか？</span></h2>
     <div class="wy">
-      <p class="wy-c wy-c1"><span>情報があちこちに<br>散らばっている</span></p>
-      <p class="wy-c wy-c2"><span>やることは多いのに<br>時間がない</span></p>
-      <p class="wy-c wy-c3"><span>事務作業に追われ<br>本業に集中できない</span></p>
-      <p class="wy-c wy-c4"><span>Notionが<br>気になるけど<br>始め方が分からない</span></p>
+      <p class="wy-c wy-c1"><span>必要な情報を<br>探すだけで<br>時間がかかる</span></p>
+      <p class="wy-c wy-c2"><span>返信忘れや<br>対応漏れがないか<br>不安になる</span></p>
+      <p class="wy-c wy-c3"><span>事務作業に追われ、<br>本来の仕事に<br>集中できない</span></p>
+      <p class="wy-c wy-c4"><span>やるべきことが<br>頭から離れず、<br>気持ちが休まらない</span></p>
       <img class="wy-ill" src="illust-worried.webp" width="644" height="576" alt="悩んでいる様子のイラスト" loading="lazy" decoding="async">
     </div>
   </div>
@@ -453,6 +453,17 @@
       (function step(now){ var k=Math.min(1,(now-t0)/1400); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); })(t0);
     }, i*250); });
   },{threshold:.6}); io.observe(box);
+})();
+</script>
+<script>
+// （12/19）想いの一文：画面に入ったら下線が左から右へ伸びる
+(function(){
+  var c=document.querySelector('.home-story .st-catch'); if(!c) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){ c.classList.add('is-in'); return; }
+  c.classList.add('is-anim');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ c.classList.add('is-in'); io.disconnect(); } }); },{rootMargin:'0px 0px -20% 0px'});
+  io.observe(c);
 })();
 </script>
 </body>
