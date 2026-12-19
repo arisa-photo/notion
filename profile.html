@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>プロフィール｜arisa notion</title>
+<title>プロフィール｜arisa works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=129">
 </head>
 <body>
 
 <header>
   <div class="header-inner">
-    <a href="index.html" class="logo">arisa notion</a>
+    <a href="index.html" class="logo">arisa works</a>
     <nav class="desktop-nav">
       <a href="index.html">TOP</a>
       <a href="index.html#services">Service</a>
@@ -52,14 +52,14 @@
       <aside class="cs-side">
         <div class="cs-photo"><img src="profile4.webp" alt="arisaのプロフィール写真"></div>
         <h1 class="cs-name">arisa</h1>
-        <p class="cs-role">Notion構築代行 / Instagram運用</p>
+        <p class="cs-role">Notion導入サポート / Instagram運用</p>
         <div class="cs-intro">
           <p>元看護師・ニューボーンフォトグラファー・コミュニティ秘書として、情報を整理し「伝わる形」にする仕事を続けてきました。</p>
           <p>今はその経験を活かして、Notionで「迷わず進められる仕組み」をつくっています。</p>
           <p>専門用語は使わず、はじめての方でも使えるシンプルな形を大切にしています。</p>
         </div>
         <div class="cs-foot">
-          <span>arisa notion</span>
+          <span>arisa works</span>
           <strong>CAREER SHEET</strong>
         </div>
       </aside>
@@ -72,13 +72,13 @@
             <li><span>01</span>看護師</li>
             <li><span>02</span>ニューボーンフォトグラファー</li>
             <li><span>03</span>コミュニティ秘書</li>
-            <li><span>04</span>Notion構築代行・Instagram運用サポート</li>
+            <li><span>04</span>Notion導入サポート・Instagram運用サポート</li>
           </ol>
         </div>
 
         <div class="cs-block">
           <h2 class="cs-label">できること</h2>
-          <h3>Notion構築</h3>
+          <h3>Notion作成</h3>
           <ul>
             <li>今の仕事の流れのヒアリング・整理</li>
             <li>顧客・予約・お金・進行管理のページづくり</li>
@@ -118,13 +118,14 @@
         <svg class="ic-line" viewBox="0 0 24 24"><path d="M12 3.5C6.76 3.5 2.5 6.94 2.5 11.18c0 3.8 3.38 6.98 7.94 7.58.31.07.73.2.84.47.09.24.06.62.03.86l-.13.82c-.04.24-.19.95.83.52 1.02-.43 5.5-3.24 7.5-5.55 1.38-1.51 2.04-3.05 2.04-4.72 0-4.24-4.26-7.68-9.5-7.68z"/></svg>
         お問い合わせ
       </a>
+      <a class="contact-btn is-free" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">無料相談する</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-links" style="text-align:center;padding:20px 16px 0;"><a href="tokushoho.html">特定商取引法にもとづく表記</a></div>
-  <div class="foot-bottom">© 2026 arisa notion. All rights reserved.</div>
+  <div class="foot-bottom">© 2026 arisa works. All rights reserved.</div>
 </footer>
 
 <script>
@@ -146,6 +147,20 @@
 <script>
   // WORKSに実績があるときだけ、メニューの「Works」を表示
   fetch("https://script.google.com/macros/s/AKfycbw_ZzAaJ5ShrcZCGlMD8b1FFa9hiijfWj2C5VvIkqhl4gSJDakgrfB1LQS_jBWuEJpe/exec").then(r => r.json()).then(items => { if (Array.isArray(items) && items.length) document.body.classList.add('has-works'); }).catch(() => {});
+</script>
+<a class="fab-consult" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener" aria-label="LINEで無料相談する"><span class="f1">60分 無料</span><span class="f2">相談する</span></a>
+<script>
+// （12/18）右下の丸い「無料相談」ボタン：ヒーローとフッター（お問い合わせ欄）が見えている間は隠す
+(function(){
+  var b=document.querySelector('.fab-consult'); if(!b) return;
+  var t=[].slice.call(document.querySelectorAll('.hero, .hw-hero, #contact, footer'));
+  var seen=new Map();
+  function up(){ var v=false; seen.forEach(function(x){ if(x) v=true; }); b.classList.toggle('is-show', !v && window.scrollY>40); }
+  if(!('IntersectionObserver' in window)){ b.classList.add('is-show'); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen.set(e.target,e.isIntersecting); }); up(); });
+  t.forEach(function(el){ io.observe(el); });
+  window.addEventListener('scroll', up, {passive:true}); up();
+})();
 </script>
 </body>
 </html>
