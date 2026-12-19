@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=135">
+<link rel="stylesheet" href="style.css?v=151">
   <link rel="stylesheet" href="css/lp-editor.css">
   <link rel="stylesheet" href="css/lp-motion.css">
 </head>
@@ -18,11 +18,12 @@
   <div class="header-inner">
     <a href="index.html" class="logo">arisa works</a>
     <nav class="desktop-nav">
-      <a href="index.html">TOP</a>
+      <a href="index.html">Top</a>
+      <a href="#story">Story</a>
       <a href="#services">Service</a>
       <a href="#works">Works</a>
       <a href="#faq">FAQ</a>
-      <a href="#about">Profile</a>
+      <a href="#about">About</a>
       <a class="dn-houjin" href="houjin.html">For Business</a>
       <a class="btn btn-primary btn-sm" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">Contact</a>
     </nav>
@@ -34,11 +35,12 @@
 <div class="menu-overlay" id="menuOverlay">
   <div class="menu-panel">
     <nav class="menu-nav">
-      <a href="index.html">TOP</a>
+      <a href="index.html">Top</a>
+      <a href="#story">Story</a>
       <a href="#services">Service</a>
       <a href="#works">Works</a>
       <a href="#faq">FAQ</a>
-      <a href="#about">Profile</a>
+      <a href="#about">About</a>
       <a class="menu-houjin" href="houjin.html">For Business</a>
       <a class="btn btn-primary menu-cta" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">Contact</a>
     </nav>
@@ -50,7 +52,7 @@
   <div class="hero-scrim"></div>
   <div class="hero-inner">
     <div class="hero-text">
-      <h1 data-lpe-motion="blur-in">整える。<br class="sp-br">伝える。<br><span>回していく。</span></h1>
+      <h1 data-lpe-motion="blur-in">整える。<br class="sp-br">続ける。<br><span>回していく。</span></h1>
       <p class="lead">毎日の仕事を<br>迷わず進められる仕組みに</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener" data-lpe="efzqi34">無料相談を申し込む</a>
@@ -124,7 +126,7 @@
         <span class="svc-tile-in">
           <span class="svc-tile-for">自分のペースで、学びながら作りたい方へ</span>
           <span class="svc-tile-en">Digital Contents</span>
-          <span class="svc-tile-jp">仕事に使える徹底ガイド</span>
+          <span class="svc-tile-jp">仕事の管理術 完全ガイド</span>
           <span class="svc-tile-desc">Notionの実践教材・テンプレート販売</span>
           <span class="svc-tile-btn">VIEW DETAILS</span>
         </span>
@@ -251,7 +253,7 @@
 <section class="profile-brief" id="about">
   <div class="wrap">
     <div class="section-head">
-      <div class="chapter-tag">PROFILE<span class="tag-line"></span><span class="tag-num">03</span></div>
+      <div class="chapter-tag">ABOUT<span class="tag-line"></span><span class="tag-num">03</span></div>
       <h2>プロフィール</h2>
     </div>
     <div class="pb-inner">
@@ -295,9 +297,10 @@
     const en = (tag.childNodes[0] && tag.childNodes[0].textContent || '').trim();
     if (!en) return;
     const big = document.createElement('div');
-    big.className = 'big-en';
+    big.className = 'big-en is-cap';
     big.setAttribute('aria-hidden', 'true');
-    big.textContent = en;
+    // 頭文字だけ大文字（FAQ はそのまま）
+    big.textContent = en === 'FAQ' ? en : en.charAt(0) + en.slice(1).toLowerCase();
     head.insertBefore(big, head.firstChild);
   });
 

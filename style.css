@@ -1469,3 +1469,46 @@ header .btn-primary:hover,header .btn-primary:focus,.menu-overlay .btn-primary:h
 /* （12/19）サービスのカード：写真の黒のフェードを少し濃く */
 .svc-tile::after{background:linear-gradient(rgba(25,21,18,.42),rgba(25,21,18,.62));}
 .svc-tile:hover::after{background:linear-gradient(rgba(25,21,18,.50),rgba(25,21,18,.70));}
+/* （12/19）トップ：時間の欄の見出しを少し太く */
+.home-time .ht-h2{font-weight:600;}
+/* （12/19）サービスのカード：写真をぼかす（黒のフェードは前のまま） */
+.svc-tile img{filter:blur(3px);transform:scale(1.06);}
+.svc-tile:hover img{transform:scale(1.1);}
+/* （12/19）サービスのカード：黒のフェードを少し薄く */
+.svc-tile::after{background:linear-gradient(rgba(25,21,18,.30),rgba(25,21,18,.48));}
+.svc-tile:hover::after{background:linear-gradient(rgba(25,21,18,.38),rgba(25,21,18,.56));}
+/* （12/19）時間の欄とサービスのあいだの余白を3割へらす */
+.home-time{padding-bottom:62px;}
+.home-time + .services{padding-top:70px;}
+@media (min-width:768px){ .home-time{padding-bottom:78px;} }
+/* （12/19）想い→お悩みの境目：白からベージュへのグラデーションに */
+.home-pain{background:linear-gradient(#fff 0,#F7F2EC 160px,#F7F2EC 100%);}
+/* （12/19）想いの写真：スマホもPCと同じ横長（3:2）・左右の余白あり */
+@media (max-width:760px){
+  .home-story .hs-photo{width:100%;aspect-ratio:3/2;}
+  .home-story .hs-photo img{object-position:50% 50%;}
+}
+/* （12/19）お悩みの見出しの下のピンクの線を消す */
+.home-pain .hp-h2::after{display:none;}
+/* （12/19）教科書のお悩みの吹き出し：文字を上下も真ん中に */
+.tb-bubbles li{display:flex;align-items:center;justify-content:center;}
+/* （12/19）5つのステップを目次にまとめる */
+.tb-toc-lead{text-align:center;margin:-8px 0 28px;font-size:15px;color:#5f5047;letter-spacing:.04em;}
+.tb-toc-lead span{display:inline-block;}
+.tb-part-step{margin:0 0 6px;font-size:12.5px;letter-spacing:.08em;color:#8a7a6c;}
+.tb-part-step b{font-weight:500;color:#ee8796;margin-right:8px;letter-spacing:.12em;}
+.tb-part + .tb-part .tb-part-step{padding-top:10px;border-top:1px solid #e4dbd1;}
+.tb-book-body{max-height:480px;}
+/* （12/19）教科書：ポイントの印 */
+.tb-point{display:block;width:max-content;margin:0 auto 14px;padding:3px 14px;border-radius:999px;background:#ee8796;color:#fff;font-size:12px;letter-spacing:.14em;line-height:1.6;}
+.tb-point + .tb-h2{margin-top:0;}
+.tb-toc-lead{margin:-14px 0 28px;font-size:13.5px;color:#8a7a6c;}
+/* （12/19）トップの英字見出し：頭文字を大文字に */
+.big-en.is-cap{text-transform:none;}
+/* （12/19）お悩みの見出しを「情報がバラバラなだけで…」と同じ書体・太さに */
+.home-pain .hp-h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;}
+/* （12/19）教科書の題名：サブタイトル */
+.tb-title .tb-title-sub{display:block;margin-top:10px;font-size:clamp(15px,3.6vw,19px);font-weight:500;letter-spacing:.08em;color:#5f5047;}
+.tb-title .tb-title-sub span{display:inline-block;}
+/* （12/19）サブタイトル：題名と同じ色・下に余白 */
+.tb-title .tb-title-sub{color:inherit;margin-bottom:22px;}
