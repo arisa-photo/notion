@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=195">
+<link rel="stylesheet" href="style.css?v=198">
 </head>
 <body>
 
@@ -156,6 +156,7 @@
       <p class="tsi tsi-t tsi-3">毎日使い続けられる</p>
       <p class="tsi tsi-d tsi-3">無理なく続く形に整えて、<br>仕事に活かせる</p>
     </figure>
+    <ol class="tsi-sp"><li><img src="tb-step1-sp.webp?v=2" width="485" height="360" loading="lazy" decoding="async" alt="STEP1"><div class="tsi-sp-box"><b>複製して使える</b><span>完成済みのテンプレートを、<wbr>そのまま使い始められる</span></div></li><li><img src="tb-step2-sp.webp?v=2" width="485" height="317" loading="lazy" decoding="async" alt="STEP2"><div class="tsi-sp-box"><b>自分の仕事に合わせて<wbr>カスタマイズできる</b><span>項目や見え方を、<wbr>自分の仕事に合わせて変えられる</span></div></li><li><img src="tb-step3-sp.webp?v=2" width="485" height="348" loading="lazy" decoding="async" alt="STEP3"><div class="tsi-sp-box"><b>毎日使い続けられる</b><span>無理なく続く形に整えて、<wbr>仕事に活かせる</span></div></li></ol>
   </div>
 </section>
 
@@ -263,6 +264,25 @@ b.addEventListener('click',function(){var o=box.classList.toggle('is-open');b.se
   list.classList.add('is-anim');
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ list.classList.add('is-in'); io.disconnect(); } }); },{rootMargin:'0px 0px -15% 0px'});
   io.observe(list);
+})();
+</script>
+<script>
+/* （12/20）スマホでは、各STEPの目次を「中身を見る」で開く */
+(function(){
+  var rows=document.querySelectorAll('#tbTimeline .tl-row');
+  rows.forEach(function(r){
+    var tx=r.querySelector('.tl-tx'); if(!tx) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='tl-more'; b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span>中身を見る</span>';
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var o=r.classList.toggle('is-open');
+      b.setAttribute('aria-expanded',o?'true':'false');
+      b.firstChild.textContent=o?'閉じる':'中身を見る';
+    });
+    tx.insertAdjacentElement('afterend',b);
+  });
 })();
 </script>
 </body>

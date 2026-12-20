@@ -1737,3 +1737,27 @@ body:has(.tb-fv) nav.crumbs{position:sticky;top:77px;z-index:99;}
 .tsi-1{left:5.2%;} .tsi-2{left:37.6%;} .tsi-3{left:70.7%;}
 .tsi-t.tsi-1{bottom:22.6%;} .tsi-t.tsi-2{bottom:32.9%;} .tsi-t.tsi-3{bottom:45.4%;}
 .tsi-d.tsi-1{top:81.6%;} .tsi-d.tsi-2{top:71.4%;} .tsi-d.tsi-3{top:58.9%;}
+/* （12/20）教科書：3つのステップは、スマホでは縦に並べる */
+.tsi-sp{display:none;}
+@media (max-width:767px){
+  .tb-steps-illust{display:none;}
+  .tsi-sp{display:grid;gap:28px;list-style:none;margin:0;padding:0 4px;}
+  .tsi-sp li{max-width:360px;margin:0 auto;width:100%;}
+  .tsi-sp img{display:block;width:100%;height:auto;}
+  .tsi-sp-box{background:#FBF7F4;border-left:2px solid #E3818F;border-bottom:2px solid #E3818F;padding:14px 16px 16px 20px;margin-top:-1px;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#45392F;}
+  .tsi-sp-box b{display:block;font-size:17px;line-height:1.5;letter-spacing:.04em;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #F3C5CC;word-break:keep-all;overflow-wrap:anywhere;}
+  .tsi-sp-box span{display:block;font-size:14px;line-height:1.8;color:#5f5047;word-break:keep-all;overflow-wrap:anywhere;}
+}
+/* （12/20）教科書：スマホでは5ステップの目次をたたむ */
+.tl-more{display:none;}
+@media (max-width:767px){
+  .tb-frame .tl-row{padding:20px 0 22px;}
+  .tb-frame .tl-tx{margin:0 0 10px;}
+  .tb-frame .tl-row:not(.is-open) .tl-part,.tb-frame .tl-row:not(.is-open) .tl-ch{display:none;}
+  .tl-more{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid #EE8796;border-radius:999px;background:#fff;color:#EE8796;font:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer;}
+  .tl-more::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;}
+  .tl-row.is-open .tl-more{margin-bottom:6px;}
+  .tl-row.is-open .tl-more::after{transform:translateY(2px) rotate(-135deg);}
+}
+/* （12/20）教科書：スマホの3ステップの説明の枠を白に */
+@media (max-width:767px){ .tsi-sp-box{background:#fff;} }
