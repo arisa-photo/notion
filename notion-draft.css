@@ -1210,3 +1210,15 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .plan .p-for::after { content: ""; display: block; width: 150px; height: 22px; margin: 8px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cg fill='none' stroke='%2376624F' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 3H67M83 3H149'/%3E%3Ccircle cx='75' cy='17.5' r='2.8'/%3E%3C/g%3E%3Cg fill='%2376624F'%3E%3Ccircle cx='75' cy='3' r='1.1'/%3E%3Ccircle cx='75' cy='7.5' r='1.1'/%3E%3Ccircle cx='75' cy='12' r='1.1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
 .plan.is-reco .p-for::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cg fill='none' stroke='%23EE8796' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M1 3H67M83 3H149'/%3E%3Ccircle cx='75' cy='17.5' r='2.8'/%3E%3C/g%3E%3Cg fill='%23EE8796'%3E%3Ccircle cx='75' cy='3' r='1.1'/%3E%3Ccircle cx='75' cy='7.5' r='1.1'/%3E%3Ccircle cx='75' cy='12' r='1.1'/%3E%3C/g%3E%3C/svg%3E"); }
 @media (min-width: 900px) { .plan .p-for { min-height: calc(3.4em + 30px); } }
+
+/* （12/20）POINTの帯の背景を白に */
+#before-after .sol-point { background: #fff; }
+
+/* （12/20）「arisaにお任せ」の枠を「お客様にお願いすること」と同じ細い線に */
+.scope-box.is-arisa { border: 1px solid var(--line); }
+/* （12/20）「2つのプラン」の強調の線を、文字から少し離して右上へ */
+.plan-h-spark { right: -32px; top: -4px; }
+@media (min-width: 768px) { .plan-h-spark { right: -36px; top: -10px; } }
+
+/* （12/20）「オプション」の見出しをゴシックに、少し大きく */
+#options .opt-ttl { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: .06em; }

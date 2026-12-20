@@ -1640,3 +1640,100 @@ header .btn-primary:hover,header .btn-primary:focus,.menu-overlay .btn-primary:h
   .tb-frame .tl-ch li{padding-left:0;text-indent:0;display:flex;}
   .tb-frame .tl-ch li span{flex:none;min-width:2em;}
 }
+/* （12/20）STEPの縦線：1つ目の丸の真ん中から、最後の丸の真ん中まで */
+.tl-row:first-child::before{top:77px;}
+.tl-row:last-child::before{bottom:auto;height:77px;}
+@media (min-width:768px){
+  .tl-row:first-child::before{top:107px;}
+  .tl-row:last-child::before{height:107px;}
+}
+/* （12/20）教科書：題名の上の行に下線／チェックを指さしの手のアイコンに */
+.tb-title > span{background:linear-gradient(transparent 80%,rgba(238,135,150,.45) 80%);padding:0 .06em;}
+.tb-fv-checks li{padding-left:40px;}
+.tb-fv-checks li::before{left:0;top:9px;width:30px;height:22px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 23'%3E%3Crect x='2' y='7' width='6' height='14' rx='1.5' fill='%23EE8796' stroke='%2345392F' stroke-width='1.6'/%3E%3Cpath d='M8 8H13C14 5 15 3 17 2.5C18.6 2.1 19.2 3.6 18.4 5.2L17.2 8H28.2C30.3 8 30.3 11 28.2 11H21C22.7 11 22.7 14 21 14C22.7 14 22.7 17 21 17C22.5 17 22.5 20 20.6 20H8Z' fill='%23fff' stroke='%2345392F' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M17 11H21M17 14H21M17 17H20.6' fill='none' stroke='%2345392F' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;}
+.tb-fv-checks li::after{content:none;}
+/* （12/20）題名：文字色をほかの文字と同じに／下線を1本につなげる */
+.tb-title{color:#45392F;}
+.tb-title > span{background:none;padding:0;}
+.tb-title .tb-title-main{display:inline;background:linear-gradient(transparent 80%,rgba(238,135,150,.45) 80%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+/* （12/20）教科書：手のアイコンの一覧を、上下の線ではなく枠で囲む */
+.tb-fv-checks{border:1px solid #e4dbd1;border-radius:14px;padding:20px 26px;background:#fff;}
+@media (max-width:767px){.tb-fv-checks{padding:16px 16px;}}
+.tb-fv-checks li{word-break:keep-all;overflow-wrap:anywhere;}
+/* （12/20）教科書：手のアイコンの一覧の枠を、角が折れた紙の形に（濃いブラウンの線・角丸なし） */
+.tb-fv-checks{position:relative;border:1.5px solid #45392F;border-radius:0;}
+.tb-fv-checks::before{content:"";position:absolute;top:-1.5px;right:-1.5px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 0H24V24Z' fill='%23fff'/%3E%3Cpath d='M.75 .75V23.25H23.25Z' fill='%23fff' stroke='%2345392F' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;}
+/* （12/20）教科書：手のアイコンの一覧の枠を「重ねたカード＋クリップ」の形に */
+.tb-fv-checks{position:relative;border:1.5px solid #45392F;border-radius:0;background:#fff;box-shadow:-9px 9px 0 0 #F3C5CC,-9px 9px 0 1.5px #45392F;margin-left:auto;margin-right:auto;}
+.tb-fv-checks::before{top:-18px;right:auto;left:34px;width:16px;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 38'%3E%3Cpath d='M5.5 24V7a3.5 3.5 0 0 1 7 0v21a5.5 5.5 0 0 1-11 0V10' fill='none' stroke='%2345392F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(8deg);}
+@media (max-width:767px){.tb-fv-checks{margin-left:9px;}}
+/* （12/20）重ねたカードの影の黒枠を外す */
+.tb-fv-checks{box-shadow:-9px 9px 0 0 #F3C5CC;}
+/* （12/20）教科書：見出しの文字色をそろえる */
+.tb-h2,.tb-box-name,.tb-opt-ttl{color:#45392F;}
+/* （12/20）教科書：5つのステップの見出しを「2つのプラン」と同じ形に（5をピンク・2行） */
+.tb-h2-num{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:28px;letter-spacing:.06em;line-height:1.35;}
+.tb-h2-num > span{display:block;}
+.tb-num{font-weight:700;color:#EE8796;font-size:1.45em;line-height:1;margin-right:.04em;}
+@media (min-width:768px){.tb-h2-num{font-size:38px;}}
+/* （12/20）教科書：目次の行のホバーで色が付くのをやめる／「読み終えるころには」のチェックを丸＋ピンクに */
+.tb-timeline .tl-row:hover{background:transparent;}
+.tb-checks li::before{border-radius:50%;border-color:#EE8796;}
+.tb-checks li::after{border-color:#EE8796;}
+/* （12/20）教科書：3つのカードを「階段＋旗」の形に */
+.tb-concept .tb-flow li{background:#fff;border-radius:0;border-left:2px solid #EE8796;border-bottom:2px solid #EE8796;text-align:left;padding:92px 20px 24px 22px;}
+.tb-flow li:not(:last-child)::after{content:none;}
+.tb-flow-no{position:absolute;left:-2px;top:0;width:62px;height:70px;border-radius:0;flex-direction:column;gap:0;padding-right:8px;background:#EE8796;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%);font-size:34px;line-height:1;}
+.tb-flow-no::before{content:"STEP";font-family:var(--sans,sans-serif);font-size:10px;letter-spacing:.14em;font-weight:700;margin-bottom:4px;}
+.tb-flow b{margin:0 0 8px;font-size:20px;}
+@media (max-width:767px){
+  .tb-flow{gap:20px;}
+  .tb-concept .tb-flow li{padding:86px 16px 20px 18px;}
+}
+@media (min-width:768px){
+  .tb-concept .tb-flow{display:flex;align-items:flex-end;gap:0;padding-bottom:0;}
+  .tb-concept .tb-flow li{flex:1;min-height:250px;}
+  .tb-concept .tb-flow li:nth-child(2){margin-bottom:60px;}
+  .tb-concept .tb-flow li:nth-child(3){margin-bottom:120px;}
+  .tb-concept .tb-flow li:nth-child(n+2)::before{content:"";position:absolute;left:-2px;right:0;top:calc(100% + 2px);border-left:2px solid #EE8796;background:#F9E1E4 radial-gradient(#F3C5CC 1px,transparent 1.2px) 0 0/8px 8px;}
+  .tb-concept .tb-flow li:nth-child(2)::before{height:58px;}
+  .tb-concept .tb-flow li:nth-child(3)::before{height:118px;}
+}
+/* （12/20）教科書：料金の枠を目立つ形に（ピンクの枠・上のラベル・大きいピンクの値段・アイコンつきの中身） */
+.tb-price .tb-box{position:relative;border:2px solid #EE8796;border-radius:20px;padding:46px 22px 24px;box-shadow:0 14px 36px rgba(238,135,150,.16);margin-top:18px;}
+.tb-box-badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);margin:0;background:#EE8796;color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;padding:7px 20px;border-radius:999px;white-space:nowrap;}
+.tb-price .tb-box-name{font-size:24px;}
+.tb-price .tb-yen{display:table;margin:10px auto 26px;padding:0 .18em;font-size:54px;font-weight:600;line-height:1.15;color:#EE8796;background:linear-gradient(transparent 68%,#FBE3E7 68%);}
+.tb-price .tb-yen small{font-size:26px;}
+.tb-price .tb-sub{display:flex;align-items:center;gap:12px;justify-content:center;font-size:14px;letter-spacing:.1em;color:#EE8796;margin:0 0 14px;}
+.tb-price .tb-sub::before,.tb-price .tb-sub::after{content:"";flex:1;height:1px;background:#F3C5CC;}
+.tb-price .tb-list-rich{display:grid;gap:12px;}
+.tb-price .tb-list-rich li{background:#FBF7F3;border:0;border-radius:14px;padding:18px 16px 18px 76px;min-height:80px;}
+.tb-price .tb-list-rich li::before{left:16px;top:18px;width:44px;height:44px;border:0;border-radius:50%;transform:none;background:#EE8796 center/22px no-repeat;}
+.tb-price .tb-list-rich li:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E");}
+.tb-price .tb-list-rich li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");}
+.tb-price .tb-list-rich b{font-size:17px;}
+.tb-price .tb-chips i{background:#fff;border:1px solid #F3C5CC;color:#45392F;}
+.tb-price .tb-note{font-size:12px;line-height:1.8;text-align:center;margin-top:16px;}
+@media (min-width:768px){ .tb-price .tb-box{padding:52px 44px 30px;} .tb-price .tb-yen{font-size:64px;} }
+@media (max-width:767px){ .tb-price .tb-list-rich li{padding:16px 14px 16px 68px;} .tb-price .tb-list-rich li::before{left:12px;width:40px;height:40px;background-size:20px;} .tb-box-badge{font-size:12px;padding:6px 16px;} }
+@media (max-width:767px){ .tb-price .tb-box{padding:44px 16px 22px;} .tb-price .tb-list-rich li{padding:14px 12px 14px 58px;} .tb-price .tb-list-rich li::before{left:10px;top:14px;width:36px;height:36px;background-size:18px;} .tb-price .tb-list-rich b{font-size:16px;word-break:keep-all;} .tb-price .tb-chips i{font-size:12px;padding:4px 9px;} }
+/* （12/20）購入ボタンの文字を太字に */
+.tb-buy-btn{font-weight:800;}
+/* （12/20）オプションの枠の色を、料金の枠と同じピンクに */
+.tb-price .tb-opt{border:2px solid #EE8796;border-radius:20px;}
+/* （12/20）教科書：3つのステップを画像に */
+.tb-steps-illust{margin:0 auto;max-width:900px;}
+.tb-steps-illust img{display:block;width:100%;height:auto;}
+/* （12/20）教科書：手のアイコンの一覧の下の余白を2倍に */
+.tb-fv .tb-fv-checks{margin-bottom:52px;}
+/* （12/20）教科書：ぱんくずを、上のメニューのすぐ下に常に表示する */
+body:has(.tb-fv) nav.crumbs{position:sticky;top:77px;z-index:99;}
+/* （12/20）教科書：3つのステップの画像の文字を、ページの文字（ゴシック）で重ねる */
+.tb-steps-illust{position:relative;container-type:inline-size;}
+.tsi{position:absolute;margin:0;color:#45392F;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;white-space:nowrap;}
+.tsi-t{font-weight:700;font-size:2.1cqw;line-height:1.45;letter-spacing:.04em;}
+.tsi-d{font-size:1.45cqw;line-height:1.8;color:#5f5047;letter-spacing:.03em;}
+.tsi-1{left:5.2%;} .tsi-2{left:37.6%;} .tsi-3{left:70.7%;}
+.tsi-t.tsi-1{bottom:22.6%;} .tsi-t.tsi-2{bottom:32.9%;} .tsi-t.tsi-3{bottom:45.4%;}
+.tsi-d.tsi-1{top:81.6%;} .tsi-d.tsi-2{top:71.4%;} .tsi-d.tsi-3{top:58.9%;}
