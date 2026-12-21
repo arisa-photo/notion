@@ -1227,3 +1227,58 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .last-ul.is-anim > span{background-size:0% .38em;transition:background-size .8s cubic-bezier(.4,0,.2,1) .2s;}
 .last-ul.is-anim > span + span{transition-delay:1s;transition-timing-function:cubic-bezier(.2,0,.4,1);}
 .last-ul.is-in > span{background-size:100% .38em;}
+/* （12/21）時間の欄：「目の前のお客様やそのほかの仕事、」は狭いスマホでも1行に */
+#time .t-close .t-one{white-space:nowrap;}
+@media (max-width:767px){ #time .t-close .t-one{font-size:min(1em,5.4vw);} }
+/* （12/21）「情報がひとつにつながると」の下に、まん中が下へとがった吹き出しの線 */
+#before-after > .h2 > span { position: relative; padding: 0 .6em 16px; }
+#before-after > .h2 > span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: #45392f; }
+#before-after > .h2 > span::before { content: ""; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: -5px; background: #fff; border-right: 1.5px solid #45392f; border-bottom: 1.5px solid #45392f; transform: rotate(45deg); z-index: 1; }
+@media (max-width:767px){ #before-after > .h2 > span { padding: 0 .2em 14px; white-space: nowrap; font-size: min(1em, 6.6vw); } }
+/* （12/21）3つのポイントの説明文：大事なところにピンクの下線 */
+.sol-text .sol-hl { color: var(--ink, #45392f); font-weight: 500; background: linear-gradient(transparent 64%, rgba(238,135,150,.35) 64%); padding: 0 1px; }
+/* （12/21）黒い見出しを少しブラウン寄りに（ページ内の見出しをそろえる） */
+.fv-title > span:first-child, .h2, .h2 span, .v-head .sub, #voice .v-lead, .use-list h3, .scope-ttl, .sup-list h3 { color: #3a2e25; }
+/* （12/21）Before／Afterを筆記体で、それぞれの枠の左上に */
+.gather-fig { position: relative; }
+.gather-script { position: absolute; left: 4px; top: -18px; z-index: 2; font-family: "Pinyon Script", cursive; font-size: clamp(44px, 12vw, 60px); line-height: 1; color: #4f4036; transform: rotate(-6deg); transform-origin: left bottom; pointer-events: none; }
+.gather-fig.is-after .gather-script { color: #d06b7d; }
+.gather-fig .gather-tag { margin-top: 30px; }
+@media (min-width: 768px) { .gather-script { font-size: 64px; top: -24px; } }
+/* （12/21）Before／Afterを下のラベルに近づける */
+.gather-script { top: 2px; }
+@media (min-width: 768px) { .gather-script { top: -2px; } }
+/* （12/21）Before→After の矢印：グラデーションの太い矢印＋左から右へフェードイン */
+.gather-arrow { width: 72px; }
+.gather-arrow svg { overflow: visible; }
+.gather-arrow.is-anim svg { clip-path: inset(0 100% 0 0); opacity: 0; transition: clip-path 1.1s cubic-bezier(.22,.61,.36,1), opacity .9s ease; }
+.gather-arrow.is-anim.is-in svg { clip-path: inset(0 0 0 0); opacity: 1; }
+@media (min-width: 768px) { .gather-arrow { flex: 0 0 96px; width: 96px; } }
+/* （12/21）説明文の下線を細く（今の4分の1） */
+.sol-text .sol-hl { background: linear-gradient(transparent 91%, rgba(238,135,150,.55) 91%); }
+/* （12/21）「実際の作成画面」：見出しの右下に、薄い筆記体の英字を重ねる */
+#screens > .h2 > span { position: relative; z-index: 0; }
+#screens > .h2 > span::after { content: "Screen"; position: absolute; z-index: -1; right: -1.4em; bottom: -.55em; font-family: "Pinyon Script", cursive; font-size: 1.9em; line-height: 1; letter-spacing: 0; color: rgba(238,135,150,.32); transform: rotate(-8deg); white-space: nowrap; pointer-events: none; }
+#screens > .h2 > span::after { bottom: -.3em; right: -1.2em; }
+/* （12/21）実際の作成画面：各画面の見出しの左にピンクの縦線 */
+.screen-item h3 { border-left: 3px solid #ee8796; padding-left: 14px; line-height: 1.4; }
+/* （12/21）「実際の作成画面」を1.2倍・太字に（後ろの英字の大きさは今のまま） */
+#screens > .h2 > span { font-size: 1.2em; font-weight: 600; }
+#screens > .h2 > span::after { font-size: 1.58em; font-weight: 400; }
+@media (max-width:767px){ #screens > .h2 > span::after { right: -.5em; font-size: 1.4em; } }
+/* （12/21）お客様の声の見出し：「実際の作成画面」と同じ形（日本語の見出し＋右下に薄い筆記体の英字） */
+#voice > .h2.has-en { text-align: center; }
+.h2.has-en > span { position: relative; z-index: 0; display: inline-block; font-size: 1.2em; font-weight: 600; color: #3a2e25; }
+.h2.has-en > span::after { content: attr(data-en); position: absolute; z-index: -1; right: -1.2em; bottom: -.3em; font-family: "Pinyon Script", cursive; font-size: 1.58em; font-weight: 400; line-height: 1; letter-spacing: 0; color: rgba(238,135,150,.32); transform: rotate(-8deg); white-space: nowrap; pointer-events: none; }
+@media (max-width:767px){ .h2.has-en > span::after { right: -.5em; font-size: 1.4em; } }
+@media (max-width:767px){ #voice .h2.has-en > span::after { right: -.15em; bottom: -.45em; } }
+/* （12/21）チェック：丸の中にピンクのチェック（中は白） */
+.scope-box li::before { width: 20px; height: 20px; top: .3em; border: 1.5px solid #ee8796; border-radius: 50%; background: #fff; }
+.scope-box li::after { left: 9px; top: .5em; width: 4.5px; height: 9px; border-color: #ee8796; }
+/* （12/21）よくある質問の見出しも、日本語＋右下に筆記体の英字 */
+#faq > .h2.has-en { text-align: center; }
+/* （12/21）パンくずの今いるページ：太字をやめてブラウンに */
+.sh-crumbs [aria-current] { color: #45392f; font-weight: 400; }
+/* （12/21）いちばん下の相談ボタンも、いちばん上と同じピンクに */
+#contact .btn { background: var(--pink); box-shadow: 0 6px 0 #d8707f, 0 10px 20px rgba(238,135,150,.25); }
+#contact .btn:hover { box-shadow: 0 3px 0 #d8707f, 0 8px 16px rgba(238,135,150,.2); }

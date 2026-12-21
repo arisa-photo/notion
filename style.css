@@ -1844,3 +1844,14 @@ body:has(.tb-fv) nav.crumbs{position:sticky;top:77px;z-index:99;}
 .tb-price .tb-box{border:1px solid #76624F;}
 /* （12/20）教科書のオプションの枠も細いブラウンに */
 .tb-price .tb-opt{border:1px solid #76624F;}
+/* （12/21）パンくずの今いるページ：太字をやめてブラウンに */
+.crumbs [aria-current]{color:#45392f;font-weight:400;}
+/* （12/21）教科書のページ：見出しの色を、導入サポートのページと同じブラウン寄り（#3A2E25）にそろえる */
+body:has(.tb-fv) .tb-title, body:has(.tb-fv) .hp-h2, body:has(.tb-fv) .tb-h2, body:has(.tb-fv) .faq h2, body:has(.tb-fv) .contact-title{color:#3a2e25;}
+/* （12/21）教科書のページ：大きな英字の見出し（FAQ など）と左の線も、見出しと同じブラウン（#3A2E25）に */
+body:has(.tb-fv) .big-en{color:#3a2e25;}
+body:has(.tb-fv) .big-en::before{background:#3a2e25;}
+/* （12/21）トップページ：見出しの色を、ほかのページと同じブラウン寄り（#3A2E25）にそろえる */
+body:has(.hero) h1, body:has(.hero) main h2, body:has(.hero) .hp-h2, body:has(.hero) .ht-h2, body:has(.hero) .contact-title, body:has(.hero) .big-en{color:#3a2e25;}
+body:has(.hero) .big-en::before{background:#3a2e25;}
+body:has(.hero) h2{color:#3a2e25;}
