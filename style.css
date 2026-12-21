@@ -1886,3 +1886,134 @@ body:has(.hero) h2{color:#3a2e25;}
 @media (max-width:760px){ footer{padding:7px 0 6px;} footer .footer-links{padding-top:0!important;margin:0 0 1px;} footer .footer-links a{font-size:11.5px;padding-bottom:1px;} footer .foot-bottom{font-size:10px;line-height:1.5;} }
 @media (max-width:760px){ footer .footer-links{line-height:1.6;} }
 @media (max-width:760px){ footer{padding:4px 0 4px;} footer .footer-links{line-height:1.4;margin:0;} footer .foot-bottom{line-height:1.3;} }
+/* （12/21）トップのいちばん上：教材へのひかえめなリンク（相談ボタンの下） */
+.hero-cta{flex-direction:column;align-items:flex-start;gap:14px;}
+.hero-sub-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:.06em;color:#76624f;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(118,98,79,.4);margin-left:4px;transition:color .2s;}
+.hero-sub-link:hover{color:#ee8796;text-decoration-color:#ee8796;}
+@media (max-width:760px){ .hero-sub-link{font-size:12.5px;} }
+/* （12/21）教材リンク：下線は文字だけ（矢印には引かない） */
+.hero-sub-link{text-decoration:none;}
+.hero-sub-link .hs-t{text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(118,98,79,.4);}
+.hero-sub-link:hover .hs-t{text-decoration-color:#ee8796;}
+/* （12/21）トップの想い：段落の間 */
+.home-story .section-head p.hs-p{margin-top:14px;}
+.home-story .section-head p:not(.st-catch){word-break:keep-all;overflow-wrap:anywhere;}
+/* （12/21）トップの想い：スマホで段落ごとに左端がずれないように */
+.home-story .section-head p:not(.st-catch){align-self:stretch;width:100%;}
+/* （12/21）トップ：Notionで実現できること（時間の欄とサービスの間） */
+.home-solve{background:#F7F2EC;padding:80px 0 72px;text-align:center;}
+.home-solve .hsv-h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(23px,6.4vw,32px);line-height:1.6;letter-spacing:.06em;color:#3a2e25;margin:0 0 28px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+.home-solve .hsv-h2 span{display:inline-block;}
+.hsv-lead p{margin:0 0 18px;font-size:15px;line-height:1.95;color:#5a4a3e;word-break:keep-all;overflow-wrap:anywhere;}
+.hsv-lead p:last-child{margin-bottom:0;}
+.hsv-ill{display:flex;align-items:center;justify-content:center;gap:6px;max-width:880px;margin:44px auto 0;}
+.hsv-fig{position:relative;margin:0;flex:1 1 0;min-width:0;}
+.hsv-fig img{display:block;width:100%;height:auto;}
+.hsv-script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1;color:#4f4036;}
+.hsv-fig .hsv-script{position:absolute;left:0;top:-14px;z-index:2;font-size:clamp(28px,8vw,54px);transform:rotate(-6deg);transform-origin:left bottom;}
+.hsv-fig.is-after .hsv-script,.hsv-cmp th:last-child .hsv-script{color:#d06b7d;}
+.hsv-arrow{flex:0 0 34px;}
+.hsv-arrow svg{display:block;width:100%;height:auto;}
+.hsv-cmp{max-width:760px;margin:36px auto 0;background:#fff;border:1px solid #e4dbd1;border-radius:16px;padding:10px 18px 6px;}
+.hsv-cmp table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.hsv-cmp th{padding:10px 4px 6px;font-weight:400;}
+.hsv-cmp th .hsv-script{font-size:32px;}
+.hsv-cmp th:nth-child(2),.hsv-cmp td.hsv-ar{width:26px;}
+.hsv-cmp td{padding:14px 4px;border-top:1px dashed #e4dbd1;font-size:13.5px;line-height:1.65;text-align:center;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
+.hsv-cmp td:first-child{color:#8a7a6d;}
+.hsv-cmp td:last-child{color:#3a2e25;font-weight:700;}
+.hsv-cmp td.hsv-ar{color:#ee8796;font-size:15px;}
+@media (min-width:768px){
+  .home-solve{padding:110px 0 100px;}
+  .home-solve .hsv-h2{font-size:clamp(28px,2.6vw,36px);}
+  .hsv-lead p{font-size:16px;}
+  .hsv-ill{gap:20px;margin-top:56px;}
+  .hsv-arrow{flex-basis:80px;}
+  .hsv-fig .hsv-script{top:-20px;}
+  .hsv-cmp{padding:14px 36px 10px;}
+  .hsv-cmp th .hsv-script{font-size:42px;}
+  .hsv-cmp th:nth-child(2),.hsv-cmp td.hsv-ar{width:60px;}
+  .hsv-cmp td{font-size:16px;padding:18px 8px;}
+}
+.home-solve + .services{padding-top:70px;}
+/* （12/21）サービスの前のひとこと */
+.svc-intro{text-align:center;margin:0 0 56px;}
+.svc-intro-h{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(22px,6vw,32px);line-height:1.6;letter-spacing:.06em;color:#3a2e25;margin:0 0 16px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+.svc-intro-h span{display:inline-block;}
+.svc-intro-t{margin:0;font-size:15px;line-height:1.95;color:#5a4a3e;word-break:keep-all;overflow-wrap:anywhere;}
+@media (min-width:768px){ .svc-intro{margin-bottom:72px;} .svc-intro-h{font-size:clamp(28px,2.6vw,36px);} .svc-intro-t{font-size:16px;} }
+/* （12/21）Serviceの見出しの下のひとこと */
+.svc-sub{text-align:center;margin:-8px 0 32px;font-size:15px;line-height:1.9;letter-spacing:.04em;color:#5a4a3e;word-break:keep-all;overflow-wrap:anywhere;}
+.svc-sub span{display:inline-block;}
+@media (min-width:768px){ .svc-sub{font-size:17px;margin-bottom:44px;} }
+/* （12/21）トップのプロフィール文：段落の間をつめる */
+.profile-brief .pb-text p{word-break:keep-all;overflow-wrap:anywhere;}
+.profile-brief .pb-text p:has(+ .pb-p){margin-bottom:12px;}
+.profile-brief .pb-text p.pb-p:has(+ .pb-p){margin-bottom:12px;}
+/* （12/21）トップのお問い合わせ：ひとこと */
+.ct-msg{margin:0 auto 26px;max-width:560px;}
+.ct-msg p{margin:0 0 14px;font-size:14px;line-height:1.95;color:#5a4a3e;word-break:keep-all;overflow-wrap:anywhere;}
+.ct-msg p:last-child{margin-bottom:0;}
+.ct-msg .ct-lead{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(17px,4.8vw,20px);color:#3a2e25;margin-bottom:16px;}
+@media (min-width:768px){ .ct-msg p{font-size:15px;} .ct-msg .ct-lead{font-size:21px;} }
+/* （12/21）比べ表の Before／After はゴシックで */
+.hsv-cmp th .hsv-script{font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.12em;}
+@media (min-width:768px){ .hsv-cmp th .hsv-script{font-size:19px;} }
+/* （12/21）比べ表の中に Before・After のイラスト */
+.hsv-cmp tr.hsv-imgrow td{padding:10px 4px 14px;}
+.hsv-cmp tr.hsv-imgrow img{display:block;width:100%;max-width:280px;height:auto;margin:0 auto;}
+.hsv-cmp tr.hsv-imgrow .hsv-arrow{display:block;width:100%;}
+.hsv-cmp{margin-top:44px;}
+/* （12/21）実現できること：上の白からベージュへグラデーション */
+.home-solve{background:linear-gradient(#fff 0,#F7F2EC 140px,#F7F2EC 100%);padding-top:120px;}
+@media (min-width:768px){ .home-solve{background:linear-gradient(#fff 0,#F7F2EC 180px,#F7F2EC 100%);padding-top:160px;} }
+/* （12/21）実現できること：グラデーションをやめて元のベージュに。上の白い欄から下向きの矢印（お悩みの欄と同じ形） */
+.home-solve{background:#F7F2EC;padding-top:80px;}
+@media (min-width:768px){ .home-solve{background:#F7F2EC;padding-top:110px;} }
+.home-time{position:relative;}
+.home-time:has(+ .home-solve)::after{content:"";position:absolute;left:50%;width:84px;height:22px;bottom:-21px;transform:translateX(-50%);z-index:2;pointer-events:none;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 22'%3E%3Cpath d='M0 0 C18 0 26 3 33 12 L39 19.5 Q42 22.5 45 19.5 L51 12 C58 3 66 0 84 0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:110px;height:29px;bottom:-28px;} }
+/* （12/21）時間の欄 → 実現できる欄：区切りの山をやめて、太いピンクのグラデーションの下向き矢印に */
+.home-time:has(+ .home-solve)::after{width:28px;height:96px;bottom:-52px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 140'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='140' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ee8796' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23ee8796'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 0H24V104H36L20 138L4 104H16Z' fill='url(%23g)' stroke='url(%23g)' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;-webkit-mask:none;mask:none;}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:36px;height:126px;bottom:-68px;} }
+.home-solve{padding-top:96px;}
+@media (min-width:768px){ .home-solve{padding-top:130px;} }
+/* （12/21）2つのサービス…の行を、ひとことの下（Serviceの上）へ */
+.svc-intro .svc-sub{margin:22px 0 0;}
+/* （12/21）下向き矢印を太く・幅広に */
+.home-time:has(+ .home-solve)::after{width:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 140'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='140' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ee8796' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23ee8796'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 0H36V100H56L30 138L4 100H24Z' fill='url(%23g)' stroke='url(%23g)' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:56px;} }
+/* （12/21）トップのお問い合わせ：縦幅をせまく */
+body:has(.hero) .contact{padding:36px 0;}
+@media (max-width:767px){ body:has(.hero) .contact{padding:32px 0;} }
+/* （12/21）下向き矢印：くの字の矢じり＋うしろにグラデーションの尾 */
+.home-time:has(+ .home-solve)::after{width:52px;height:60px;bottom:-30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 116'%3E%3Cdefs%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='70' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ee8796' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ee8796' stop-opacity='.85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 0H82L50 66Z' fill='url(%23t)'/%3E%3Cpath d='M2 46H34L50 70L66 46H98L56 110Q50 116 44 110Z' fill='%23ee8796'/%3E%3C/svg%3E");}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:68px;height:79px;bottom:-40px;} }
+/* （12/21）矢印の形を見本に寄せる：矢じりと同じ幅の尾が、くぼみに沿ってグラデーションで消えていく */
+.home-time:has(+ .home-solve)::after{width:56px;height:72px;bottom:-36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 128'%3E%3Cdefs%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ee8796' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ee8796' stop-opacity='.75'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 0H90V46H70L50 66L30 46H10Z' fill='url(%23t)'/%3E%3Cpath d='M4 56H34L50 74L66 56H96L54 122Q50 127 46 122Z' fill='%23ee8796' stroke='%23ee8796' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:72px;height:92px;bottom:-46px;} }
+/* （12/21）下向き矢印：大中小の3つの山（見本どおり）。上ほどうすいピンク */
+.home-time:has(+ .home-solve)::after{width:50px;height:51px;bottom:-26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 102'%3E%3Cpath d='M0 0L30 0L50 20L70 0L100 0L50 50Z' fill='%23ee8796' fill-opacity='.45'/%3E%3Cpath d='M12 41L35 41L50 56L65 41L88 41L50 79Z' fill='%23ee8796' fill-opacity='.72'/%3E%3Cpath d='M22 73L39 73L50 84L61 73L78 73L50 101Z' fill='%23ee8796' fill-opacity='1'/%3E%3C/svg%3E");}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:64px;height:65px;bottom:-33px;} }
+/* （12/21）3つの山を同じ幅に */
+.home-time:has(+ .home-solve)::after{width:44px;height:54px;bottom:-27px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 122'%3E%3Cpath d='M0 0L30 0L50 20L70 0L100 0L50 50Z' fill='%23ee8796' fill-opacity='.45'/%3E%3Cpath d='M0 36L30 36L50 56L70 36L100 36L50 86Z' fill='%23ee8796' fill-opacity='.72'/%3E%3Cpath d='M0 72L30 72L50 92L70 72L100 72L50 122Z' fill='%23ee8796' fill-opacity='1'/%3E%3C/svg%3E");}
+@media (min-width:768px){ .home-time:has(+ .home-solve)::after{width:56px;height:68px;bottom:-34px;} }
+/* （12/21）矢印：画面に入ったら、上から下へフェードイン */
+.home-time.js-arr:has(+ .home-solve)::after{opacity:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.22,.61,.36,1),opacity 1.1s ease;}
+.home-time.js-arr.arr-in:has(+ .home-solve)::after{opacity:1;clip-path:inset(0 0 0 0);}
+@media (prefers-reduced-motion:reduce){ .home-time.js-arr:has(+ .home-solve)::after{opacity:1;clip-path:none;transition:none;} }
+/* （12/21）矢印を3つの部品にして、上から1つずつフェードイン */
+.home-time:has(+ .home-solve)::after{content:none;}
+.home-time .arr3{position:absolute;left:50%;bottom:-27px;width:44px;height:54px;transform:translateX(-50%);z-index:2;pointer-events:none;}
+.home-time .arr3 i{position:absolute;left:0;width:100%;height:41%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M0 0L30 0L50 20L70 0L100 0L50 50Z' fill='%23ee8796'/%3E%3C/svg%3E") center / 100% 100% no-repeat;}
+.home-time .arr3 i:nth-child(1){top:0;opacity:.45;}
+.home-time .arr3 i:nth-child(2){top:29.5%;opacity:.72;}
+.home-time .arr3 i:nth-child(3){top:59%;opacity:1;}
+@media (min-width:768px){ .home-time .arr3{width:56px;height:68px;bottom:-34px;} }
+.home-time.js-arr .arr3 i{opacity:0;transform:translateY(-8px);transition:opacity .6s ease,transform .6s ease;}
+.home-time.js-arr.arr-in .arr3 i:nth-child(1){opacity:.45;transform:none;transition-delay:0s;}
+.home-time.js-arr.arr-in .arr3 i:nth-child(2){opacity:.72;transform:none;transition-delay:.3s;}
+.home-time.js-arr.arr-in .arr3 i:nth-child(3){opacity:1;transform:none;transition-delay:.6s;}
+@media (prefers-reduced-motion:reduce){ .home-time.js-arr .arr3 i{transition:none;transform:none;} .home-time.js-arr .arr3 i:nth-child(1){opacity:.45;} .home-time.js-arr .arr3 i:nth-child(2){opacity:.72;} .home-time.js-arr .arr3 i:nth-child(3){opacity:1;} }
