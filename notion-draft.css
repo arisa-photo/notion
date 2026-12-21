@@ -1295,3 +1295,10 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .fab-top:focus-visible{outline:2px solid #ee8796;outline-offset:3px;}
 @media (min-width:761px){ .fab-top{right:28px;bottom:28px;width:100px;height:100px;} .fab-top .t1{font-size:20px;} .fab-top .t2{font-size:15px;} }
 @media (prefers-reduced-motion:reduce){ .fab-top{transition:none;} }
+/* （12/21）お客様の声：スマホは文字を少し小さく、行間をつめ、行の最後まで文字を流して短くする */
+@media (max-width:767px){ #voice .v-body{font-size:14px;line-height:1.7;} #voice .v-body span{display:inline;} #voice .v-body + .v-ba{margin-top:14px;padding-top:12px;} }
+@media (max-width:767px){ #voice .v-body{text-wrap:pretty;} }
+@media (max-width:767px){ #voice .v-body u{white-space:nowrap;} }
+@media (max-width:359px){ #voice .v-body u{white-space:normal;} }
+/* （12/21）メリット03の写真：スマホは首から下を見せる */
+@media (max-width:767px){ #merit .m-img-face{object-fit:cover;object-position:50% 45%;} }
