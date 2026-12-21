@@ -1855,3 +1855,34 @@ body:has(.tb-fv) .big-en::before{background:#3a2e25;}
 body:has(.hero) h1, body:has(.hero) main h2, body:has(.hero) .hp-h2, body:has(.hero) .ht-h2, body:has(.hero) .contact-title, body:has(.hero) .big-en{color:#3a2e25;}
 body:has(.hero) .big-en::before{background:#3a2e25;}
 body:has(.hero) h2{color:#3a2e25;}
+/* （12/21）トップのプロフィール：PCは view more を文章の右下に */
+@media (min-width:701px){ .profile-brief .pb-text{display:flex;flex-direction:column;align-items:flex-start;width:max-content;max-width:100%;} .profile-brief .pb-text .hero-viewmore{align-self:flex-end;} }
+/* （12/21）右下の「↑ TOP」の丸（いちばん下まで来たら出す。相談ボタンと区別して、白地にブラウンの枠） */
+.fab-top{position:fixed;right:16px;bottom:16px;z-index:91;width:84px;height:84px;border-radius:50%;background:#fff;color:#76624f;border:1.5px solid #76624f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-decoration:none;box-shadow:0 6px 18px rgba(69,57,47,.12);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,background .2s,color .2s;}
+.fab-top.is-show{opacity:1;transform:none;pointer-events:auto;}
+.fab-top .t1{font-size:18px;line-height:1;}
+.fab-top .t2{font-family:"Shippori Mincho",serif;font-weight:600;font-size:14px;letter-spacing:.12em;margin-top:4px;}
+.fab-top:hover{background:#76624f;color:#fff;}
+.fab-top:focus-visible{outline:2px solid #ee8796;outline-offset:3px;}
+@media (min-width:761px){ .fab-top{right:28px;bottom:28px;width:100px;height:100px;} .fab-top .t1{font-size:20px;} .fab-top .t2{font-size:15px;} }
+@media (prefers-reduced-motion:reduce){ .fab-top{transition:none;} }
+/* （12/21）教科書のページの直し */
+/* 1. 文の最後の1文字だけが次の行にこぼれないように */
+.tb-solve-text p{text-wrap:pretty;}
+@media (max-width:760px){ .tb-solve-text p{letter-spacing:.02em;} }
+/* 2. 「中身を見る」：文字と矢印の間をつめる */
+@media (max-width:767px){ .tl-more{padding-right:14px;} }
+/* 3. 目次の下の注意書き：スマホで1行ずつに */
+@media (max-width:760px){ .tb-toc-note{font-size:min(13px,3.5vw);letter-spacing:0;white-space:nowrap;} }
+/* 4. 料金の枠の影：ピンクの影をやめて、うすいブラウンに */
+.tb-price .tb-box{box-shadow:0 10px 28px rgba(69,57,47,.07);}
+/* 5. よくある質問：スマホで質問が1行に収まるように */
+@media (max-width:760px){ .faq summary{font-size:13px;letter-spacing:0;} }
+/* 7. お問い合わせボタン：スマホは文字とアイコンの幅＋少しの余白に */
+@media (max-width:760px){ .contact-btns .contact-btn{flex:0 0 auto;min-width:0;padding:11px 1.3em;} }
+/* （12/21）トップの想い：スマホは本文を少し小さく、行間をつめる */
+@media (max-width:760px){ .home-story .section-head p:not(.st-catch){font-size:13.5px;line-height:1.85;} }
+/* （12/21）スマホ：フッターの縦幅を半分くらいに */
+@media (max-width:760px){ footer{padding:7px 0 6px;} footer .footer-links{padding-top:0!important;margin:0 0 1px;} footer .footer-links a{font-size:11.5px;padding-bottom:1px;} footer .foot-bottom{font-size:10px;line-height:1.5;} }
+@media (max-width:760px){ footer .footer-links{line-height:1.6;} }
+@media (max-width:760px){ footer{padding:4px 0 4px;} footer .footer-links{line-height:1.4;margin:0;} footer .foot-bottom{line-height:1.3;} }

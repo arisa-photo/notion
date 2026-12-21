@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text=%E4%BD%99%E7%99%BD&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=223">
+<link rel="stylesheet" href="style.css?v=231">
 </head>
 <body>
 
@@ -47,7 +47,7 @@
 </div>
 
 
-<nav class="crumbs" aria-label="現在の場所"><div class="wrap"><ol><li><a href="index.html">トップページ</a></li><li aria-current="page">仕事の管理術 完全ガイド</li></ol></div></nav>
+<nav class="crumbs" aria-label="現在の場所"><div class="wrap"><ol><li><a href="index.html">トップページ</a></li><li aria-current="page">教材・テンプレート</li></ol></div></nav>
 <section class="tb tb-fv" id="textbook">
   <div class="wrap">
     <p class="tb-for">デジタルツールが苦手でもOK</p>
@@ -127,7 +127,7 @@
 <li><span>32.</span>オートメーションの基本と活用方法</li></ol></div></div>
       <div class="tb-book-fade"><button type="button" class="tb-book-more" id="tbMore" aria-expanded="false" aria-controls="tbBook">目次をすべて見る（全32項目）</button></div>
     </div>
-    <p class="tb-toc-note">※ PART 1〜6は、Notionの無料プランで使える機能を中心に解説します<br>※ 応用編には、有料プランが必要な機能も含まれます<br>※ 内容は仮のものです。変わることがあります</p>
+    <p class="tb-toc-note">※ PART 1〜6は、無料プランの機能が中心です<br>※ 応用編には、有料プランの機能も含まれます<br>※ 内容は仮のものです。変わることがあります</p>
     </div>
   </div>
 </section>
@@ -336,6 +336,23 @@ b.addEventListener('click',function(){var o=box.classList.toggle('is-open');b.se
   var w=document.querySelector('.home-pain .wy'); if(!w||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   w.classList.add('js-pop');
   var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ w.classList.add('wy-on'); io.disconnect(); } },{threshold:.3}); io.observe(w);
+})();
+</script>
+<a class="fab-top" href="#" aria-label="ページのいちばん上へ戻る"><span class="t1" aria-hidden="true">↑</span><span class="t2">TOP</span></a>
+<script>
+// （12/21）いちばん下（お問い合わせ欄・フッター）が見えたら、右下に「↑ TOP」の丸を出す
+(function(){
+  var b=document.querySelector('.fab-top'); if(!b) return;
+  b.addEventListener('click',function(e){ e.preventDefault(); var r=matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:r?'auto':'smooth'}); });
+  var t=[].slice.call(document.querySelectorAll('#contact, footer'));
+  if(!t.length||!('IntersectionObserver' in window)) return;
+  var seen=new Map();
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen.set(e.target,e.isIntersecting); }); var v=false; seen.forEach(function(x){ if(x) v=true; }); b.classList.toggle('is-show', v); });
+  t.forEach(function(el){ io.observe(el); });
+  // フッターが見えてきたら、丸をフッターの上に持ち上げる（フッターの文字にかぶらないように）
+  var ft=document.querySelector('footer');
+  function lift(){ if(!ft) return; var base=window.innerWidth>760?28:16; var over=window.innerHeight-ft.getBoundingClientRect().top; b.style.bottom=Math.max(base,over+12)+'px'; }
+  window.addEventListener('scroll',lift,{passive:true}); window.addEventListener('resize',lift); lift();
 })();
 </script>
 </body>

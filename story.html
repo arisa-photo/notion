@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=223">
+<link rel="stylesheet" href="style.css?v=231">
 </head>
 <body>
 
@@ -155,6 +155,23 @@
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen.set(e.target,e.isIntersecting); }); up(); });
   t.forEach(function(el){ io.observe(el); });
   window.addEventListener('scroll', up, {passive:true}); up();
+})();
+</script>
+<a class="fab-top" href="#" aria-label="ページのいちばん上へ戻る"><span class="t1" aria-hidden="true">↑</span><span class="t2">TOP</span></a>
+<script>
+// （12/21）いちばん下（お問い合わせ欄・フッター）が見えたら、右下に「↑ TOP」の丸を出す
+(function(){
+  var b=document.querySelector('.fab-top'); if(!b) return;
+  b.addEventListener('click',function(e){ e.preventDefault(); var r=matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:r?'auto':'smooth'}); });
+  var t=[].slice.call(document.querySelectorAll('#contact, footer'));
+  if(!t.length||!('IntersectionObserver' in window)) return;
+  var seen=new Map();
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ seen.set(e.target,e.isIntersecting); }); var v=false; seen.forEach(function(x){ if(x) v=true; }); b.classList.toggle('is-show', v); });
+  t.forEach(function(el){ io.observe(el); });
+  // フッターが見えてきたら、丸をフッターの上に持ち上げる（フッターの文字にかぶらないように）
+  var ft=document.querySelector('footer');
+  function lift(){ if(!ft) return; var base=window.innerWidth>760?28:16; var over=window.innerHeight-ft.getBoundingClientRect().top; b.style.bottom=Math.max(base,over+12)+'px'; }
+  window.addEventListener('scroll',lift,{passive:true}); window.addEventListener('resize',lift); lift();
 })();
 </script>
 </body>

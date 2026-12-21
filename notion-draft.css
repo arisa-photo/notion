@@ -1282,3 +1282,16 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 /* （12/21）いちばん下の相談ボタンも、いちばん上と同じピンクに */
 #contact .btn { background: var(--pink); box-shadow: 0 6px 0 #d8707f, 0 10px 20px rgba(238,135,150,.25); }
 #contact .btn:hover { box-shadow: 0 3px 0 #d8707f, 0 8px 16px rgba(238,135,150,.2); }
+/* （12/21）相談ボタンの下：質問だけの人向けの小さなリンク */
+.last-ask { margin-top: 14px; text-align: center; font-size: 13px; line-height: 1.7; }
+.last-ask a { color: #76624f; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(118,98,79,.45); }
+.last-ask a:hover { color: #ee8796; text-decoration-color: #ee8796; }
+/* （12/21）右下の「↑ TOP」の丸（いちばん下まで来たら出す。相談ボタンと区別して、白地にブラウンの枠） */
+.fab-top{position:fixed;right:16px;bottom:16px;z-index:91;width:84px;height:84px;border-radius:50%;background:#fff;color:#76624f;border:1.5px solid #76624f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-decoration:none;box-shadow:0 6px 18px rgba(69,57,47,.12);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,background .2s,color .2s;}
+.fab-top.is-show{opacity:1;transform:none;pointer-events:auto;}
+.fab-top .t1{font-size:18px;line-height:1;}
+.fab-top .t2{font-family:"Shippori Mincho",serif;font-weight:600;font-size:14px;letter-spacing:.12em;margin-top:4px;}
+.fab-top:hover{background:#76624f;color:#fff;}
+.fab-top:focus-visible{outline:2px solid #ee8796;outline-offset:3px;}
+@media (min-width:761px){ .fab-top{right:28px;bottom:28px;width:100px;height:100px;} .fab-top .t1{font-size:20px;} .fab-top .t2{font-size:15px;} }
+@media (prefers-reduced-motion:reduce){ .fab-top{transition:none;} }
