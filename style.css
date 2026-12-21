@@ -1761,3 +1761,86 @@ body:has(.tb-fv) nav.crumbs{position:sticky;top:77px;z-index:99;}
 }
 /* （12/20）教科書：スマホの3ステップの説明の枠を白に */
 @media (max-width:767px){ .tsi-sp-box{background:#fff;} }
+/* （12/20）教科書：POINTを枠の中に、吹き出し＋大きな数字で */
+.tb-pt{display:flex;flex-direction:column;align-items:center;margin:0 auto 18px;line-height:1;}
+.tb-pt-tag{position:relative;display:inline-block;padding:7px 16px 6px;border-radius:8px;background:#EE8796;color:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;font-weight:800;font-size:13px;letter-spacing:.16em;}
+.tb-pt-tag::after{content:"";position:absolute;right:14px;bottom:-7px;border-style:solid;border-width:7px 7px 0 0;border-color:#EE8796 transparent transparent transparent;}
+.tb-pt-no{margin-top:8px;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:64px;letter-spacing:.02em;color:#EE8796;}
+.tb-pt + .tb-h2{margin-top:0;}
+@media (max-width:767px){ .tb-pt-no{font-size:52px;} .tb-pt-tag{font-size:12px;} }
+/* （12/20）教科書：スマホでは、手のアイコンの一覧を1項目1行に */
+@media (max-width:767px){
+  .tb-fv .tb-fv-checks{padding:14px 12px;}
+  .tb-fv .tb-fv-checks li{white-space:nowrap;font-size:min(14px,3.6vw);letter-spacing:0;padding-left:34px;}
+  .tb-fv .tb-fv-checks li::before{width:26px;height:19px;top:50%;transform:translateY(-50%);}
+}
+/* （12/20）教科書「そのお悩み、この教科書で…」：スマホはイラストを80%に、文字を小さく・行間を詰める */
+@media (max-width:767px){
+  .tb-solve-ill{width:35.2%;max-width:160px;}
+  .tb-solve-row{gap:16px;}
+  .tb-solve-text p{font-size:14.5px;line-height:1.8;margin:0 0 8px;}
+}
+/* （12/20）教科書：POINT01とPOINT02の枠のあいだの余白を半分に */
+#templates.tb-sec{padding-bottom:32px;}
+#contents.tb-sec{padding-top:32px;}
+@media (min-width:768px){ #templates.tb-sec{padding-bottom:48px;} #contents.tb-sec{padding-top:48px;} }
+/* （12/20）教科書：「中身を見る」ボタンを、点＋文字＋右端が跳ねた線の形に。小さく */
+@media (max-width:767px){
+  .tl-more{position:relative;display:inline-flex;align-items:center;gap:7px;padding:2px 30px 5px 2px;border:0;border-bottom:1px solid #EE8796;border-radius:0;background:transparent;color:#5f5047;font-size:12px;font-weight:500;letter-spacing:.05em;}
+  .tl-more::before{content:"";width:5px;height:5px;border-radius:50%;background:#EE8796;flex:none;}
+  .tl-more::after{content:"";position:absolute;right:0;bottom:-1px;width:9px;height:1px;border:0;background:#EE8796;transform:rotate(40deg);transform-origin:right center;transition:none;}
+  .tl-row.is-open .tl-more::after{transform:rotate(40deg);}
+  .tl-row.is-open .tl-more{margin-bottom:8px;}
+}
+/* （12/20）教科書：スマホの5ステップを、縦にもう少し詰める */
+@media (max-width:767px){
+  .tb-frame .tl-row{grid-template-columns:60px 1fr;gap:0 14px;padding:14px 0 16px;}
+  .tb-frame .tl-row::before{left:29px;}
+  .tb-frame .tl-row:first-child::before{top:14px;}
+  .tb-frame .tl-row:last-child::before{height:14px;}
+  .tb-frame .tl-no{width:60px;height:60px;}
+  .tb-frame .tl-no span{font-size:9.5px;margin-bottom:3px;}
+  .tb-frame .tl-no b{font-size:22px;}
+  .tb-frame .tl-ttl{margin:6px 0 2px;font-size:17px;}
+  .tb-frame .tl-tx{margin:0 0 6px;font-size:13.5px;line-height:1.65;}
+  .tb-frame .tl-row.is-open .tl-more{margin-bottom:4px;}
+  .tb-frame .tl-part{margin:8px 0 4px;}
+  .tb-frame .tl-ch li{line-height:1.6;}
+}
+/* （12/20）教科書「読み終えるころには」：スマホは1項目1行に */
+@media (max-width:767px){
+  .tb-can .tb-checks li{white-space:nowrap;font-size:min(14px,3.7vw);letter-spacing:0;}
+}
+/* （12/20）教科書の料金：数字はほかの文字と同じ色に／注意書きは※を左でそろえ、1行ずつ */
+.tb-price .tb-yen{color:#45392F;}
+.tb-note-list{list-style:none;padding:0;display:table;margin:16px auto 0;text-align:left;}
+.tb-note-list li{padding-left:1.2em;text-indent:-1.2em;line-height:1.8;white-space:nowrap;}
+@media (max-width:767px){ .tb-note-list li{font-size:min(11.5px,3vw);letter-spacing:0;} }
+.tb-price .tb-note-list,.tb-price .tb-note-list li{text-align:left;}
+/* （12/20）教科書のオプション：1回・3回の2行の値段 */
+.tb-opt dd{text-align:right;line-height:1.5;font-size:18px;}
+/* （12/20）教科書：購入ボタンの上の締めの一言 */
+.tb-close{margin:44px auto 0;text-align:center;font-family:"Shippori Mincho",serif;font-weight:600;font-size:clamp(20px,5.6vw,28px);line-height:1.7;letter-spacing:.06em;color:#45392F;text-wrap:balance;}
+.tb-close > span{display:inline-block;}
+.tb-close + .tb-buy{margin-top:20px;}
+/* （12/20）教科書の締めの一言：「余白」だけ1.5倍、前後と文字間を少しあける */
+.tb-close .tb-mk{font-size:1.5em;letter-spacing:.18em;margin:0 .12em 0 .2em;line-height:1;}
+/* （12/20）教科書の締めの一言：「余白」を手書き風の書体（Klee One）に */
+.tb-close .tb-mk{font-family:"Klee One","Shippori Mincho",serif;font-weight:600;}
+/* （12/20）教科書：購入ボタンの下の安心の一言 */
+.tb-after-buy{margin:14px auto 0;text-align:center;font-size:13px;line-height:1.7;color:#6f6157;letter-spacing:.04em;}
+.tb-after-buy span{display:inline-block;}
+.tb-after-buy::before{content:"";display:inline-block;width:12px;height:7px;margin:0 8px 3px 0;border-left:2px solid #EE8796;border-bottom:2px solid #EE8796;transform:rotate(-45deg);vertical-align:middle;}
+/* （12/20）トップの想いの「view more」：下線を白に */
+.home-story-more{border-bottom-color:#fff;}
+/* （12/20）トップの時間の締め：2行目を1行に。スマホでは収まる大きさに */
+.home-time .t-close .t-one{white-space:nowrap;}
+@media (max-width:767px){ .home-time .t-close .t-one{font-size:min(1em,5.1vw);} }
+/* （12/20）トップの最初の画面の「無料相談を申し込む」：ホバーの色をほかのボタンと同じ濃い茶色に */
+.hero .btn-primary:hover{background:#5f4e3f;color:#fff;}
+/* （12/20）教科書の最初の画面のチェック5つ：PCは枠を広げて全部1行に */
+@media (min-width:768px){ .tb-fv .tb-fv-checks{max-width:540px;} .tb-fv .tb-fv-checks li{white-space:nowrap;} }
+/* （12/20）教科書の料金の枠：細いブラウンに */
+.tb-price .tb-box{border:1px solid #76624F;}
+/* （12/20）教科書のオプションの枠も細いブラウンに */
+.tb-price .tb-opt{border:1px solid #76624F;}

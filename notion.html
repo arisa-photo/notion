@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Noto+Serif+JP:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="notion-draft.css?v=129">
+<link rel="stylesheet" href="notion-draft.css?v=130">
 <link rel="stylesheet" href="notion-est.css?v=2">
 </head>
 <body>
@@ -410,7 +410,7 @@
 
   <!-- 12 無料個別相談 -->
   <section class="sec last fade" id="contact">
-    <h2 class="h2"><span>散らばった情報</span><span>整えませんか？</span></h2>
+    <h2 class="h2 last-ul"><span>散らばった情報を</span><span>整えませんか？</span></h2>
     <figure class="last-photo"><img src="last-photo-wide.webp" width="1200" height="1800" alt="ノートパソコンで入力する手元" loading="lazy" decoding="async"></figure>
     <p class="last-text">探す時間を減らして<br>大切な情報をきちんと管理する<br><br>お客様にも 自分にも<br>丁寧に向き合える働き方へ</p>
     <p class="last-key"><span>まずは60分の</span><span>無料ヒアリングで</span><span>一緒に整理しませんか？</span></p>
@@ -588,6 +588,14 @@ sec.querySelectorAll('.flow-step').forEach(function(s){io.observe(s);});})();
   document.addEventListener('click',function(ev){ var im=ev.target.closest('#screens .screen-img img, #cases .case-img img, #pricing .p-shot img'); if(!im) return; big.src=im.currentSrc||im.src; big.alt=im.alt; lb.hidden=false; document.documentElement.classList.add('lb-open'); lb.querySelector('.lb-x').focus(); });
   lb.addEventListener('click',function(ev){ if(ev.target!==big) close(); });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&!lb.hidden) close(); });
+})();
+</script>
+<script>
+// 最後の見出し：画面に入ったら下線を左から右へ伸ばす
+(function(){
+  var h=document.querySelector('.last-ul'); if(!h||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  h.classList.add('is-anim');
+  var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ h.classList.add('is-in'); io.disconnect(); } },{threshold:.6}); io.observe(h);
 })();
 </script>
 </body>

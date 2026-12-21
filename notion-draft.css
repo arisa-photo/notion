@@ -1222,3 +1222,8 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 
 /* （12/20）「オプション」の見出しをゴシックに、少し大きく */
 #options .opt-ttl { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: .06em; }
+/* （12/20）最後の見出し「散らばった情報整えませんか？」：ピンクの下線が左から右へ伸びる（2行のときは1行目のあとに2行目） */
+.last-ul > span{background-image:linear-gradient(rgba(238,135,150,.35),rgba(238,135,150,.35));background-repeat:no-repeat;background-position:0 88%;background-size:100% .38em;}
+.last-ul.is-anim > span{background-size:0% .38em;transition:background-size .8s cubic-bezier(.4,0,.2,1) .2s;}
+.last-ul.is-anim > span + span{transition-delay:1s;transition-timing-function:cubic-bezier(.2,0,.4,1);}
+.last-ul.is-in > span{background-size:100% .38em;}
