@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 購入者だけに渡すページ。検索に出さない -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ご購入者さま専用ページ｜仕事の管理術 完全ガイド｜arisa works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=253">
+<style>
+/* このページだけの見た目（style.css は変えていない） */
+.gw{color:#45392f;word-break:keep-all;overflow-wrap:anywhere;}
+.gw h1,.gw h2{font-family:"Shippori Mincho",serif;font-weight:700;color:#3a2e25;letter-spacing:.04em;text-wrap:balance;}
+.gw h2{font-size:clamp(23px,5.6vw,32px);line-height:1.5;margin:0 0 10px;}
+.gw p{line-height:1.9;}
+.gw-in{max-width:1000px;margin:0 auto;padding:0 20px;}
+.gw-sec{padding:56px 0;scroll-margin-top:40px;}
+.gw-lead{font-size:16px;margin:0 0 32px;}
+.gw-btn{display:inline-block;min-width:260px;padding:17px 34px;border-radius:999px;background:#ee8796;color:#3a2e25;font-weight:800;font-size:18px;text-align:center;text-decoration:none;}
+.gw-btn:hover{background:#f3a0ac;}
+.gw a:focus-visible,.gw summary:focus-visible{outline:3px solid #45392f;outline-offset:3px;}
+
+.gw-hero{padding:56px 0 48px;}
+.gw-hero h1{font-size:clamp(29px,7.6vw,46px);line-height:1.45;margin:0 0 18px;}
+.gw-hero h1 span{display:block;}
+.gw-hero p{font-size:16px;margin:0 0 26px;}
+.gw-hero img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 100%;border-radius:20px;margin-top:36px;}
+.gw .gw-small{font-size:14px;color:#6f6157;margin:14px 0 0;}
+
+.gw-steps{background:#fdf1f2;}
+.gw-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:20px;}
+.gw-steps li{background:#fff;border-radius:16px;padding:22px 22px 26px;}
+.gw-steps img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:485/360;object-fit:contain;object-position:left bottom;margin:0 0 18px;clip-path:inset(0 6% 0 0);}
+.gw-steps b{display:block;font-size:18px;line-height:1.6;margin-bottom:6px;color:#3a2e25;}
+.gw-steps li p{font-size:15px;margin:0;}
+.gw-steps li a{color:#5e4a3b;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0 0;}
+
+.gw-tpl ul{list-style:none;margin:0;padding:0;border-top:1px solid #ddd3c8;}
+.gw-tpl li{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:center;padding:18px 0;border-bottom:1px solid #ddd3c8;}
+.gw-tpl img{width:96px;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #e4dbd1;border-radius:8px;}
+.gw-tpl b{display:block;font-size:17px;line-height:1.5;color:#3a2e25;}
+.gw-tpl li span{font-size:14px;line-height:1.7;color:#6f6157;}
+.gw-copy{grid-column:1/-1;text-align:center;padding:12px 22px;border:1.5px solid #76624f;border-radius:999px;color:#45392f;font-weight:700;font-size:15px;text-decoration:none;}
+.gw-copy:hover{background:#f6f2ed;}
+
+.gw-help{background:#f7f3ee;}
+.gw-help details{border-bottom:1px solid #ddd3c8;}
+.gw-help details{padding:0;}
+.gw-help summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:16px;line-height:1.6;}
+.gw-help details p{color:#45392f;margin:0;padding:0 0 20px;font-size:15px;}
+.gw-line{margin:30px 0 0;font-size:15px;}
+.gw-line a{color:#5e4a3b;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.gw-rule{padding:40px 0 56px;}
+.gw-rule h2{font-size:20px;}
+.gw-rule p{font-size:15px;margin:0;}
+.gw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;width:max-content;max-width:calc(100vw - 32px);background:#3a2e25;color:#fff;padding:14px 22px;border-radius:12px;font-size:15px;line-height:1.6;}
+.gw-toast[hidden]{display:none;}
+
+@media (min-width:768px){
+  .gw-sec{padding:84px 0;}
+  .gw-hero{padding:76px 0;}
+  .gw-hero h1{font-size:clamp(32px,3.4vw,40px);}
+  .gw-hero .gw-in{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center;}
+  .gw-hero img{margin:0;}
+  .gw-steps ol{grid-template-columns:repeat(3,1fr);}
+  .gw-tpl li{grid-template-columns:120px 1fr auto;gap:24px;}
+  .gw-tpl img{width:120px;}
+  .gw-copy{grid-column:auto;}
+  .gw-rule{padding:56px 0 76px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner"><a href="index.html" class="logo">arisa works</a></div>
+</header>
+
+<main class="gw">
+  <section class="gw-hero">
+    <div class="gw-in">
+      <div>
+        <h1><span>ご購入</span><span>ありがとうございます</span></h1>
+        <p>「仕事の管理術 完全ガイド」を<wbr>お届けします。<br>最初から全部<wbr>覚えなくて大丈夫。<wbr>できるところから、<wbr>ゆっくり<wbr>進めてくださいね。</p>
+        <a class="gw-btn" data-link="guide" href="#">教材をひらく</a>
+        <p class="gw-small">Notionのページが<wbr>ひらきます。<wbr>このページは<wbr>ブックマークしておくと<wbr>便利です。</p>
+      </div>
+      <img src="svc-textbook.webp" width="1200" height="1116" alt="ノートパソコンで作業する手元">
+    </div>
+  </section>
+
+  <section class="gw-sec gw-steps">
+    <div class="gw-in">
+      <h2>はじめ方は、3ステップ</h2>
+      <p class="gw-lead">パソコンでの操作が<wbr>おすすめです。</p>
+      <ol>
+        <li>
+          <img src="tb-step1-sp.webp?v=2" width="485" height="360" loading="lazy" alt="STEP1">
+          <b>Notionに<wbr>登録する</b>
+          <p>無料プランで<wbr>大丈夫です。<wbr>もう使っている方は、<wbr>ログインだけ<wbr>しておきましょう。</p>
+          <a href="https://www.notion.com/ja" target="_blank" rel="noopener">Notionの<wbr>公式サイトへ</a>
+        </li>
+        <li>
+          <img src="tb-step2-sp.webp?v=2" width="485" height="317" loading="lazy" alt="STEP2">
+          <b>教材をひらいて、<wbr>PART&nbsp;1を読む</b>
+          <p>安心して使うための<wbr>設定も、<wbr>ここで一緒に<wbr>済ませます。</p>
+          <a data-link="guide" href="#">教材をひらく</a>
+        </li>
+        <li>
+          <img src="tb-step3-sp.webp?v=2" width="485" height="348" loading="lazy" alt="STEP3">
+          <b>テンプレートを<wbr>ひとつ複製する</b>
+          <p>4つのうち、<wbr>いちばん困っていることに<wbr>近いものから。<wbr>練習には、<wbr>架空の名前を<wbr>使いましょう。</p>
+          <a href="#templates">テンプレートを選ぶ</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gw-sec gw-tpl" id="templates">
+    <div class="gw-in">
+      <h2>付属の<wbr>テンプレート</h2>
+      <p class="gw-lead">ひらいた先で<wbr>「複製」を押すと、<wbr>自分のNotionに<wbr>コピーされます。</p>
+      <ul>
+        <li><img src="tpl-customer.webp" width="480" height="360" loading="lazy" alt=""><div><b>お客様管理</b><span>名前・ご依頼内容・<wbr>進み具合を、<wbr>ひとつの一覧で</span></div><a class="gw-copy" data-link="customer" href="#" aria-label="お客様管理のテンプレートをひらく">テンプレートをひらく</a></li>
+        <li><img src="tpl-booking.webp" width="620" height="465" loading="lazy" alt=""><div><b>予約・案件管理</b><span>予約や案件の日程を、<wbr>カレンダーで</span></div><a class="gw-copy" data-link="booking" href="#" aria-label="予約・案件管理のテンプレートをひらく">テンプレートをひらく</a></li>
+        <li><img src="tpl-task.webp" width="480" height="360" loading="lazy" alt=""><div><b>タスク管理</b><span>やることと<wbr>締め切りを、<wbr>忘れずに</span></div><a class="gw-copy" data-link="task" href="#" aria-label="タスク管理のテンプレートをひらく">テンプレートをひらく</a></li>
+        <li><img src="tpl-money.webp" width="440" height="324" loading="lazy" alt=""><div><b>売上・入金管理</b><span>売上や入金を記録して、<wbr>グラフで集計</span></div><a class="gw-copy" data-link="money" href="#" aria-label="売上・入金管理のテンプレートをひらく">テンプレートをひらく</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="gw-sec gw-help">
+    <div class="gw-in">
+      <h2>うまくいかないときは</h2>
+      <details>
+        <summary>「複製」が<wbr>見つかりません</summary>
+        <p>Notionに<wbr>ログインしているか<wbr>確認してください。<wbr>スマホで<wbr>見つからないときは、<wbr>パソコンで<wbr>ひらいてみましょう。</p>
+      </details>
+      <details>
+        <summary>複製したページが<wbr>どこにあるか<wbr>わかりません</summary>
+        <p>Notionの<wbr>左側のメニューに<wbr>あります。<wbr>見つからないときは、<wbr>検索で<wbr>テンプレートの名前を<wbr>入れてみてください。</p>
+      </details>
+      <details>
+        <summary>スマホだけでも<wbr>使えますか？</summary>
+        <p>見る・入力するだけなら、<wbr>スマホでも使えます。<wbr>ページを作ったり<wbr>直したりするときは、<wbr>画面の広いパソコンが<wbr>おすすめです。</p>
+      </details>
+      <p class="gw-line">リンクが<wbr>ひらけないときは、<a href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">LINEで<wbr>お知らせください</a>。</p>
+    </div>
+  </section>
+
+  <section class="gw-rule">
+    <div class="gw-in">
+      <h2>ご利用上のお願い</h2>
+      <p>このページと教材は、<wbr>ご購入いただいた方<wbr>専用です。<wbr>URLを<wbr>ほかの方に共有すること、<wbr>内容の転載・再販売は<wbr>ご遠慮ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links" style="text-align:center;padding:20px 16px 0;"><a href="tokushoho.html">特定商取引法にもとづく表記</a></div>
+  <div class="foot-bottom">© 2026 arisa works. All rights reserved.</div>
+</footer>
+<p class="gw-toast" id="gwToast" role="status" hidden></p>
+
+<script>
+// ▼ NotionのURLが決まったら、"" の中に貼るだけ（ページ内のボタンすべてに入ります）
+const LINKS = {
+  guide:    "https://friendly-pudding-f16.notion.site/162e9930523b82e4b2b981a4c3541b82",  // 教材本体
+  customer: "",  // お客様管理
+  booking:  "",  // 予約・案件管理
+  task:     "",  // タスク管理
+  money:    ""   // 売上・入金管理
+};
+const toast = document.getElementById('gwToast');
+let timer;
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return; }
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    toast.textContent = 'ただいま準備中です。もう少しお待ちください';
+    toast.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { toast.hidden = true; }, 3000);
+  });
+});
+</script>
+</body>
+</html>
