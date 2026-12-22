@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&text=%E4%BD%99%E7%99%BD&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=252">
+<link rel="stylesheet" href="style.css?v=253">
 </head>
 <body>
 
@@ -74,7 +74,7 @@
     </ul>
     <p class="tb-fv-key"><span>複製するだけで終わらない</span><span>自分で整えて、<wbr>使い続けられる力を。</span></p>
     <p class="tb-yen" hidden><small>¥</small>19,800</p>
-    <p class="tb-buy" hidden><a class="tb-buy-btn" href="#">購入はこちら</a></p>
+    <p class="tb-buy" hidden><a class="tb-buy-btn" href="https://buy.stripe.com/4gM14o5zj9GG697acP0Fi00">購入はこちら</a></p>
   </div>
 </section>
 
@@ -139,7 +139,7 @@
 <li><span>32.</span>オートメーションの基本と活用方法</li></ol></div></div>
       <div class="tb-book-fade"><button type="button" class="tb-book-more" id="tbMore" aria-expanded="false" aria-controls="tbBook">目次をすべて見る（全32項目）</button></div>
     </div>
-    <p class="tb-toc-note">※ PART 1〜6は、無料プランの機能が中心です<br>※ 応用編には、有料プランの機能も含まれます<br>※ 内容は仮のものです。変わることがあります</p>
+    <p class="tb-toc-note">※ PART 1〜6は、無料プランの機能が中心です<br>※ 応用編には、有料プランの機能も含まれます<br>※ 内容は、改善のため変わることがあります。変わることがあります</p>
     </div>
   </div>
 </section>
@@ -183,22 +183,23 @@
       <p class="tb-box-badge">購入したその日から使い始められる</p>
       <p class="tb-box-name">仕事の管理術 完全ガイド</p>
       <p class="tb-box-sub">― Notionの基本から実践まで ―</p>
-      <p class="tb-yen"><small>¥</small>19,800</p>
+      <p class="tb-yen tb-yen-normal"><small>¥</small>19,800</p>
+      <div class="tb-sale"><p class="tb-sale-tag">1/24まで 20％OFF</p><p class="tb-sale-was">通常価格 <s>¥19,800</s></p><p class="tb-yen"><small>¥</small>15,840</p></div>
       <p class="tb-sub">含まれるもの</p>
       <ul class="tb-list tb-list-rich">
         <li><b>画像付きの徹底ガイド</b><span>全6PART・30項目＋応用編2項目。登録から自分で作るところまで</span></li>
         <li><b>すぐ使えるテンプレート 4種</b><span class="tb-chips"><i>お客様管理</i><i>予約・案件管理</i><i>タスク管理</i><i>売上・入金管理</i></span></li>
       </ul>
-      <ul class="tb-note tb-note-list"><li>※ 基本的にNotionの無料プランで使えます</li><li>※ 個別レクチャーなし（オプションで追加できます）</li><li>※ 内容は仮のものです</li><li>※ 適格請求書（インボイス）は発行していません</li></ul>
+      <ul class="tb-note tb-note-list"><li>※ 基本的にNotionの無料プランで使えます</li><li>※ 個別レクチャーなし（オプションで追加できます）</li><li>※ 内容は、改善のため変わることがあります</li><li>※ 適格請求書（インボイス）は発行していません</li></ul>
     </div>
     <div class="tb-opt">
       <p class="tb-opt-ttl">オプション</p>
       <dl><div><dt>Zoomサポート<small>1時間・画面を見ながら一緒に進めます</small></dt><dd>1回 ¥10,000<br>3回 ¥25,000</dd></div></dl>
     </div>
     <p class="tb-other"><span>自分で作る時間がない方・まるごと任せたい方は</span><a href="notion.html">Notion導入サポート <span aria-hidden="true">→</span></a></p>
-    <!-- 購入ページのURLが決まったら、href="#" を差し替える（このページに2か所） -->
+    <!-- 購入リンク：ふだんは通常価格。セール期間だけ、ページ最後の「セールの切り替え」で20％OFFのリンクに変わる -->
     <p class="tb-close"><span>今日から、</span><span>仕事と心に<span class="tb-mk">余白</span>を</span><span>つくりませんか？</span></p>
-    <p class="tb-buy"><a class="tb-buy-btn" href="#">購入はこちら</a></p>
+    <p class="tb-buy"><a class="tb-buy-btn" href="https://buy.stripe.com/4gM14o5zj9GG697acP0Fi00">購入はこちら</a></p>
     <p class="tb-after-buy"><span>ご購入後すぐに、</span><span>ガイドとテンプレートを受け取れます</span></p>
     <p class="tb-ask" hidden>ご質問は、LINEからお気軽にどうぞ。</p>
     <p class="tb-cta" hidden><a class="contact-btn tb-line" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener">LINEで問い合わせる</a></p>
@@ -365,6 +366,17 @@ b.addEventListener('click',function(){var o=box.classList.toggle('is-open');b.se
   var ft=document.querySelector('footer');
   function lift(){ if(!ft) return; var base=window.innerWidth>760?28:16; var over=window.innerHeight-ft.getBoundingClientRect().top; b.style.bottom=Math.max(base,over+12)+'px'; }
   window.addEventListener('scroll',lift,{passive:true}); window.addEventListener('resize',lift); lift();
+})();
+</script>
+<!-- セールの切り替え：2027/1/15 0:00 〜 1/24 23:59（日本時間）だけ20％OFFの購入リンクと価格の表示にする -->
+<script>
+(function(){
+  var NORMAL='https://buy.stripe.com/4gM14o5zj9GG697acP0Fi00', SALE='https://buy.stripe.com/14AeVe1j32ee8hf0Cf0Fi01';
+  var START=Date.parse('2027-01-15T00:00:00+09:00'), END=Date.parse('2027-01-25T00:00:00+09:00');
+  var btns=document.querySelectorAll('.tb-buy-btn');
+  function set(){ var n=Date.now(), on=n>=START&&n<END, u=on?SALE:NORMAL; document.documentElement.classList.toggle('is-sale',on); btns.forEach(function(b){ b.href=u; }); }
+  set();
+  btns.forEach(function(b){ ['pointerdown','click','focus'].forEach(function(e){ b.addEventListener(e,set); }); });
 })();
 </script>
 </body>

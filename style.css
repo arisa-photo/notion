@@ -2017,3 +2017,11 @@ body:has(.hero) .contact{padding:36px 0;}
 .home-time.js-arr.arr-in .arr3 i:nth-child(2){opacity:.72;transform:none;transition-delay:.3s;}
 .home-time.js-arr.arr-in .arr3 i:nth-child(3){opacity:1;transform:none;transition-delay:.6s;}
 @media (prefers-reduced-motion:reduce){ .home-time.js-arr .arr3 i{transition:none;transform:none;} .home-time.js-arr .arr3 i:nth-child(1){opacity:.45;} .home-time.js-arr .arr3 i:nth-child(2){opacity:.72;} .home-time.js-arr .arr3 i:nth-child(3){opacity:1;} }
+
+/* （12/22）教材のセール表示：html に is-sale が付いた期間だけ出す */
+.tb-sale{display:none;text-align:center;}
+.is-sale .tb-sale{display:block;}
+.is-sale .tb-price .tb-yen-normal{display:none;}
+.tb-sale-tag{display:inline-block;margin:10px 0 12px;padding:6px 18px;border:1.5px solid #EE8796;border-radius:999px;color:#EE8796;background:#fff;font-size:15px;font-weight:700;letter-spacing:.04em;}
+.tb-sale-was{margin:0;font-size:15px;color:#76624F;}
+.tb-price .tb-sale .tb-yen{margin-top:2px;color:#EE8796;}
