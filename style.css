@@ -2025,3 +2025,35 @@ body:has(.hero) .contact{padding:36px 0;}
 .tb-sale-tag{display:inline-block;margin:10px 0 12px;padding:6px 18px;border:1.5px solid #EE8796;border-radius:999px;color:#EE8796;background:#fff;font-size:15px;font-weight:700;letter-spacing:.04em;}
 .tb-sale-was{margin:0;font-size:15px;color:#76624F;}
 .tb-price .tb-sale .tb-yen{margin-top:2px;color:#EE8796;}
+
+/* （12/22）5ステップの縦線：スマホも、最初と最後の丸の真ん中で始まり・終わるように */
+@media (max-width:767px){
+  .tb-frame .tl-row::before{left:28.5px;}
+  .tb-frame .tl-row:first-child::before{top:51px;}
+  .tb-frame .tl-row:last-child::before{height:51px;}
+}
+
+/* （12/22）トップ：スマホの見出しがヘッダーに隠れないよう、上に余白を入れる */
+@media (max-width:820px){
+  .hero{height:auto;min-height:clamp(430px,123vw,600px);}
+  .hero-inner{padding-top:40px;}
+}
+/* （12/22）教材の「余白」：ほわんと浮き出す */
+.tb-close.is-fuwa .tb-mk{position:relative;top:18px;opacity:0;filter:blur(8px);transition:opacity 1.6s ease,filter 1.6s ease,top 1.8s cubic-bezier(.2,.7,.2,1);}
+.tb-close.is-fuwa.is-on .tb-mk{top:0;opacity:1;filter:blur(0);}
+@media (prefers-reduced-motion:reduce){ .tb-close.is-fuwa .tb-mk{top:0;opacity:1;filter:none;transition:none;} }
+
+/* （12/22）トップのAbout：スマホは写真の横に名前、文章は下に横幅いっぱい・短い文 */
+.pb-sp{display:none;}
+@media (max-width:700px){
+  .profile-brief .pb-inner{grid-template-columns:96px 1fr;gap:0 18px;align-items:start;}
+  .profile-brief .pb-photo{width:96px!important;height:96px!important;grid-row:1 / span 2;}
+  .profile-brief .pb-text{display:contents;}
+  .profile-brief .pb-name{align-self:end;margin-bottom:4px;}
+  .profile-brief .pb-role{align-self:start;margin-bottom:0;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;}
+  .profile-brief .pb-text p,.profile-brief .pb-text .hero-viewmore{grid-column:1 / -1;}
+  .profile-brief .pb-text > p:first-of-type{margin-top:22px;}
+  .profile-brief .pb-text .hero-viewmore{justify-self:end;}
+  .profile-brief .pb-text p.pb-pc{display:none;}
+  .profile-brief .pb-text p.pb-sp{display:block;}
+}
