@@ -17,31 +17,33 @@
 .gw{color:#45392f;word-break:keep-all;overflow-wrap:anywhere;}
 .gw h1,.gw h2{font-family:"Shippori Mincho",serif;font-weight:700;color:#3a2e25;letter-spacing:.04em;text-wrap:balance;}
 .gw h2{font-size:clamp(23px,5.6vw,32px);line-height:1.5;margin:0 0 10px;}
-.gw p{line-height:1.9;}
+.gw p{line-height:1.75;}
 .gw-in{max-width:1000px;margin:0 auto;padding:0 20px;}
-.gw-sec{padding:56px 0;scroll-margin-top:40px;}
-.gw-lead{font-size:16px;margin:0 0 32px;}
-.gw-btn{display:inline-block;min-width:260px;padding:17px 34px;border-radius:999px;background:#ee8796;color:#3a2e25;font-weight:800;font-size:18px;text-align:center;text-decoration:none;}
-.gw-btn:hover{background:#f3a0ac;}
+.gw-sec{padding:38px 0;scroll-margin-top:40px;}
+.gw-lead{font-size:16px;margin:0 0 20px;}
+.gw-btn{display:inline-block;min-width:260px;padding:17px 34px;border-radius:999px;background:#ee8796;color:#fff;font-weight:800;font-size:18px;text-align:center;text-decoration:none;}
+.gw-btn:hover{background:#e57587;}
 .gw a:focus-visible,.gw summary:focus-visible{outline:3px solid #45392f;outline-offset:3px;}
 
-.gw-hero{padding:56px 0 48px;}
-.gw-hero h1{font-size:clamp(29px,7.6vw,46px);line-height:1.45;margin:0 0 18px;}
+.gw-hero{padding:16px 0 32px;text-align:center;}
+.gw-hero h1{font-size:clamp(29px,7.6vw,46px);line-height:1.35;margin:0 0 12px;}
 .gw-hero h1 span{display:block;}
-.gw-hero p{font-size:16px;margin:0 0 26px;}
-.gw-hero img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 100%;border-radius:20px;margin-top:36px;}
-.gw .gw-small{font-size:14px;color:#6f6157;margin:14px 0 0;}
+.gw-hero p{font-size:16px;margin:0 0 18px;text-wrap:balance;}
+.gw-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 70%;border-radius:20px;margin:0 auto 22px;}
+.gw .gw-small{font-size:14px;color:#6f6157;margin:10px 0 0;}
 
 .gw-steps{background:#fdf1f2;}
-.gw-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:20px;}
-.gw-steps li{background:#fff;border-radius:16px;padding:22px 22px 26px;}
-.gw-steps img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:485/360;object-fit:contain;object-position:left bottom;margin:0 0 18px;clip-path:inset(0 6% 0 0);}
+/* スマホは横にすべらせて見る（次のカードが少し見える幅） */
+.gw-steps ol{list-style:none;margin:0 -20px;padding:0 20px 14px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;}
+.gw-steps li{flex:0 0 76%;scroll-snap-align:start;}
+.gw-steps li{background:#fff;border-radius:16px;padding:18px 20px 20px;}
+.gw-steps img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:485/360;object-fit:contain;object-position:left bottom;margin:0 0 12px;clip-path:inset(0 6% 0 0);}
 .gw-steps b{display:block;font-size:18px;line-height:1.6;margin-bottom:6px;color:#3a2e25;}
 .gw-steps li p{font-size:15px;margin:0;}
 .gw-steps li a{color:#5e4a3b;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:10px 0 0;}
 
 .gw-tpl ul{list-style:none;margin:0;padding:0;border-top:1px solid #ddd3c8;}
-.gw-tpl li{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:center;padding:18px 0;border-bottom:1px solid #ddd3c8;}
+.gw-tpl li{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #ddd3c8;}
 .gw-tpl img{width:96px;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:left top;border:1px solid #e4dbd1;border-radius:8px;}
 .gw-tpl b{display:block;font-size:17px;line-height:1.5;color:#3a2e25;}
 .gw-tpl li span{font-size:14px;line-height:1.7;color:#6f6157;}
@@ -51,27 +53,32 @@
 .gw-help{background:#f7f3ee;}
 .gw-help details{border-bottom:1px solid #ddd3c8;}
 .gw-help details{padding:0;}
-.gw-help summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:16px;line-height:1.6;}
+.gw-help summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:16px;line-height:1.6;}
 .gw-help details p{color:#45392f;margin:0;padding:0 0 20px;font-size:15px;}
-.gw-line{margin:30px 0 0;font-size:15px;}
+.gw-line{margin:20px 0 0;font-size:15px;}
 .gw-line a{color:#5e4a3b;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
-.gw-rule{padding:40px 0 56px;}
-.gw-rule h2{font-size:20px;}
-.gw-rule p{font-size:15px;margin:0;}
+.gw-rule{padding:28px 0 32px;}
+.gw-rule h2{font-size:20px;margin:0 0 8px;}
+.gw-rule p{font-size:15px;line-height:1.75;margin:0;}
+.gw-rule .gw-ng{font-weight:700;color:#3a2e25;margin-top:14px;}
+.gw-rule ul{list-style:disc;margin:4px 0 14px;padding-left:1.3em;}
+.gw-rule li{font-size:15px;line-height:1.75;margin:0 0 2px;}
 .gw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;width:max-content;max-width:calc(100vw - 32px);background:#3a2e25;color:#fff;padding:14px 22px;border-radius:12px;font-size:15px;line-height:1.6;}
 .gw-toast[hidden]{display:none;}
 
+@media (min-width:640px){
+  .gw-steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;overflow:visible;}
+}
 @media (min-width:768px){
-  .gw-sec{padding:84px 0;}
-  .gw-hero{padding:76px 0;}
+  .gw-steps ol{gap:20px;}
+  .gw-sec{padding:54px 0;}
+  .gw-hero{padding:28px 0 48px;}
   .gw-hero h1{font-size:clamp(32px,3.4vw,40px);}
-  .gw-hero .gw-in{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center;}
-  .gw-hero img{margin:0;}
-  .gw-steps ol{grid-template-columns:repeat(3,1fr);}
+  .gw-hero img{max-width:560px;margin:0 auto 26px;}
   .gw-tpl li{grid-template-columns:120px 1fr auto;gap:24px;}
   .gw-tpl img{width:120px;}
   .gw-copy{grid-column:auto;}
-  .gw-rule{padding:56px 0 76px;}
+  .gw-rule{padding:28px 0 32px;}
 }
 </style>
 </head>
@@ -84,13 +91,13 @@
 <main class="gw">
   <section class="gw-hero">
     <div class="gw-in">
+      <img src="svc-textbook.webp" width="1200" height="1116" alt="ノートパソコンで作業する手元">
       <div>
         <h1><span>ご購入</span><span>ありがとうございます</span></h1>
         <p>「仕事の管理術 完全ガイド」を<wbr>お届けします。<br>最初から全部<wbr>覚えなくて大丈夫。<wbr>できるところから、<wbr>ゆっくり<wbr>進めてくださいね。</p>
         <a class="gw-btn" data-link="guide" href="#">教材をひらく</a>
-        <p class="gw-small">Notionのページが<wbr>ひらきます。<wbr>このページは<wbr>ブックマークしておくと<wbr>便利です。</p>
+        <p class="gw-small">Notionのページが<wbr>ひらきます。<br>このページは<wbr>ブックマークしておくと<wbr>便利です。</p>
       </div>
-      <img src="svc-textbook.webp" width="1200" height="1116" alt="ノートパソコンで作業する手元">
     </div>
   </section>
 
@@ -155,8 +162,15 @@
 
   <section class="gw-rule">
     <div class="gw-in">
-      <h2>ご利用上のお願い</h2>
-      <p>このページと教材は、<wbr>ご購入いただいた方<wbr>専用です。<wbr>URLを<wbr>ほかの方に共有すること、<wbr>内容の転載・再販売は<wbr>ご遠慮ください。</p>
+      <h2>ご利用にあたって</h2>
+      <p>ご購入者さま<wbr>ご本人専用です。<br>ご自身の<wbr>お仕事では、<wbr>自由に<wbr>複製・編集できます。</p>
+      <p class="gw-ng">禁止していること</p>
+      <ul>
+        <li>URLや内容の共有</li>
+        <li>転載・配布・販売<wbr>（一部や、<wbr>手を加えたものも<wbr>含みます）</li>
+        <li>内容を使った<wbr>講座や教材づくり</li>
+      </ul>
+      <p>違反が<wbr>わかった場合は、<wbr>サポートの停止、<wbr>削除の申し立て、<wbr>損害賠償の請求などを<wbr>することがあります。</p>
     </div>
   </section>
 </main>
