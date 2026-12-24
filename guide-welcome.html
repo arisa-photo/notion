@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>ご購入者さま専用ページ｜仕事の管理術 完全ガイド｜arisa works</title>
+<title>ご購入者さま専用ページ｜仕事が整う実践ガイド｜arisa works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=259">
+<link rel="stylesheet" href="style.css?v=273">
 <style>
 /* このページだけの見た目（style.css は変えていない） */
 .gw{color:#45392f;word-break:keep-all;overflow-wrap:anywhere;}
@@ -94,7 +94,7 @@
       <img src="svc-textbook.webp" width="1200" height="1116" alt="ノートパソコンで作業する手元">
       <div>
         <h1><span>ご購入</span><span>ありがとうございます</span></h1>
-        <p>「仕事の管理術 完全ガイド」を<wbr>お届けします。<br>最初から全部<wbr>覚えなくて大丈夫。<wbr>できるところから、<wbr>ゆっくり<wbr>進めてくださいね。</p>
+        <p>「仕事が整う実践ガイド」を<wbr>お届けします。<br>最初から全部<wbr>覚えなくて大丈夫。<wbr>できるところから、<wbr>ゆっくり<wbr>進めてくださいね。</p>
         <a class="gw-btn" data-link="guide" href="#">教材をひらく</a>
         <p class="gw-small">Notionのページが<wbr>ひらきます。<br>このページは<wbr>ブックマークしておくと<wbr>便利です。</p>
       </div>
@@ -114,7 +114,7 @@
         </li>
         <li>
           <img src="tb-step2-sp.webp?v=2" width="485" height="317" loading="lazy" alt="STEP2">
-          <b>教材をひらいて、<wbr>PART&nbsp;1を読む</b>
+          <b>教材をひらいて、<wbr>「はじめに」を読む</b>
           <p>安心して使うための<wbr>設定も、<wbr>ここで一緒に<wbr>済ませます。</p>
           <a data-link="guide" href="#">教材をひらく</a>
         </li>
@@ -136,7 +136,7 @@
         <li><img src="tpl-customer.webp" width="480" height="360" loading="lazy" alt=""><div><b>お客様管理</b><span>名前・ご依頼内容・<wbr>進み具合を、<wbr>ひとつの一覧で</span></div><a class="gw-copy" data-link="customer" href="#" aria-label="お客様管理のテンプレートをひらく">テンプレートをひらく</a></li>
         <li><img src="tpl-booking.webp" width="620" height="465" loading="lazy" alt=""><div><b>予約・案件管理</b><span>予約や案件の日程を、<wbr>カレンダーで</span></div><a class="gw-copy" data-link="booking" href="#" aria-label="予約・案件管理のテンプレートをひらく">テンプレートをひらく</a></li>
         <li><img src="tpl-task.webp" width="480" height="360" loading="lazy" alt=""><div><b>タスク管理</b><span>やることと<wbr>締め切りを、<wbr>忘れずに</span></div><a class="gw-copy" data-link="task" href="#" aria-label="タスク管理のテンプレートをひらく">テンプレートをひらく</a></li>
-        <li><img src="tpl-money.webp" width="440" height="324" loading="lazy" alt=""><div><b>売上・入金管理</b><span>売上や入金を記録して、<wbr>グラフで集計</span></div><a class="gw-copy" data-link="money" href="#" aria-label="売上・入金管理のテンプレートをひらく">テンプレートをひらく</a></li>
+        <li><img src="tpl-money.webp" width="440" height="324" loading="lazy" alt=""><div><b>売上・経費管理</b><span>売上と経費を記録して、<wbr>グラフで見える化</span></div><a class="gw-copy" data-link="money" href="#" aria-label="売上・経費管理のテンプレートをひらく">テンプレートをひらく</a></li>
       </ul>
     </div>
   </section>
@@ -177,6 +177,7 @@
 
 <footer>
   <div class="footer-links" style="text-align:center;padding:20px 16px 0;"><a href="tokushoho.html">特定商取引法にもとづく表記</a></div>
+  <p class="foot-legal">本教材はarisa worksが独自に制作したものであり、Notion Labs, Inc.の公式教材ではなく、同社との提携・公認関係はありません。</p>
   <div class="foot-bottom">© 2026 arisa works. All rights reserved.</div>
 </footer>
 <p class="gw-toast" id="gwToast" role="status" hidden></p>
@@ -188,7 +189,7 @@ const LINKS = {
   customer: "https://friendly-pudding-f16.notion.site/43ee9930523b814d9029ec0be7c49a5a",  // お客様管理
   booking:  "https://friendly-pudding-f16.notion.site/43ee9930523b814ba737d1818db5f961",  // 予約・案件管理
   task:     "https://friendly-pudding-f16.notion.site/43ee9930523b813a9209fd7344695c17",  // タスク管理
-  money:    "https://friendly-pudding-f16.notion.site/43ee9930523b81a8b522f09cdb0b523b"   // 売上・入金管理
+  money:    "https://friendly-pudding-f16.notion.site/43ee9930523b81a8b522f09cdb0b523b"   // 売上・経費管理
 };
 const toast = document.getElementById('gwToast');
 let timer;

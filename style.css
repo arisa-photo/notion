@@ -1825,8 +1825,8 @@ body:has(.tb-fv) nav.crumbs{position:sticky;top:77px;z-index:99;}
 .tb-close + .tb-buy{margin-top:20px;}
 /* （12/20）教科書の締めの一言：「余白」だけ1.5倍、前後と文字間を少しあける */
 .tb-close .tb-mk{font-size:1.5em;letter-spacing:.18em;margin:0 .12em 0 .2em;line-height:1;}
-/* （12/20）教科書の締めの一言：「余白」を手書き風の書体（Klee One）に */
-.tb-close .tb-mk{font-family:"Klee One","Shippori Mincho",serif;font-weight:600;}
+/* （12/24）「余白」は、まわりと同じ明朝に */
+.tb-close .tb-mk{font-weight:600;}
 /* （12/20）教科書：購入ボタンの下の安心の一言 */
 .tb-after-buy{margin:14px auto 0;text-align:center;font-size:13px;line-height:1.7;color:#6f6157;letter-spacing:.04em;}
 .tb-after-buy span{display:inline-block;}
@@ -2076,3 +2076,65 @@ body:has(.hero) .contact{padding:36px 0;}
   body:has(.hero) .fab-top{width:62px;height:62px;}
   body:has(.hero) .contact .contact-title{margin-bottom:8px;}
 }
+/* （12/24）教材「仕事が整う実践ガイド」：テンプレートとガイドの中身 */
+.tb-box-sub span{display:inline-block;}
+.tb-price .tb-list-rich li:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");}
+.tb-price .tb-list-rich li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E");}
+.foot-legal{max-width:760px;margin:10px auto 8px;padding:0 20px;text-align:center;font-size:11px;line-height:1.7;color:#d2ccbd;}
+@media (max-width:767px){
+  .foot-legal{font-size:10px;line-height:1.6;margin:6px auto 4px;}
+}
+/* （12/24）含まれるもの：テンプレートとガイドの中身を「中身を見る」で開く */
+.tb-price details.inc,.tb-price details.inc-g{padding:0;border:0;background:none;}
+.tb-price details.inc{margin:10px 0 0;}
+.inc summary{cursor:pointer;list-style:none;}
+.inc summary::-webkit-details-marker{display:none;}
+.tb-price .inc > summary{display:inline-block;margin:0;padding:6px 0;font-weight:500;font-size:13.5px;line-height:1.5;color:#45392F;}
+.inc > summary span{border-bottom:1px solid #EE8796;padding-bottom:3px;}
+.tb-price .inc > summary::after{position:static;float:none;content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 9px;border-right:1.5px solid #EE8796;border-bottom:1.5px solid #EE8796;transform:rotate(45deg);}
+.tb-price .inc[open] > summary::after{content:"";transform:rotate(-135deg);margin-bottom:-1px;}
+.inc-c,.inc[open] > summary .inc-o{display:none;}
+.inc[open] > summary .inc-c{display:inline;}
+.inc-body{margin:12px 0 2px -60px;padding:2px 18px;background:#fff;border-radius:12px;}
+.tb-price details.inc-g + .inc-g{border-top:1px solid #EFE6DD;}
+.tb-price .inc-g > summary{display:block;margin:0;position:relative;padding:12px 26px 12px 0;font-size:15px;font-weight:600;line-height:1.5;color:#45392F;}
+.tb-price .inc-g > summary::before,.tb-price .inc-g > summary::after{margin:0;float:none;content:"";position:absolute;right:4px;top:50%;width:11px;height:1.5px;background:#EE8796;}
+.tb-price .inc-g > summary::after{transform:rotate(90deg);}
+.tb-price .inc-g[open] > summary::after{display:none;}
+.inc-items{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding:0 0 14px;}
+.inc-items span{position:relative;padding-left:15px;font-size:14px;line-height:1.9;color:#5f5047;}
+.inc-items span::before{content:"";position:absolute;left:2px;top:.82em;width:5px;height:5px;border-radius:50%;background:#EE8796;}
+@media (max-width:767px){ .inc-body{margin-left:-46px;padding:2px 14px;} .tb-price .inc-g > summary{font-size:14.5px;} .inc-items{grid-template-columns:1fr;} }
+/* （12/24）「余白」の下線を、ピンクの水彩のにじみに */
+.tb-close .tb-mk{background:url("wash-pink.webp?v=2") 50% 50%/100% 100% no-repeat;padding:.52em .42em .52em .6em;margin:-.1em -.16em -.1em -.1em;display:inline-block;}
+/* （12/24）POINT 02：ガイドの画面の見本 */
+.tb-gs{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.tb-gs-img{display:block;aspect-ratio:4/3;background:#fff;border:1px solid #ece5dd;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(69,57,47,.14);}
+.tb-gs-img img{display:block;width:100%;height:100%;object-fit:cover;}
+.tb-gs b{display:block;margin-top:14px;text-align:center;font-size:15px;font-weight:600;line-height:1.5;color:#45392F;}
+.tb-gs + .tb-toc-lead{margin-top:0;margin-bottom:22px;}
+@media (max-width:767px){ .tb-gs{grid-template-columns:1fr 1fr;gap:16px 12px;margin-bottom:22px;} .tb-gs li:first-child{grid-column:1/-1;} .tb-gs b{margin-top:8px;font-size:13px;letter-spacing:0;} .tb-gs li:first-child b{font-size:15px;} }
+/* （12/24）お悩みのあと：4つのできること */
+.tb-solve-list{flex:1;min-width:0;list-style:none;margin:0;padding:4px 24px;background:#fff;border:1px solid #E4DBD1;border-radius:18px;text-align:left;}
+.tb-solve-list li{display:flex;align-items:center;gap:16px;padding:18px 0;}
+.tb-solve-list li + li{border-top:1px solid #EFE6DD;}
+.tb-solve-list svg{flex:none;width:28px;height:28px;fill:none;stroke:#EE8796;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.tb-solve-list b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#45392F;word-break:keep-all;overflow-wrap:anywhere;}
+.tb-solve-list span{display:block;margin-top:3px;font-size:14.5px;line-height:1.65;color:#6f6156;word-break:keep-all;overflow-wrap:anywhere;}
+@media (max-width:767px){ .tb-solve-list{width:100%;padding:2px 16px;} .tb-solve-list li{gap:13px;padding:14px 0;} .tb-solve-list svg{width:25px;height:25px;} .tb-solve-list b{font-size:15.5px;} .tb-solve-list span{font-size:13.5px;line-height:1.6;} }
+/* （12/24）「このガイドでできること」を外したので、POINT 02との間を1つ分に */
+.tb-toc + .tb-concept{padding-top:0;}
+/* （12/24）テンプレート4つは最初から見せる。共通で付くものは四角で囲んで常に出す */
+.inc-main{margin-top:30px;}
+.inc-main .inc-body{margin-top:0;}
+.inc-all{margin:12px 0 2px -60px;padding:14px 18px 4px;border:1px solid #E4DBD1;border-radius:12px;background:#fff;}
+.inc-all p{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.5;color:#45392F;}
+.inc-all .inc-items{padding-bottom:10px;}
+@media (max-width:767px){ .inc-main{margin-top:24px;} .inc-all{margin-left:-46px;padding:12px 14px 2px;} .inc-all p{font-size:14.5px;} }
+/* （12/24）ガイドの中身は、項目名だけの一覧 */
+.inc-names{padding:14px 18px;}
+.inc-names .inc-items{padding:0;}
+.inc-names .inc-items span{font-size:15px;line-height:2;color:#45392F;}
+@media (max-width:767px){ .inc-names{padding:12px 14px;} .inc-names .inc-items span{font-size:14.5px;line-height:1.9;} }
+.inc-list{margin-top:16px;}
+.inc-list .inc-body{margin-top:0;}
