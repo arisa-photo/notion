@@ -2122,8 +2122,8 @@ body:has(.hero) .contact{padding:36px 0;}
 .tb-solve-list b{display:block;font-size:17px;font-weight:700;line-height:1.5;color:#45392F;word-break:keep-all;overflow-wrap:anywhere;}
 .tb-solve-list span{display:block;margin-top:3px;font-size:14.5px;line-height:1.65;color:#6f6156;word-break:keep-all;overflow-wrap:anywhere;}
 @media (max-width:767px){ .tb-solve-list{width:100%;padding:2px 16px;} .tb-solve-list li{gap:13px;padding:14px 0;} .tb-solve-list svg{width:25px;height:25px;} .tb-solve-list b{font-size:15.5px;} .tb-solve-list span{font-size:13.5px;line-height:1.6;} }
-/* （12/24）「このガイドでできること」を外したので、POINT 02との間を1つ分に */
-.tb-toc + .tb-concept{padding-top:0;}
+/* （12/24）3つのステップを「解決できます」の後ろへ。POINT 01との間は1つ分に */
+.tb-concept + .tb-tpl{padding-top:0;}
 /* （12/24）テンプレート4つは最初から見せる。共通で付くものは四角で囲んで常に出す */
 .inc-main{margin-top:30px;}
 .inc-main .inc-body{margin-top:0;}
