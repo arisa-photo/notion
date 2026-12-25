@@ -2138,3 +2138,8 @@ body:has(.hero) .contact{padding:36px 0;}
 @media (max-width:767px){ .inc-names{padding:12px 14px;} .inc-names .inc-items span{font-size:14.5px;line-height:1.9;} }
 .inc-list{margin-top:16px;}
 .inc-list .inc-body{margin-top:0;}
+/* フッターの規約リンク（3つ並び） */
+footer .footer-links a{display:inline-block;white-space:nowrap;margin:0 9px 4px;}
+/* 購入ボタンの下：利用規約のご案内 */
+.tb-buy-terms{margin:14px 0 0;text-align:center;font-size:13px;line-height:1.7;color:#605b52;word-break:keep-all;overflow-wrap:anywhere;}
+.tb-buy-terms a{color:inherit;text-decoration:underline;text-underline-offset:3px;}

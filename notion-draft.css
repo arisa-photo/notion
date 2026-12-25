@@ -1305,3 +1305,4 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 /* （12/21）メリット：スマホは交互の背景をやめて、1つずつ白い枠のカードに */
 @media (max-width:767px){ .merit-list{margin:0;display:grid;gap:14px;} .merit-list li,.merit-list li.is-tint{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px;} }
 @media (max-width:767px){ .merit-list h3{word-break:keep-all;overflow-wrap:anywhere;} }
+.foot p a { display: inline-block; white-space: nowrap; }
